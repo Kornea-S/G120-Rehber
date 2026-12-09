@@ -1,4 +1,4 @@
-var CACHE="g120-rehber-v1";
+var CACHE="g120-rehber-v4";
 var FILES=["./","./index.html","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}));
