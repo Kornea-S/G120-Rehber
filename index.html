@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#000028">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="G120 Rehber">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta charset="utf-8">
+<title>G120 Arıza ve Parametre Rehberi</title>
+<meta name="claude:search" content="Siemens SINAMICS G120 sürücüler için Türkçe, aranabilir hata ve uyarı kodu rehberi. Arıza kodlarının nedenlerini ve çözümlerini, parametre listesini ve numara aralıklarını gösterir; motor akımı ve kablo kesiti hesaplayıcısı içerir. Lacivert ve petrol mavisi kurumsal renklerde, telefona uygun sade bir başvuru uygulamasıdır.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000028">
+<style>
+:root{--bg:#f4f6f7;--card:#fff;--ink:#1b2428;--mute:#5b6a70;--line:#dde3e6;--acc:#0b6e6e;--accsoft:#dff1f0;--f:#b3261e;--fsoft:#fbe4e2;--a:#9a6700;--asoft:#fff1cc}
+@media(prefers-color-scheme:dark){:root{--bg:#10171a;--card:#182126;--ink:#e6eef0;--mute:#93a6ad;--line:#27343a;--acc:#4fc3c0;--accsoft:#16363a;--f:#ff8a80;--fsoft:#3a1f1d;--a:#ffcb6b;--asoft:#3a2f14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;padding:max(10px,env(safe-area-inset-top)) 14px 10px}
+@media(prefers-color-scheme:dark){header{color:#0b1a1c}}
+header h1{margin:0 0 8px;font-size:18px;font-weight:700}
+#q{width:100%;padding:11px 14px;border-radius:12px;border:0;font:inherit;background:#fff;color:#1b2428}
+nav{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+nav button{flex:1;min-width:0;white-space:nowrap;padding:8px 4px;font-size:14px;border:0;border-radius:10px;background:rgba(255,255,255,.22);color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+nav button[aria-selected=true]{background:#fff;color:#0b4a4a}
+main{max-width:760px;margin:0 auto;padding:12px}
+</style>
+<header>
+  <h1>G120 Arıza ve Parametre Rehberi</h1>
+  <input id="q" type="search" placeholder="Kod veya kelime ara (ör. F30001, aşırı akım, p0210)" autocomplete="off" aria-label="Ara">
+  <nav role="tablist">
+    <button role="tab" data-t="faults" aria-selected="true">Arıza</button>
+    <button role="tab" data-t="params" aria-selected="false">Parametre</button>
+    <button role="tab" data-t="groups" aria-selected="false">Gruplar</button>
+    <button role="tab" data-t="setup" aria-selected="false">Kurulum</button>
+    <button role="tab" data-t="saha" aria-selected="false">Saha</button>
+    <button role="tab" data-t="calc" aria-selected="false">Hesap</button>
+  </nav>
+</header>
+<main>
+<style>
+.note{background:var(--accsoft);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink);margin-bottom:10px}
+.chips{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#0b1a1c}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.card>button{all:unset;display:flex;gap:10px;align-items:flex-start;width:100%;padding:12px;cursor:pointer;box-sizing:border-box}
+.code{font:700 14px ui-monospace,Menlo,Consolas,monospace;padding:3px 8px;border-radius:8px;white-space:nowrap;margin-top:1px}
+.code.F{background:var(--fsoft);color:var(--f)}.code.A{background:var(--asoft);color:var(--a)}.code.P{background:var(--accsoft);color:var(--acc)}
+.ttl{font-weight:600}.sub{font-size:13px;color:var(--mute)}
+.body{display:none;padding:0 12px 12px;border-top:1px solid var(--line)}
+.card.open .body{display:block}
+.body h4{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.body ul{margin:0;padding-left:20px}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+.card{position:relative}
+.card>button{padding-right:44px}
+.star{position:absolute;right:6px;top:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--mute);cursor:pointer;border-radius:50%;user-select:none}
+.star.on{color:#e0a100}
+.ref{color:var(--acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-weight:600}
+.cnt{font-size:13px;color:var(--mute);margin:0 2px 8px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto}
+.chips.scroll .chip{white-space:nowrap}
+.vtag{color:var(--acc);font-weight:600}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 14px;margin-bottom:10px}
+.tool h2{font-size:16px;margin:12px 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:2px;flex:1;min-width:90px}
+.row input,.row select{padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink);width:100%}
+.out{background:var(--accsoft);border-radius:10px;padding:8px 10px;font-size:15px;margin-top:6px}
+.bits td:first-child{width:48px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.bits tr.on td{background:var(--accsoft);font-weight:600}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.tg{flex:none;min-width:58px;max-width:96px;font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:3px 6px;border-radius:4px;background:var(--accsoft);color:var(--acc);text-align:center;overflow-wrap:anywhere}
+.box ul,.box ol{margin:6px 0 0;padding-left:20px}.box li{margin:4px 0}
+.warnb{border-left:3px solid var(--f);background:var(--fsoft);border-radius:4px;padding:8px 10px;margin-top:8px;font-size:14px}
+.warnb b{color:var(--f)}
+.okm{color:var(--petrol);font-weight:700}
+footer{max-width:760px;margin:0 auto;padding:6px 16px 28px;font-size:12.5px;color:var(--mute)}
+footer a{color:var(--acc)}
+.panel{display:none}.panel.on{display:block}
+</style>
+<style>
+.doc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin-bottom:10px}
+.doc h2{font-size:17px;margin:14px 0 6px}
+.doc p,.doc li{font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:var(--accsoft);padding:1px 6px;border-radius:6px}
+.tbl{overflow-x:auto}
+</style>
+
+<section id="faults" class="panel on">
+  <div class="note"><b>✓ kılavuzla doğrulandı</b> işareti, kaydın Siemens'in G120C kullanım kılavuzundaki (FW 4.7) arıza/uyarı listesiyle karşılaştırıldığını gösterir. İşaretsiz kayıtlar genel bilgidir. Kodlar G120 ailesi (CU240, CU250 vb. kontrol üniteleri) için genel anlamlarıdır. Kesin metin firmware sürümüne göre değişebilir; emin olmak için Siemens List Manual'a bakın.</div>
+  <div id="quick" class="quick"><b>En çok bakılanlar</b><div id="qrow"></div></div>
+  <div class="chips scroll" id="ftype">
+    <button class="chip favchip" aria-pressed="false">★ Favoriler</button>
+    <button class="chip" data-v="F" aria-pressed="false">Arıza (F)</button>
+    <button class="chip" data-v="A" aria-pressed="false">Uyarı (A)</button>
+  </div>
+  <div class="chips scroll" id="fcats"></div>
+  <div class="cnt" id="fcnt"></div>
+  <div id="flist"></div>
+</section>
+
+<section id="params" class="panel">
+  <div class="note"><b>p</b> = değiştirilebilen parametre, <b>r</b> = sadece okunan değer. Erişim seviyesi için p0003 = 3 yapın. <span class="vtag">✓ kılavuzla doğrulandı</span> işareti, Siemens G120C List Manual ile karşılaştırılan parametrelerde görünür. İşaretsiz olanlar genel bilgidir.</div>
+  <div class="chips scroll" id="pcats"><button class="chip favchip" aria-pressed="false">★ Favoriler</button></div>
+  <div class="cnt" id="pcnt"></div>
+  <div id="plist"></div>
+</section>
+
+<section id="groups" class="panel">
+  <div class="note">Parametre numaraları aralıklara ayrılır: örneğin <b>p10xx</b> set değer kanalı, <b>p13xx</b> U/f kontrol. Bir aralığa dokunun, içindeki parametreleri görün. Sürücü yazılım sürümüne göre aralıklardaki ayrıntılar değişebilir.</div>
+  <div id="glist"></div>
+</section>
+<section id="setup" class="panel">
+  <div class="note"><b>Hızlı devreye alma sırası.</b> Standart bir asenkron motoru sıfırdan çalıştırmak için adımlar. Parametre numarasına dokunun, açıklamasını görün. Parametre değerlerini motor etiketinden okuyun, tahmin etmeyin. Sürücü yazılım sürümüne ve kontrol ünitesine göre bazı seçenekler değişebilir.</div>
+  <div id="slist"></div>
+</section>
+<section id="saha" class="panel">
+  <div class="chips scroll" id="schips"></div>
+  <div id="sbody"></div>
+</section>
+<section id="calc" class="panel">
+  <div class="box">
+    <h2><span class="step">1</span> Motor akımı</h2>
+    <div class="row">
+      <label>Güç (kW)<input id="mi-p" type="number" inputmode="decimal" placeholder="örn. 7,5"></label>
+      <label>Gerilim (V)<input id="mi-u" type="number" inputmode="decimal" value="400"></label>
+    </div>
+    <div class="row">
+      <label>cos φ<input id="mi-c" type="number" inputmode="decimal" value="0.85" step="0.01"></label>
+      <label>Verim (η)<input id="mi-e" type="number" inputmode="decimal" value="0.9" step="0.01"></label>
+    </div>
+    <div class="result" id="mi-out">Motor gücünü girin</div>
+    <div class="formula" id="mi-f">I = P × 1000 ÷ (√3 × U × cos φ × η)</div>
+    <p class="hint">Motor etiketindeki akımı biliyorsanız bu adımı atlayıp 2. adıma yazın. cos φ ve verim etikette yazar; yoksa varsayılanları kullanın.</p>
+  </div>
+
+  <div class="box">
+    <h2><span class="step">2</span> Kablo kesiti</h2>
+    <div class="row">
+      <label>Akım (A)<input id="cb-i" type="number" inputmode="decimal" placeholder="1. adımdan gelir"></label>
+      <label>Kablo boyu (m), isteğe bağlı<input id="cb-l" type="number" inputmode="decimal" placeholder="örn. 40"></label>
+    </div>
+    <div class="row">
+      <label>Döşeme<select id="cb-m">
+        <option value="B2">Boru veya kanal içinde</option>
+        <option value="C">Duvara veya tavana klipsli</option>
+        <option value="E">Kablo tavasında veya havada</option>
+      </select></label>
+    </div>
+    <div class="row">
+      <label>Ortam sıcaklığı<select id="cb-t"><option value="30">30 °C veya altı</option><option value="35">35 °C</option><option value="40">40 °C</option><option value="45">45 °C</option><option value="50">50 °C</option></select></label>
+      <label>Aynı yolda kablo sayısı<select id="cb-n"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">5–6</option><option value="9">7–9</option></select></label>
+    </div>
+    <div class="result" id="cb-out">Akımı girin</div>
+    <div class="formula" id="cb-sub"></div>
+    <div id="cb-steps" style="display:none"></div>
+    <details><summary>Kablo akım tablosu</summary>
+      <div class="tbl"><table id="tb-table"></table></div>
+      <p class="hint">PVC yalıtımlı bakır kablo, 3 faz, 30 °C ortam, tek devre için amper değerleridir.</p>
+    </details>
+    <p class="hint">PVC yalıtımlı bakır kablo varsayılır. Değerler IEC 60364-5-52 (TS HD 60364-5-52) tablolarına dayanır. Son karar proje sorumlusuna aittir.</p>
+  </div>
+</section>
+</main>
+<div id="devnote" style="display:none" class="devnote">Geliştirici modu açık. Kapatmak için başlığa 7 kez dokunun.</div>
+<div id="toast" style="display:none"></div>
+<footer>Bu rehber yardımcı bir kaynaktır. Kod ve parametre açıklamaları yazılım sürümüne göre farklılık gösterebilir; kesin bilgi için Siemens List Manual'a bakın (<a href="https://support.industry.siemens.com/" target="_blank" rel="noopener">Siemens Industry Online Support</a>). Sürücüde çalışmadan önce enerjiyi kesin ve DC bara gerilimi (r0026) sıfıra inene kadar bekleyin. Bu uygulama Siemens AG ile bağlantılı değildir; Siemens ve SINAMICS ilgili sahiplerinin markalarıdır.<div id="ver" style="margin-top:8px"></div><div class="credit">Hazırlayan: <b>Ahmet Selim Keskin</b><br>Hasçelik Kablo</div></footer>
+
+<style id="theme">
+:root{--bg:#eef1f4;--card:#fff;--ink:#0d1b2a;--mute:#566878;--line:#d5dce3;--acc:#007a7a;--accsoft:#e1f2f2;--navy:#000028;--petrol:#009999;--f:#c4161c;--fsoft:#fbe5e6;--a:#8a5a00;--asoft:#fdf0d5}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1018;--card:#121a26;--ink:#e6edf3;--mute:#8fa1b3;--line:#243142;--acc:#2dc7c7;--accsoft:#12303a;--f:#ff8a8f;--fsoft:#3a1a1d;--a:#ffcb6b;--asoft:#3a2f14}}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--petrol);padding-bottom:0}
+@media(prefers-color-scheme:dark){header{color:#fff}}
+header h1{font-size:17px;font-weight:600;letter-spacing:.01em}
+#q{border-radius:6px;padding:10px 12px;border:1px solid transparent;background:#fff;color:#0d1b2a}
+#q:focus{outline:2px solid var(--petrol)}
+nav{gap:0;margin-top:10px}
+nav button{background:transparent;border-radius:0;color:rgba(255,255,255,.72);padding:10px 2px;font-size:14px;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-3px}
+nav button[aria-selected=true]{background:transparent;color:#fff;border-bottom-color:var(--petrol)}
+.note{background:var(--accsoft);border-left:3px solid var(--petrol);border-radius:4px;color:var(--ink)}
+.chip{border-radius:4px;background:var(--card);border-color:var(--line)}
+.chip[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+@media(prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#fff}}
+.card{border-radius:6px}
+.code{border-radius:4px}
+.code.P{background:var(--accsoft);color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 14px 14px;margin-bottom:12px}
+.box h2{font-size:17px;margin:14px 0 8px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--petrol);color:#fff;font-size:13px;font-weight:700}
+.row{display:flex;gap:10px;margin:8px 0}
+.row label{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
+.row input,.row select{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.row input:focus,.row select:focus{outline:2px solid var(--petrol);border-color:transparent}
+.result{background:var(--navy);color:#fff;border-radius:6px;padding:14px;font-size:18px;margin-top:10px;border-left:4px solid var(--petrol)}
+.result b{font-size:24px}
+.formula{font-size:13px;color:var(--mute);margin-top:8px}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--acc);font-size:14px;padding:4px 0}
+details>div{font-size:14px;padding-top:6px}
+.vtag{color:var(--acc)}
+nav{display:flex;justify-content:space-between;gap:2px}
+nav button{flex:1 1 auto;min-width:0;padding:10px 2px;white-space:nowrap;font-size:clamp(11.5px,3.7vw,14px);text-align:center}
+.credit{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.quick{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:10px 0;font-size:13px}
+.quick b{color:var(--mute)}#qrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#qrow .ref{padding:6px 10px;border:1px solid var(--line);border-radius:4px;font-size:14px;font-weight:600;cursor:pointer}
+.devnote{margin:10px 16px 0;padding:8px 10px;border:1px dashed var(--petrol);border-radius:4px;font-size:12px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;font-size:14px;z-index:50}
+.body ol{margin:6px 0 0;padding-left:22px}.body ol li{margin:6px 0;line-height:1.45}
+header h1{user-select:none;-webkit-user-select:none}
+.srow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.srow .code{flex:none;cursor:pointer}
+footer a,.ref{color:var(--acc)}
+.star.on{color:#e08a00}
+</style>
+<script>
+// Veri: [kod, tip, baslik, nedenler | ile ayrili, cozumler | ile ayrili]
+var FAULTS=[
+["F01000", "F", "Kontrol ünitesinde yazılım hatası", "Dahili yazılım hatası", "Kontrol ünitesini değiştirin", 1],
+["F01001", "F", "Kayan nokta (floating point) istisnası", "Dahili yazılım hatası", "Kontrol ünitesini kapatıp açın", 1],
+["F01015", "F", "Kontrol ünitesinde yazılım hatası", "Dahili yazılım hatası", "Firmware güncelleyin|Sürerse Siemens desteğine başvurun", 1],
+["F01018", "F", "Açılış birden fazla kez yarıda kesildi", "Sürücü açılışı birden çok kez yarıda kaldı", "Sürücü fabrika ayarlarıyla açılır: p0971 = 1 ile yedekleyin, kapatıp açın, yeniden devreye alın", 1],
+["F01033", "F", "Birim değiştirme: referans değer geçersiz", "Referans parametre değeri 0", "Referans değeri sıfırdan farklı yapın", 1],
+["F01034", "F", "Birim değiştirme: parametre yeniden hesaplanamadı", "Seçilen referans değer birim bazlı hesaba izin vermiyor", "Birim bazlı hesaplamaya izin verecek bir referans değer seçin", 1],
+["F01040", "F", "Parametreler kaydedilmeli", "Ayarlar değiştirildi ama kalıcı belleğe kaydedilmedi", "p0971 = 1 yapıp kaydedin, sonra sürücüyü kapatıp açın", 1],
+["F01044", "F", "Hafıza kartı verisi bozuk", "Hafıza kartındaki veri hatalı", "Hafıza kartını veya kontrol ünitesini değiştirin", 1],
+["F01105", "F", "Kontrol ünitesi hafızası yetersiz", "Çok fazla veri seti tanımlı", "Veri seti sayısını azaltın", 1],
+["F01122", "F", "Prob girişinde frekans çok yüksek", "Prob girişindeki darbe frekansı yüksek", "Prob girişindeki darbe frekansını düşürün", 1],
+["F01205", "F", "Kontrol ünitesi zaman dilimi taşması", "Dahili zamanlama hatası", "Siemens desteğine başvurun", 1],
+["F01250", "F", "Kontrol ünitesi donanım arızası", "Donanım arızası", "Kontrol ünitesini değiştirin", 1],
+["F01512", "F", "Ölçekleme dönüşüm faktörü yok", "Gerekli ölçekleme tanımlı değil", "Ölçekleme oluşturun veya aktarılan değeri kontrol edin", 1],
+["F01600", "F", "Güvenlik: STO tetiklendi", "Güvenli moment kapatma (STO) seçildi", "STO'yu seçip sonra kaldırın (devre dışı bırakın), ardından arızayı onaylayın|Acil stop ve güvenlik rölesini kontrol edin", 1],
+["F01650", "F", "Güvenlik: Kabul testi gerekli", "Güvenlik fonksiyonları devreye alındı ama kabul testi yapılmadı", "Kabul testini yapın ve sertifikayı oluşturun|Kontrol ünitesini kapatıp açın", 1],
+["F01659", "F", "Fabrika ayarı reddedildi (güvenlik fonksiyonları etkin)", "Güvenlik fonksiyonları açıkken fabrika ayarına dönülmek istendi", "p0010 = 30 yapın, güvenlik şifresini (p9761) girin, p0970 = 5 yapın|Sonra fabrika ayarını tekrar başlatın", 1],
+["F01662", "F", "Kontrol ünitesi donanım arızası", "Donanım arızası", "Kapatıp açın|Firmware güncelleyin veya Siemens desteğine başvurun", 1],
+["F01910", "F", "Haberleşme: Set değeri zaman aşımı (PROFIBUS / USS)", "Bus bağlantısı kesildi|Master arızası|Haberleşme hataları", "Bus bağlantısını, master'ı ve haberleşme hatalarını kontrol edin|Fieldbus izleme süresini (p2040) gözden geçirin", 1],
+["F03505", "F", "Analog giriş kablo kopukluğu", "Analog giriş sinyali alt eşiğin altına düştü|Kablo kopuk veya gevşek|Giriş tipi yanlış seçilmiş", "Sinyal kaynağı bağlantısını ve sinyal seviyesini kontrol edin|p0756 ile giriş tipini (örn. 4-20 mA) doğrulayın", 1],
+["F06310", "F", "Şebeke gerilimi (p0210) hatalı girilmiş", "Parametredeki şebeke gerilimi gerçek gerilimle uyuşmuyor", "p0210'u düzeltin|Şebeke gerilimini kontrol edin", 1],
+["F07011", "F", "Motor aşırı sıcaklık", "Motor aşırı yüklü|Ortam sıcaklığı yüksek veya soğutma yetersiz|Sıcaklık sensörü kablosu hatalı|Eşik değerleri çok düşük ayarlı", "Motor yükünü azaltın|Ortam sıcaklığını ve soğutmayı kontrol edin|Sensör bağlantısını ve p0601 (sensör tipi) değerini kontrol edin|p0604 ve p0605 eşiklerine bakın", 1],
+["F07016", "F", "Motor sıcaklık sensörü arızası", "Sensör kablosu kopuk veya kısa devre|Sensör tipi yanlış", "Sensör kablosunu ve bağlantısını kontrol edin|p0601 ile doğru sensör tipini seçin", 1],
+["F07086", "F", "Birim değiştirme: parametre sınırı aşıldı", "Birim değişimi sonrası parametre sınırı aşıldı", "Uyarlanan parametre değerlerini düzeltin", 1],
+["F07088", "F", "Birim değiştirme: parametre sınırı aşıldı", "Birim değişimi sonrası parametre sınırı aşıldı", "Uyarlanan parametre değerlerini düzeltin", 1],
+["F07220", "F", "PLC ana kontrolü yok", "Kontrol kelimesi 1 bit 10 = 0 geliyor|PLC STOP durumunda|Haberleşme yok", "PLC'de kontrol kelimesine bit 10'u 1 olarak ekleyin (047E/047F)|PLC'nin RUN modunda olduğundan emin olun"],
+["F07300", "F", "Şebeke kontaktörü geri bildirimi gelmedi", "Kontaktör geri bildirimi izleme süresi içinde gelmedi", "Geri bildirim sinyalini ve izleme süresini (p0861) kontrol edin", 1],
+["F07320", "F", "Otomatik yeniden başlatma iptal edildi", "Yeniden başlatma denemeleri tükendi|Süre aşımı", "Motoru OFF1 ile kapatıp arızayı onaylayın|Deneme sayısını (p1211), bekleme sürelerini (p1212, p1213), ON komutunu veya izleme süresini gözden geçirin", 1],
+["F07330", "F", "Yakalama (flying restart) sırasında akım çok düşük", "Motor bağlı değil veya kablo kopuk|Arama akımı yetersiz", "p1202 (arama akımını) artırın|Motor bağlantısını kontrol edin", 1],
+["F07405", "F", "Kinetik tamponlama: hız eşiğinin altına düştü", "Hız, p1257 eşiğinin altına indi", "p1257 eşiğini kontrol edin", 1],
+["F07406", "F", "Kinetik tamponlama süresi aşıldı", "Tamponlama süresi p1255 sınırını aştı", "p1255 süre sınırını kontrol edin", 1],
+["F07426", "F", "Teknoloji denetleyicisi gerçek değeri sınırlandı", "Gerçek değer sınırlara ulaştı", "Sınırları (p2267, p2268) ve ölçeklemeyi (p2264) uyarlayın", 1],
+["F07445", "F", "PID otomatik ayarı başarısız", "Otomatik ayar bir hata nedeniyle iptal edildi", "p2354'ü artırıp otomatik ayarı tekrarlayın", 1],
+["F07801", "F", "Motor aşırı akım", "Akım sınırı çok düşük|Yük çok fazla|Kısa devre veya toprak kaçağı|Motor verileri yanlış|Rampa çok kısa", "Akım sınırlarını (p0640) ve motor verilerini kontrol edin|Rampaları uzatın|Motor ve kabloda kısa devre veya toprak kaçağı olup olmadığına bakın", 1],
+["F07802", "F", "Besleme veya güç ünitesi hazır değil", "DC bara gerilimi yok|Giriş kontaktörü çekmemiş|Şebeke gerilimi hatalı", "Şebeke ve kontaktör sinyallerini kontrol edin|p0210'u doğrulayın"],
+["F07807", "F", "Çıkışta kısa devre veya faz arızası saptandı", "Motor tarafında faz-faz kısa devresi|Kablo faz sırası karışmış", "Motor tarafındaki faz-faz kısa devreyi kontrol edin|Kablo faz sırasının doğru bağlandığına bakın", 1],
+["F07860", "F", "Harici arıza 1", "p2106 ile bağlı sinyal (örn. bir dijital giriş) aktif", "Harici nedeni (termik, basınç şalteri vb.) bulup giderin", 1],
+["F07861", "F", "Harici arıza 2", "Harici arıza 2 için bağlanan sinyal aktif", "F07860 ile aynı yaklaşım"],
+["F07862", "F", "Harici arıza 3", "Harici arıza 3 için bağlanan sinyal aktif", "F07860 ile aynı yaklaşım"],
+["F07900", "F", "Motor kilitlendi (blocked)", "Motor moment sınırında ve çok düşük hızda|Mekanik sıkışma|Fren açılmamış", "Motorun serbestçe dönebildiğini kontrol edin|Moment sınırlarını (r1538, r1539) kontrol edin", 1],
+["F07901", "F", "Motor aşırı hız", "Hız izin verilen sınırı aştı|Yük motoru sürüklüyor", "Hız sınırlayıcı ön kontrolünü etkinleştirin (p1401 bit 7)|Maksimum hızı (p1082) ve yükü kontrol edin", 1],
+["F07902", "F", "Motor devrildi (stall)", "Motor verileri hatalı|Akım sınırı veya kablo sorunu", "Motor verilerini kontrol edin|Motor verisi tanıma yapın (p1900)|Akım sınırlarını ve kabloları kontrol edin", 1],
+["F07903", "F", "Motor hız sapması", "Gerçek hız set hızından uzun süre sapıyor|Yük çok fazla|Akım veya moment sınırı çok düşük", "Yükü ve akım/moment sınırlarını kontrol edin|Rampaları uzatın"],
+["F07923", "F", "Moment/hız çok düşük", "Moment veya hız çok düşük", "Motor-yük bağlantısını ve parametrelendirmeyi kontrol edin", 1],
+["F07924", "F", "Moment/hız çok yüksek", "Moment veya hız çok yüksek", "Motor-yük bağlantısını ve parametrelendirmeyi kontrol edin", 1],
+["F08501", "F", "PROFINET: Set değeri zaman aşımı", "PLC'den veri gelmiyor|PLC STOP durumunda|Ağ kablosu veya anahtar (switch) sorunu", "Bağlantıyı kontrol edin|Denetleyiciyi (PLC) RUN konumuna alın|İzleme süresini (p2044) kontrol edin", 1],
+["F08502", "F", "PROFINET: Yaşam sinyali izleme süresi doldu", "PROFINET bağlantısı kesildi", "PROFINET bağlantısını kontrol edin", 1],
+["F08510", "F", "PROFINET: Gönderme konfigürasyon verisi geçersiz", "Sürücü ve PLC'deki telegram uyuşmuyor", "PROFINET yapılandırmasını kontrol edin (TIA Portal telegram ile p0922 aynı olmalı)", 1],
+["F08700", "F", "CAN haberleşme hatası", "CAN bus hatası", "Bus kablosunu, baud hızını (p8622) ve bit zamanlamasını (p8623) kontrol edin|Master'ı kontrol edin|CAN'ı p8608 = 1 ile yeniden başlatın", 1],
+["F13100", "F", "Bilgi koruması / kopya koruma hatası (hafıza kartı)", "Uygun hafıza kartı yok", "Uygun kartı takın|Kapatıp açın|Kopya korumayı devre dışı bırakın (p7765)", 1],
+["F13101", "F", "Kopya koruma etkinleştirilemiyor", "Geçerli hafıza kartı yok", "Geçerli bir hafıza kartı takın", 1],
+["F30001", "F", "Güç ünitesi: Aşırı akım", "Motor kablosunda veya motorda kısa devre ya da toprak kaçağı|Motor gücü sürücü gücüne göre çok farklı|Rampa süresi çok kısa|Motor kablosu çok uzun|Güç ünitesi (IGBT) arızası", "Motor verilerini (p0304, p0305, p0307) ve bağlantı tipini (yıldız/üçgen) kontrol edin|Şebeke kalitesini ve reaktörü kontrol edin|Motor kablosunu sürücüden sökerek motor ve kablo izolasyonunu ölçün|Hızlanma rampasını (p1120) uzatın veya yükü azaltın|Gerekirse güç ünitesini değiştirin", 1],
+["F30002", "F", "Güç ünitesi: DC bara aşırı gerilim", "Şebeke gerilimi çok yüksek|Büyük atalet yavaşlatılırken veya yük aşağı inerken motor enerji geri veriyor|Yavaşlama rampası çok kısa", "Yavaşlama rampasını (p1121) uzatın|Yuvarlama sürelerini ayarlayın|DC bara denetleyicisini etkinleştirin (vektörde p1240, U/f'de p1280)|Şebeke gerilimini ve fazları kontrol edin|Geri veren yüklerde fren direnci veya fren ünitesi kullanın", 1],
+["F30003", "F", "Güç ünitesi: DC bara düşük gerilim", "Şebeke kesintisi veya gerilim çökmesi|Şebeke fazlarından biri eksik|p0210 yanlış girilmiş", "Şebeke gerilimini (p0210) kontrol edin|Giriş sigortalarını ve kontaktörü kontrol edin", 1],
+["F30004", "F", "Sürücü aşırı sıcaklık (soğutucu)", "Fan arızası veya tıkalı|Ortam sıcaklığı yüksek|Darbe frekansı (p1800) yüksek|Sürücü sürekli aşırı yük altında", "Fanı, ortam sıcaklığını ve motor yükünü kontrol edin|Darbe frekansını düşürün", 1],
+["F30005", "F", "Sürücü I²t aşırı yük", "Sürücü uzun süre nominal akımın üstünde çalıştı|Motor gücü sürücüden fazla", "Anma akımlarını kontrol edin|p0640 akım sınırını düşürün|Yükü ve çalışma çevrimini azaltın", 1],
+["F30011", "F", "Şebeke faz kaybı", "Giriş fazlarından biri yok|Sigorta atmış|Motor kablosu sorunu", "Giriş sigortalarını kontrol edin|Motor kablolarını kontrol edin|Üç faz gerilimini ayrı ayrı ölçün", 1],
+["F30015", "F", "Motor kablosunda faz kaybı", "Motor kablosunda faz kopuk|Klemens gevşek|Motor sargısı kopuk", "Motor kablosu ve klemenslerini kontrol edin|Rampa sürelerini (p1120) kontrol edin|Motor sargı dirençlerini üç faz arasında ölçün", 1],
+["F30021", "F", "Güç ünitesi: Toprak kaçağı", "Motor veya motor kablosu toprağa kaçak yapıyor|Kablo hasarlı veya su girmiş|Çok uzun kablonun kapasitif akımı", "Güç kablosu bağlantılarını, motoru, akım trafosunu ve fren bağlantı kablolarını kontrol edin|Motor kablosunu sürücüden sökerek izolasyonu ölçün|Motor kablosu sökülüyken de arıza geliyorsa güç ünitesini değiştirin", 1],
+["F30022", "F", "Güç ünitesi: Uce (IGBT) denetimi", "IGBT Uce denetimi devreye girdi|Çıkışta kısa devre veya toprak kaçağı olabilir", "Motor kablosunu ve motoru kontrol edin|Güç modülünü kontrol edin veya değiştirin", 1],
+["F30027", "F", "Güç ünitesi: DC bara ön şarj süre aşımı", "Ön şarj tamamlanamadı|Şebeke gerilimi düşük|p0210 yanlış", "Şebeke gerilimini kontrol edin|p0210 ayarını kontrol edin", 1],
+["F30035", "F", "Hava girişinde aşırı sıcaklık", "Pano ortam sıcaklığı yüksek|Fan filtresi tıkalı|Fan arızalı", "Fanı ve fan filtrelerini kontrol edin|Ortam sıcaklığının izin verilen aralıkta olduğunu kontrol edin", 1],
+["F30036", "F", "Güç ünitesi iç alanda aşırı sıcaklık", "Havalandırma yetersiz|Fan arızası", "F30035 ile aynı adımlar", 1],
+["F30037", "F", "Doğrultucu aşırı sıcaklık", "Şebeke fazı eksik veya dengesiz|Aşırı yük", "F30035 adımlarını uygulayın|Motor yükünü ve şebeke fazlarını kontrol edin", 1],
+["F30052", "F", "Güç ünitesi veri kaydı hatalı", "Güç modülü verisi hatalı", "Güç modülünü değiştirin|Kontrol ünitesi firmware'ini güncelleyin", 1],
+["F30053", "F", "Güç ünitesi: FPGA veri hatası", "Güç modülünde veri hatası", "Güç modülünü değiştirin", 1],
+["F30059", "F", "Dahili fan arızası", "Fan takılı veya bozuk", "Fanı kontrol edin, gerekirse değiştirin", 1],
+["F30074", "F", "Kontrol ünitesi ve güç modülü arasında haberleşme hatası", "24 V besleme kısa süreli kesilmiş olabilir|Bağlantı gevşek|EMC parazit", "24 V beslemeyi ve bağlantıları kontrol edin|Sorun sürerse değiştirin", 1],
+["F30600", "F", "Güvenlik: STO tetiklendi (güç ünitesi)", "Güvenli moment kapatma (STO) seçildi", "STO'yu seçip sonra kaldırın, ardından arızayı onaylayın", 1],
+["F30662", "F", "Kontrol ünitesi donanım arızası", "Donanım arızası", "Kapatıp açın|Firmware güncelleyin veya Siemens desteğine başvurun", 1],
+["F30664", "F", "Kontrol ünitesi açılışı yarıda kesildi", "Açılış tamamlanamadı", "Kapatıp açın|Firmware güncelleyin veya Siemens desteğine başvurun", 1],
+["F30850", "F", "Güç ünitesi: Yazılım hatası", "Güç modülünde yazılım hatası", "Güç modülünü değiştirin|Veya Siemens desteğine başvurun", 1],
+["A01028", "A", "Yapılandırma hatası", "Hafıza kartındaki parametreler başka bir modüle ait / yüklenen ayarlar sürücüyle uyumsuz", "Modül parametrelerini kontrol edin|p0971 = 1 ile temizleyip gerekirse yeniden devreye alın", 1],
+["A01590", "A", "Motor bakım aralığı doldu", "Bakım süresi geldi", "Motor bakımını yapın", 1],
+["A01666", "A", "Güvenlik: Güvenli onay için F-DI girişinde sürekli 1 sinyali", "F-DI girişi sürekli 1", "F-DI girişini 0 yapın", 1],
+["A01698", "A", "Güvenlik devreye alma modu etkin", "Güvenlik devreye alması sürüyor", "Devreye alma bitince kendiliğinden kalkar", 1],
+["A01699", "A", "Kapatma yolu testi gerekli", "Güvenli kapatma yolu testi zamanı geldi", "Bir sonraki STO kaldırmada kalkar ve izleme süresi sıfırlanır", 1],
+["A01900", "A", "PROFIBUS konfigürasyon telegramı hatalı", "Master ve slave yapılandırması uyuşmuyor", "Master ve slave tarafında bus yapılandırmasını kontrol edin", 1],
+["A01910", "A", "Haberleşme: Set değeri zaman aşımı uyarısı", "Bus bağlantısı kesildi|Master arızası", "Bus bağlantısını ve master'ı kontrol edin|Fieldbus izleme süresini (p2040) gözden geçirin", 1],
+["A01920", "A", "PROFIBUS döngüsel bağlantı kesildi", "Döngüsel bağlantı yok", "Bağlantıyı yeniden kurun|Master'da döngüsel çalışmayı etkinleştirin", 1],
+["A03520", "A", "Sıcaklık sensörü arızası", "Sensör bağlı değil veya hatalı", "Sensör bağlantısını kontrol edin", 1],
+["A05000", "A", "Güç ünitesi: Soğutucu aşırı sıcaklık uyarısı (evirici)", "Fan, ortam sıcaklığı veya aşırı yük", "Ortam sıcaklığını kontrol edin|Yükü ve çalışma çevrimini kontrol edin|Soğutmayı kontrol edin", 1],
+["A05001", "A", "Güç ünitesi: Çip aşırı sıcaklık uyarısı", "Fan, ortam sıcaklığı veya aşırı yük", "Ortam sıcaklığını kontrol edin|Yükü ve çalışma çevrimini kontrol edin|Soğutmayı kontrol edin", 1],
+["A05002", "A", "Güç ünitesi: Hava girişi aşırı sıcaklık uyarısı", "Fan, ortam sıcaklığı veya aşırı yük", "Ortam sıcaklığını kontrol edin|Yükü ve çalışma çevrimini kontrol edin|Soğutmayı kontrol edin", 1],
+["A05004", "A", "Güç ünitesi: Doğrultucu aşırı sıcaklık uyarısı", "Fan, ortam sıcaklığı veya aşırı yük", "Ortam sıcaklığını kontrol edin|Yükü ve çalışma çevrimini kontrol edin|Soğutmayı kontrol edin", 1],
+["A05006", "A", "Güç ünitesi: Termal model aşırı sıcaklık uyarısı", "Fan, ortam sıcaklığı veya aşırı yük", "Ortam sıcaklığını kontrol edin|Yükü ve çalışma çevrimini kontrol edin|Soğutmayı kontrol edin", 1],
+["A07012", "A", "Motor I²t aşırı sıcaklık", "Motor aşırı yüklü", "Motor yükünü azaltın|Ortam sıcaklığını kontrol edin|p0611 ve p0605 ayarlarını kontrol edin", 1],
+["A07015", "A", "Motor sıcaklık sensörü uyarısı", "Sensör bağlantısı hatalı", "Sensör bağlantısını ve p0601'i kontrol edin", 1],
+["A07321", "A", "Otomatik yeniden başlatma etkin", "Bir arıza sonrası sürücü otomatik tekrar başlıyor", "Bilgi amaçlı; sürücü kendiliğinden yeniden başlar", 1],
+["A07400", "A", "Vdc_max denetleyicisi etkin", "Yavaşlarken DC bara gerilimi yükseldi, sürücü rampayı uzatıyor", "Yavaşlama sürelerini artırın veya denetleyiciyi devre dışı bırakın", 1],
+["A07402", "A", "Vdc_min denetleyicisi etkin", "DC bara gerilimi düştü, sürücü enerji toplamak için yavaşlıyor", "Şebeke gerilimini kontrol edin"],
+["A07409", "A", "U/f kontrol: Akım sınırlama denetleyicisi etkin", "Akım sınıra yaklaştı, sürücü hızı veya gerilimi sınırlıyor", "Akım sınırını (p0640) artırın|Yükü azaltın|Hızlanma rampasını uzatın", 1],
+["A07444", "A", "PID otomatik ayarı sürüyor", "Otomatik ayar çalışıyor", "Uyarı kalkana kadar bekleyin", 1],
+["A07805", "A", "Güç ünitesi I²t aşırı yük uyarısı", "Güç ünitesi yükü sınıra yaklaşıyor", "Yükü azaltın|Yük çevrimini uyarlayın|Anma akımlarını kontrol edin", 1],
+["A07850", "A", "Harici uyarı 1", "p2112 ile bağlı sinyal aktif", "Harici nedeni giderin", 1],
+["A07851", "A", "Harici uyarı 2", "Harici uyarı 2 için bağlanan sinyal aktif", "Harici uyarı kaynağını kontrol edin"],
+["A07852", "A", "Harici uyarı 3", "Harici uyarı 3 için bağlanan sinyal aktif", "Harici uyarı kaynağını kontrol edin"],
+["A07903", "A", "Motor hız sapması uyarısı", "Gerçek hız set hızından sapıyor", "p2163 ve/veya p2166'yı artırın|Moment, akım ve güç sınırlarını yükseltin", 1],
+["A07910", "A", "Motor aşırı sıcaklık uyarısı", "Motor sıcaklığı uyarı eşiğini aştı", "Yükü ve ortam sıcaklığını kontrol edin|KTY84 sensörünü kontrol edin", 1],
+["A07920", "A", "Moment/hız zarf eğrisi: çok düşük", "Moment veya hız zarf eğrisinin altında", "Motor-yük bağlantısını (kayış, kaplin) ve parametrelendirmeyi kontrol edin", 1],
+["A07921", "A", "Moment/hız zarf eğrisi: çok yüksek", "Moment veya hız zarf eğrisinin üstünde", "Motor-yük bağlantısını ve parametrelendirmeyi kontrol edin", 1],
+["A07922", "A", "Moment/hız zarf eğrisi: tolerans dışında", "Moment veya hız tolerans dışında", "Motor-yük bağlantısını ve parametrelendirmeyi kontrol edin", 1],
+["A07927", "A", "DC fren etkin", "DC frenleme çalışıyor", "Bilgi amaçlı, işlem gerekmez", 1],
+["A07980", "A", "Dönerek ölçüm etkin", "Motor verisi tanıma (dönerek) çalışıyor", "Bilgi amaçlı, işlem gerekmez", 1],
+["A07981", "A", "Dönerek ölçüm için etkinleştirme yok", "Dönerek ölçüm için gereken etkinleştirme sinyalleri eksik", "Arızaları onaylayın ve eksik sinyalleri verin (r0002 ve r0046'ya bakın)", 1],
+["A07991", "A", "Motor verisi tanıma etkin", "p1900 ile ölçüm seçildi, çalıştırma komutu bekleniyor", "Motoru çalıştırıp motor verisini tanıtın", 1],
+["A07994", "A", "Motor verisi tanıma yapılmadı", "Vektör kontrol için tanıma yapılmamış", "p1900 = 2 ile tanıma yapın"],
+["A08511", "A", "PROFINET: Alma konfigürasyon verisi geçersiz", "Sürücü ve PLC'deki telegram uyuşmuyor", "PROFINET yapılandırmasını kontrol edin (TIA Portal telegram ile p0922 aynı olmalı)", 1],
+["A08526", "A", "PROFINET: Döngüsel bağlantı yok", "Denetleyici döngüsel bağlantıyı kurmadı", "Denetleyicide döngüsel çalışmayı etkinleştirin|İstasyon adı ve IP adresini kontrol edin (r61000, r61001)", 1],
+["A08565", "A", "PROFINET: Ayarlanabilir parametrelerde tutarsızlık", "IP adresi, alt ağ maskesi, ağ geçidi veya istasyon adı hatalı", "IP adresi, alt ağ maskesi ve ağ geçidini kontrol edin|Aynı ismin iki cihazda olmadığından ve isimdeki karakterlerin geçerli olduğundan emin olun", 1],
+["A30016", "A", "Yük gerilimi kapalı", "DC baraya enerji verilmemiş", "Şebeke ve kontaktörü kontrol edin"],
+["A30049", "A", "Dahili fan arızası uyarısı", "Fan bozuk veya bloke", "Fanı kontrol edin, gerekirse değiştirin", 1],
+["A30502", "A", "DC bara aşırı gerilim uyarısı", "Şebeke gerilimi yüksek veya yük enerji veriyor", "Besleme gerilimini (p0210) kontrol edin|Şebeke reaktörü boyutunu kontrol edin", 1],
+["A30920", "A", "Sıcaklık sensörü arızası", "Sensör bağlı değil veya hatalı", "Sensör bağlantısını kontrol edin", 1],
+["A50001", "A", "PROFINET: Konfigürasyon hatası", "PLC ve sürücü konfigürasyonu uyuşmuyor", "Shared Device'ın etkin olup olmadığına bakın (p8929 = 2)", 1],
+["A50010", "A", "PROFINET: İstasyon adı geçersiz", "Sürücü adı TIA Portal'daki ad ile aynı değil", "İstasyon adını (p8920) düzeltin ve p8925 = 2 ile etkinleştirin", 1],
+["A50020", "A", "PROFINET: Shared Device için ikinci denetleyici yok", "Yalnızca tek denetleyici bağlantısı var", "Siemens List Manual'a bakın (yalnız tek PLC kullanıyorsanız bilgi amaçlıdır)", 1],
+["F01010", "F", "Sürücü tipi bilinmiyor", "Takılı güç ünitesi tanınmıyor", "Güç ünitesini değiştirin|Kontrol ünitesine yeniden enerji verin|Firmware güncelleyin", 1],
+["F01054", "F", "Kontrol ünitesi sistem sınırı aşıldı", "İşlem süresi veya tepe yük çok yüksek", "Yükü %100'ün altına indirin|Örnekleme sürelerini ayarlayın|Gereksiz fonksiyonları kapatın", 1],
+["F01107", "F", "Hafıza kartına kayıt başarısız", "Kart arızalı veya dolu", "Kaydı tekrar deneyin|Kartı veya kontrol ünitesini değiştirin", 1],
+["F01112", "F", "Güç ünitesine izin verilmiyor", "Desteklenmeyen güç ünitesi takılı", "İzin verilen bir güç ünitesi takın", 1],
+["F01257", "F", "Kontrol ünitesi firmware eski", "Firmware, kontrol ünitesi veya güç ünitesi için çok eski", "Firmware güncelleyin|Desteklenmiyorsa güç ünitesini değiştirin", 1],
+["F07080", "F", "Kontrol parametresi hatalı", "Kontrol parametresi yanlış girilmiş", "Arıza değerinde belirtilen parametreyi düzeltin", 1],
+["F07082", "F", "Makro uygulanamadı", "Makro dosyası veya parametre geçersiz", "Parametreyi, makro dosyasını ve BICO bağlantısını kontrol edin", 1],
+["F07331", "F", "Flying restart desteklenmiyor", "Seçilen kontrol türü ile uçan start kullanılamıyor", "p1200 = 0 yapın", 1],
+["F07404", "F", "DC bara gerilim izleme Vdc_max", "Şebeke gerilimi çok yüksek veya fren eksik", "Şebeke gerilimini ve p0210'u kontrol edin|Fren modülü veya direncini kontrol edin", 1],
+["F07410", "F", "Akım regülatörü çıkışı sınırda", "Akım akmıyor: motor bağlı değil, kontaktör açık, DC bara yok", "Motor ve kontaktörü kontrol edin|DC bara ve güç ünitesini kontrol edin", 1],
+["F07800", "F", "Güç ünitesi yok", "Güç ünitesi parametreleri okunamıyor", "Enerjiyi kapatıp açın|Güç ünitesi ve kontrol ünitesi bağlantısını kontrol edin|Gerekirse değiştirin", 1],
+["F07810", "F", "Güç ünitesi EEPROM'unda anma verisi yok", "Güç ünitesi hafızası boş", "Güç ünitesini değiştirin veya Siemens servisi arayın", 1],
+["F07894", "F", "Yük izleme: pompa veya fan sıkışmış", "Pompa veya fan tıkanmış", "Tıkanıklığı giderin|p2165 ve p2168 eşiklerini kontrol edin", 1],
+["F07895", "F", "Yük izleme: yüksüz çalışma", "Pompa kuru çalışıyor veya fan kayışı kopmuş", "Akışkan sağlayın veya kayışı değiştirin|p2191 eşiğini kontrol edin", 1],
+["F07950", "F", "Motor parametresi hatalı", "Motor verileri yanlış girilmiş", "Motor etiketiyle karşılaştırıp düzeltin", 1],
+["F07990", "F", "Motor veri tanıma hatalı", "Tanıma işlemi başarısız oldu", "Motor verilerini ve bağlantı tipini kontrol edin|Güç ünitesi ile motor gücü oranını kontrol edin", 1],
+["F08010", "F", "Kontrol ünitesi analog-dijital çevirici hatası", "Kontrol ünitesinin ADC'si veri vermiyor", "Besleme gerilimini kontrol edin|Kontrol ünitesini değiştirin", 1],
+["F06922", "F", "Fren direnci faz kaybı", "Fren direncinin fazlarından biri yok", "Fren direnci besleme kablolarını kontrol edin", 1],
+["F30012", "F", "Güç ünitesi: soğutucu sıcaklık sensörü kopuk", "Soğutucu sensör bağlantısı kesilmiş", "Üretici ile iletişime geçin", 1],
+["F30013", "F", "Güç ünitesi: soğutucu sıcaklık sensörü kısa devre", "Soğutucu sensör kısa devre", "Üretici ile iletişime geçin", 1],
+["F30017", "F", "Güç ünitesi: donanım akım sınırı çok sık devrede", "Donanım akım sınırı tekrar tekrar devreye girdi", "Motor verilerini, kabloları ve yükü kontrol edin|Güç ünitesini kontrol edin", 1],
+["F30024", "F", "Güç ünitesi: termik model aşırı sıcaklık", "Çip ile soğutucu arasındaki sıcaklık farkı çok yüksek", "Yük çevrimini düzenleyin|Fanı, ortam sıcaklığını ve darbe frekansını (p1800) kontrol edin", 1],
+["F30025", "F", "Güç ünitesi: çip aşırı sıcaklık", "Yarı iletken çip aşırı ısındı", "Yük çevrimini düzenleyin|Fanı, ortam sıcaklığını ve darbe frekansını kontrol edin", 1],
+["F30051", "F", "Güç ünitesi: motor freni kısa devre", "Fren klemenslerinde kısa devre", "Freni, bağlantıyı ve kabloyu kontrol edin", 1],
+["F30055", "F", "Güç ünitesi: fren kıyıcı aşırı akım", "Fren kıyıcı aşırı akım çekti", "Fren direncinde kısa devre veya düşük değer olup olmadığını kontrol edin", 1],
+["F30068", "F", "Güç ünitesi: soğutucu sıcaklığı çok düşük", "Soğutucu izin verilen minimum sıcaklığın altında", "Ortam sıcaklığını yükseltin|Gerekirse güç ünitesini değiştirin", 1],
+["F30071", "F", "Güç ünitesinden yeni gerçek değer gelmiyor", "Güç ünitesi ile haberleşme kesildi", "Kontrol ünitesi ve güç ünitesi bağlantısını kontrol edin", 1],
+["F30072", "F", "Güç ünitesine set değer iletilemiyor", "Güç ünitesi ile haberleşme kesildi", "Kontrol ünitesi ve güç ünitesi bağlantısını kontrol edin", 1],
+["F30075", "F", "Güç ünitesi yapılandırması başarısız", "Güç ünitesi yapılandırılamadı", "Arızayı onaylayın|Enerjiyi kapatıp açın|Gerekirse güç ünitesini değiştirin", 1],
+["F30080", "F", "Güç ünitesi: akım çok hızlı artıyor", "Aşırı gerilim bölgesinde akım hızla yükseldi", "Parametreleri, motoru ve kabloları kontrol edin", 1],
+["F30081", "F", "Güç ünitesi: anahtarlama çok sık", "Akım sınırı çok sık devreye girdi", "Parametreleri, motoru ve kabloları kontrol edin", 1],
+["F30805", "F", "Güç ünitesi: EEPROM sağlama toplamı hatası", "Dahili parametre verisi bozuk", "Güç ünitesini değiştirin", 1],
+["A01009", "A", "Kontrol ünitesi aşırı sıcaklık", "Kontrol ünitesi sıcaklığı sınırı aştı", "Hava girişini ve fanı kontrol edin|Kendiliğinden kaybolur", 1],
+["A01678", "A", "Güvenlik: güç ünitesinde STO test durdurması gerekli", "Zorunlu kontrol süresi (p9661) aşıldı", "Klemenslerden STO'yu seçip bırakın", 1],
+["A07200", "A", "Üst kontrol: ON komutu mevcut", "ON/OFF1 komutu aktif", "ON/OFF1 sinyalini 0 yapın", 1],
+["A07401", "A", "DC bara Vdc_max regülatörü devre dışı", "Regülatör sınırı tutamadı ve kapandı", "Giriş gerilimini (p0210) ve yük çevrimini kontrol edin", 1],
+["A07530", "A", "Sürücü veri seti yok", "Seçilen sürücü veri seti (DDS) mevcut değil", "Var olan bir veri seti seçin", 1],
+["A07531", "A", "Komut veri seti yok", "Seçilen komut veri seti (CDS) mevcut değil", "Var olan bir veri seti seçin veya sayısını artırın (p0170)", 1],
+["A07891", "A", "Yük izleme: pompa veya fan sıkışmış", "Pompa veya fan tıkanmış olabilir", "Tıkanıklığı giderin|p2165 ve p2168'i kontrol edin", 1],
+["A07892", "A", "Yük izleme: yüksüz çalışma", "Pompa kuru çalışıyor veya fan kayışı kopmuş", "Akışkan sağlayın veya kayışı değiştirin", 1],
+["A07893", "A", "Yük izleme: pompa kaçağı", "Pompa devresinde kaçak var", "Kaçağı giderin", 1],
+["A07929", "A", "Motor algılanmadı", "Darbe verilince akım çok küçük, motor bulunamadı", "Motor kablolarını kontrol edin|Voltaj yükseltmeyi (p1310) kontrol edin", 1],
+["A30030", "A", "Güç ünitesi: iç sıcaklık alarmı", "İç sıcaklık sınırın üstünde", "Ortam sıcaklığını kontrol edin|Mümkünse fan ekleyin", 1],
+["A30031", "A", "Güç ünitesi: U fazında donanım akım sınırı", "U fazında akım sınırı devreye girdi", "Motor verilerini ve kabloları kontrol edin|Motor tanıma yapın veya p0340 = 3 ile hesaplatın", 1],
+["A30034", "A", "Güç ünitesi: iç aşırı sıcaklık alarmı", "İç alarm eşiğine ulaşıldı", "Ortam sıcaklığını ve iç fanı kontrol edin", 1],
+["A30042", "A", "Güç ünitesi: fan azami çalışma saatine ulaştı", "Fan çalışma saati sınırı doldu", "Fanı değiştirin|Çalışma saati sayacını sıfırlayın", 1],
+["A30057", "A", "Güç ünitesi: şebeke dengesizliği", "Şebeke fazlarında dengesizlik veya faz kaybı", "Şebeke ve motor bağlantılarını kontrol edin", 1],
+["F31100", "F", "Enkoder 1: sıfır işareti mesafe hatası", "Sıfır işareti (R) darbeleri arasındaki mesafe beklenenle uyuşmuyor|Enkoder darbe sayısı (p0408) yanlış girilmiş|Kablo, ekranlama veya konnektör sorunu (parazit)|Enkoder kaplini gevşek, mil kayıyor", "Enkoder darbe sayısını (p0408) enkoder etiketiyle karşılaştırın|Enkoder kablosunu, konnektörü ve ekran bağlantısını kontrol edin|Enkoder kaplinini ve mekanik sabitlemeyi kontrol edin", 0],
+["F31101", "F", "Enkoder 1: sıfır işareti kayıp", "Sıfır işareti (R izi) hiç gelmiyor|Kablo veya konnektörde kopukluk", "Enkoder R (Z) hattını ve kablo bağlantısını kontrol edin|Enkoder tipini (p0404, p0405) ve R izi olup olmadığını kontrol edin", 0],
+["F31103", "F", "Enkoder 1: R izi genlik hatası", "R (referans) izi sinyalinin genliği tolerans dışında|Kablo veya konnektör temassızlığı|Enkoder arızası", "Enkoder kablosunu ve konnektörü kontrol edin|Enkoderi kirlenme ve hasar açısından kontrol edin", 0],
+["F31110", "F", "Enkoder 1: seri haberleşme hatası", "Mutlak enkoderle seri haberleşme kesiliyor|Kablo, ekran veya besleme sorunu", "Enkoder kablosunu, ekranı ve besleme gerilimini kontrol edin|Enkoder tipini ve ayarlarını kontrol edin", 0],
+["F31111", "F", "Enkoder 1: mutlak enkoder dahili hata", "Mutlak enkoder kendi içinde hata bildirdi", "Enkoder besleme gerilimini kontrol edin|Sürerse enkoderi değiştirin", 0],
+["F31112", "F", "Enkoder 1: seri protokolde hata biti set edildi", "Enkoder seri protokolünde hata biti geldi|Enkoder arızası veya aşırı ısınma", "Enkoderi ve besleme gerilimini kontrol edin|Hata bitinin nedenini enkoder dokümanından bulun", 0],
+["F31116", "F", "Enkoder 1: A ve B izi genlik hatası", "A ve B sinyallerinin genliği tolerans dışında|Kablo veya konnektörde temassızlık|Enkoder kirli veya arızalı", "Enkoder kablosunu ve konnektörleri kontrol edin|Enkoderin kirli veya hasarlı olup olmadığına bakın|Besleme gerilimini kontrol edin", 0],
+["F31117", "F", "Enkoder 1: A/B/R sinyalleri ters çevirme hatası", "Kare dalga enkoderde A*, B* ve R* sinyalleri, A, B ve R sinyallerinin tersi değil|Kablo hatalı bağlanmış veya bir hat kopuk|İz izleme ayarı (p0405) yanlış", "Enkoder kablosunu kontrol edin. A, A-, B, B-, Z, Z- hatlarının hepsi bağlı olmalı|Enkoder TTL (RS422) veriyor mu kontrol edin|p0405 ayarını kontrol edin", 0],
+["F31118", "F", "Enkoder 1: hız farkı tolerans dışı", "Ardışık ölçümlerde hız farkı izin verilen değerden büyük|Parazit, kablo veya ekran sorunu|Kaplin kayması", "Enkoder kablosu ekranını ve topraklamasını kontrol edin|Enkoder ve motor kaplinini kontrol edin|Hız farkı eşiğini (p0492) gözden geçirin", 0],
+["F31120", "F", "Enkoder 1: besleme gerilimi hatası", "Enkoder besleme gerilimi yok veya sınır dışında|Besleme hattında kısa devre|Yanlış besleme gerilimi seçilmiş (5 V veya 24 V)", "Enkoder besleme gerilimini ölçün|Besleme hattını kısa devre ve kopukluk açısından kontrol edin|Enkoderin gerilim türüne uygun besleme seçildiğini kontrol edin", 0],
+["F31123", "F", "Enkoder 1: A/B sinyal seviyesi (unipolar) tolerans dışı", "Unipolar A/B sinyal seviyesi tolerans dışında|Kablo veya enkoder sorunu", "Enkoder kablosunu ve bağlantıları kontrol edin|Enkoder tipini ve sinyal seviyesini kontrol edin", 0],
+["F31150", "F", "Enkoder 1: ilk değer atama hatası", "Enkoder başlatılırken hata oluştu", "Enkoder bağlantısını ve besleme gerilimini kontrol edin|Enerjiyi kapatıp açın|Sürerse enkoderi değiştirin", 0],
+["A31920", "A", "Enkoder 1: sıcaklık sensörü hatası", "Sensör kablosu kopuk veya bağlı değil|Ölçülen direnç çok düşük", "Sensör bağlantısını kontrol edin|Sensör arızalıysa değiştirin", 0],
+["F01002", "F", "Dahili yazılım hatası", "Dahili yazılım hatası", "Tüm bileşenlere enerjiyi kapatıp açın|Firmware güncelleyin|Sürerse Siemens desteğine başvurun", 1],
+["F01003", "F", "Hafıza onay gecikmesi", "Hafıza alanı hazır değil", "Enerjiyi kapatıp açın|Sürerse Siemens desteğine başvurun", 1],
+["F01005", "F", "Dosya yükleme veya indirme hatası", "EEPROM veri aktarımı başarısız", "Geçerli firmware veya EEPROM dosyasını hafıza kartına koyun", 1],
+["F01023", "F", "Yazılım zaman aşımı (dahili)", "Dahili zaman aşımı", "Enerjiyi kapatıp açın|Firmware güncelleyin|Sürerse Siemens desteğine başvurun", 1],
+["F01030", "F", "Üst kontrol yaşam sinyali hatası", "Bilgisayardan (üst kontrolden) yaşam sinyali gelmedi", "İzleme süresini artırın veya kapatın", 1],
+["F01042", "F", "İndirme sırasında parametre hatası", "Geçersiz değer veya sınır aşıldı", "Doğru değeri girin|Sınırlayan parametreyi kontrol edin", 1],
+["F01043", "F", "Proje indirmede kritik hata", "Proje indirme sırasında ciddi hata", "Güncel yazılım kullanın|Projeyi çevrimdışı düzeltip tekrar indirin", 1],
+["F01068", "F", "Kontrol ünitesi veri hafızası taştı", "Yüksek hızlı veri hafızası dolu", "Fonksiyon modülünü veya sürücü nesnesini devre dışı bırakın", 1],
+["F01152", "F", "Geçersiz sürücü nesnesi düzeni", "İkiden fazla SERVO/VECTOR/HLA seçilmiş", "İkiyle sınırlayın ve yeniden devreye alın", 1],
+["F01340", "F", "Hatta çok fazla bileşen var", "DRIVE-CLiQ hattı aşırı yüklü", "Kablolamayı kontrol edin|Bileşenleri dağıtın", 1],
+["F01505", "F", "BICO bağlantısı kurulamadı", "Telgraf bağlantısı yapılamadı", "Başka bir bağlantı kurun", 1],
+["F01510", "F", "BICO kaynağı kayan noktalı değil", "Veri tipi yanlış", "Kayan noktalı bir çıkışa bağlayın", 1],
+["F01515", "F", "Yazma izni yok, üst kontrol aktif", "Üst kontrol aktifken komut veri seti değiştirilmeye çalışıldı", "Üst kontrolü geri verin ve işlemi tekrarlayın", 1],
+["F01611", "F", "Güvenlik P1 (CU): izleme kanalı arızası", "Kanallar arası çapraz kontrol hatası", "Çapraz karşılaştırılan verileri kontrol edin|Enerjiyi kapatıp açın", 1],
+["F01640", "F", "Güvenlik P1 (CU): komponent değişimi onayı gerekli", "Güvenlik değiştirilmiş bir komponent algıladı", "Değişimi onaylayın (p9702 = 29)|Parametreleri kaydedin ve arızayı onaylayın", 1],
+["F01649", "F", "Güvenlik P1 (CU): dahili yazılım hatası", "Dahili güvenlik yazılımı hatası", "Enerjiyi kapatıp açın|Güvenliği yeniden devreye alın|Gerekirse kontrol ünitesini değiştirin", 1],
+["F01651", "F", "Güvenlik P1 (CU): zaman dilimi senkronizasyonu başarısız", "İşlemci 1 ile 2 senkronize olamadı", "Enerjiyi kapatıp açın", 1],
+["F01653", "F", "Güvenlik P1 (CU): PROFIBUS/PROFINET yapılandırma hatası", "Üst kontrol ile güvenlik yapılandırması uyuşmuyor", "Master'daki güvenlik slot ayarını düzeltin|PROFIsafe ayarlarını kontrol edin", 1],
+["F01655", "F", "Güvenlik P1 (CU): izleme fonksiyonlarını eşitle", "İşlemciler arasında ortak güvenlik fonksiyonu yok", "Enerjiyi kapatıp açın|EMC ve kablo yollarını kontrol edin", 1],
+["F01658", "F", "Güvenlik P1 (CU): PROFIsafe telgraf numarası uygun değil", "p60022 telgrafı etkin güvenlik fonksiyonlarına uymuyor", "Uygun telgraf numarasını seçin", 1],
+["F01660", "F", "Güvenlik P1 (CU): güvenlik fonksiyonları desteklenmiyor", "Güç ünitesi güvenlik fonksiyonlarını desteklemiyor", "Destekleyen bir güç ünitesi kullanın", 1],
+["F01663", "F", "Güvenlik P1 (CU): SI parametre kopyalama reddedildi", "p9601 = 0 iken kopyalama istendi", "p9700'ü 0 yapın, p9601'i kontrol edin, kopyalamayı tekrarlayın", 1],
+["F01665", "F", "Güvenlik P1 (CU): sistem arızalı", "Açılışta sistem arızası bulundu", "Enerjiyi kapatıp açın|Firmware güncelleyin|Kontrol ünitesinin güç ünitesine bağlı olduğundan emin olun", 1],
+["F01946", "F", "PROFIBUS: Publisher bağlantısı koptu", "Eşler arası döngüsel bağlantı koptu", "Kabloları ve publisher durumunu kontrol edin", 1],
+["F01951", "F", "CU SYNC: uygulama saat çevrimi yok", "Uygulama çevrimi senkronizasyonu başarısız", "Tüm bileşenlere enerjiyi kapatıp açın|Kontrol ünitesi yazılımını güncelleyin", 1],
+["F03000", "F", "NVRAM hatası", "NVRAM işlemi (p7770) hata verdi", "Nedene göre düzeltip işlemi tekrarlayın", 1],
+["F03001", "F", "NVRAM sağlama toplamı hatalı", "NVRAM verisi bozuk, silindi", "Enerjiyi kapatıp açın", 1],
+["F07083", "F", "Makro: ACX dosyası bulunamadı", "Makro dosyası dizinde yok", "Hafıza kartındaki dosyayı kontrol edin", 1],
+["F07084", "F", "Makro: WaitUntil koşulu sağlanmadı", "Koşul denemelerde gerçekleşmedi", "WaitUntil koşullarını düzeltin", 1],
+["F07332", "F", "Flying restart: maksimum hız düşürüldü", "Güç oranı yüksek olduğu için azami hız düşürüldü", "Değişiklik gerekmez, 3000 dev/dk üstünden kaçının", 1],
+["F07435", "F", "Rampa ayarı (enkodersiz vektör)", "Enkodersiz vektör kontrolde rampa tutuldu (p1141)", "p1141 tutmayı kapatın", 1],
+["F07754", "F", "Kapatma valfi yapılandırması hatalı", "Güvenlik ve valf ayarları uyumsuz", "p9601, p9801 ve p0218.0'ı kontrol edin", 1],
+["F07896", "F", "Yük izleme: pompa kaçağı", "Pompa devresinde kaçak (arıza sürümü)", "Kaçağı giderin|p2186, p2188, p2190'ı ayarlayın", 1],
+["F07963", "F", "Sürtünme eğrisi kaydı kesildi", "Kayıt koşulları sağlanmadı", "Etkinleştirme sinyallerini ve hız sınırlarını kontrol edin", 1],
+["F07983", "F", "Dönerek ölçüm: doyma eğrisi", "Doyma eğrisi belirlenemedi", "Atalet, set hız ve sınırları kontrol edin|Ölçümü tekrarlayın", 1],
+["F07984", "F", "Hız regülatörü optimizasyonu: atalet momenti", "Atalet momenti belirlenemedi", "Motor ve atalet verilerini kontrol edin|Ölçümü tekrarlayın", 1],
+["F07985", "F", "Hız regülatörü optimizasyonu: salınım testi", "Salınım testi başarısız", "Verileri ve set hızı kontrol edin|Moment sınırlarını artırın", 1],
+["F07986", "F", "Dönerek ölçüm: rampa", "İki yön de engelli", "Bir yönü serbest bırakın (p1110 veya p1111)", 1],
+["F07988", "F", "Dönerek ölçüm: fonksiyon seçilmedi", "p1959'da fonksiyon seçilmemiş", "En az bir optimizasyon fonksiyonu seçin", 1],
+["F07967", "F", "Kutup konumu tanıma hatalı", "Kutup konumu tanıma sırasında hata", "Enerjiyi kapatıp açın", 1],
+["F07968", "F", "Lq-Ld ölçümü hatalı", "Lq-Ld ölçümünde hata", "Motor bağlantısını ve verilerini kontrol edin|Tekniği tekrarlayın veya kapatın (p1909)", 1],
+["F07969", "F", "Kutup konumu tanıma hatalı", "Kutup konumu tanımada hata", "Motor bağlantısını ve verilerini kontrol edin|Mili sabit tutun", 1],
+["F08701", "F", "CAN: NMT durumu değişti", "NMT durumu operasyonel moddan çıktı", "Gerekmiyor, arızayı onaylayıp devam edin", 1],
+["F08702", "F", "CAN: RPDO zaman aşımı", "RPDO izleme süresi doldu", "Bus kablosunu ve master'ı kontrol edin|p8699'u artırın", 1],
+["F13009", "F", "Lisans: OA uygulaması lisanssız", "Lisanslı uygulamanın lisansı yok", "Lisans anahtarını girin veya uygulamayı kapatın (p4956)", 1],
+["F13102", "F", "Know-how koruması: korumalı veri tutarsız", "Korumalı dosya sağlama toplamı hatalı", "Kartta projeyi değiştirin veya fabrika ayarına dönüp yeniden indirin", 1],
+["F30065", "F", "Voltaj ölçüm değerleri mantıksız", "Faz gerilim ölçümü anlamsız", "Gerilim ölçümünü kapatın (p0247.0 = 0)", 1],
+["F30105", "F", "Güç ünitesi: gerçek değer algılama hatası", "Güç katı adaptöründe yanlış değer kanalı", "Tanı parametrelerini inceleyin|Bileşenleri kontrol edin", 1],
+["F30611", "F", "Güvenlik P2: izleme kanalı arızası", "Kanallar arası çapraz kontrol hatası", "Çapraz verileri kontrol edin|Uyuşmazlık süresini ve kablolamayı kontrol edin", 1],
+["F30625", "F", "Güvenlik P2: güvenlik verisinde yaşam sinyali hatası", "Güvenlik verisinde yaşam sinyali yok", "STO'yu seçip bırakın|EMC ve kablolamayı kontrol edin", 1],
+["F30649", "F", "Güvenlik P2: dahili yazılım hatası", "Dahili güvenlik yazılımı hatası", "Enerjiyi kapatıp açın|Güvenliği yeniden devreye alın", 1],
+["F30650", "F", "Güvenlik P2: kabul testi gerekli", "Kabul testi gerekli", "Güvenlik devreye almasını veya kabul testini yapın", 1],
+["F30651", "F", "Güvenlik P2: kontrol ünitesi ile senkronizasyon başarısız", "Zaman dilimi senkronizasyonu başarısız", "Enerjiyi kapatıp açın", 1],
+["F30655", "F", "Güvenlik P2: izleme fonksiyonlarını eşitle", "Ortak güvenlik fonksiyonu seti bulunamadı", "Enerjiyi kapatıp açın|EMC ve kablo yollarını kontrol edin", 1],
+["F30802", "F", "Güç ünitesi: zaman dilimi taşması", "Zaman dilimi taştı", "Tüm bileşenlere enerjiyi kapatıp açın|Firmware güncelleyin", 1],
+["F30804", "F", "Güç ünitesi: CRC hatası", "Güç ünitesi sağlama toplamı hatası", "Tüm bileşenlere enerjiyi kapatıp açın|Firmware güncelleyin", 1],
+["F30809", "F", "Güç ünitesi: anahtarlama bilgisi geçersiz", "Anahtarlama durum kelimesinde bitiş işareti yok", "Enerjiyi kapatıp açın|Firmware güncelleyin", 1],
+["F30903", "F", "Güç ünitesi: I2C bus hatası", "EEPROM veya ADC ile I2C haberleşme hatası", "Firmware güncelleyin veya modülü değiştirin", 1],
+["F30950", "F", "Güç ünitesi: dahili yazılım hatası", "Dahili yazılım hatası", "Firmware güncelleyin|Teknik destekle iletişime geçin", 1],
+["F35950", "F", "Terminal modülü: dahili yazılım hatası", "Terminal modülü yazılım hatası", "Terminal modülü firmware'ini güncelleyin", 1],
+["F50510", "F", "FBLOCKS: çalışma grubu kaydı reddedildi", "Çok fazla donanım örnekleme süresi atanmış", "Kullanılabilir örnekleme sürelerini kontrol edin (r7903)", 1],
+["F50511", "F", "FBLOCKS: serbest blok için hafıza yok", "Kontrol ünitesi hafızası yetersiz", "Gerekmiyor", 1],
+["A01016", "A", "Firmware değişti", "Hafızadaki firmware dosyası değişmiş", "Firmware hafızasını fabrika durumuna getirin", 1],
+["A01017", "A", "Bileşen listeleri değişti", "Korumalı veri dosyası değişmiş", "Dosyayı fabrika durumuna getirin", 1],
+["A01019", "A", "Çıkarılabilir ortama yazma başarısız", "Yazma erişimi başarısız", "Ortamı kontrol edin veya değiştirin|USB bağlantısını ayırın", 1],
+["A01020", "A", "RAM diske yazma başarısız", "Yazma erişimi başarısız", "Sistem günlük dosya boyutunu ayarlayın (p9930)", 1],
+["A01045", "A", "Yapılandırma verisi geçersiz", "Kayıtlı bazı parametreler kabul edilmedi", "r9406–r9408'i kontrol edin|Fabrika ayarına dönüp yeniden yükleyin", 1],
+["A01049", "A", "Dosyaya yazılamıyor", "PS dosyası yazma korumalı", "Yazma korumasını kaldırın|Tekrar kaydedin (p0971 = 1)", 1],
+["A01064", "A", "Kontrol ünitesi dahili hata (CRC)", "Program hafızasında sağlama toplamı hatası", "Enerjiyi kapatıp açın|Firmware güncelleyin", 1],
+["A01066", "A", "Tampon hafıza %70 dolu", "Kalıcı tampon %70'e ulaştı", "Tamponu kapatın veya temizleyin (p0014)|p0971 = 1 ile kaydedin", 1],
+["A01067", "A", "Tampon hafıza %100 dolu", "Tampon doldu, değişiklikler kaydedilmiyor", "Tamponu kapatın veya temizleyin|p0971 = 1 ile kaydedin", 1],
+["A01069", "A", "Yedek ve cihaz uyumsuz", "Yedek başka bir cihaza ait", "Uyumlu kart takın veya kartsız çalıştırın", 1],
+["A01654", "A", "Güvenlik P1 (CU): PROFIsafe yapılandırması farklı", "Üst F-PLC telgrafı sürücü ayarlarıyla uyuşmuyor", "PROFIsafe yapılandırmasını iki tarafta eşitleyin", 1],
+["A01788", "A", "Güvenlik: otomatik test durdurması STO bırakılmasını bekliyor", "STO hareket izlemeyle seçili", "STO'yu bırakın ve nedenleri giderin", 1],
+["A01790", "A", "Güvenlik: STO terminalleri nedeniyle açılış durduruldu", "Güç ünitesi terminallerinde STO aktif", "STO terminallerini (STO_A/STO_B) 24 V'a bağlayın|DIP anahtarlarını kontrol edin", 1],
+["A01796", "A", "Güvenlik P1 (CU): haberleşme bekleniyor", "PROFIsafe haberleşmesi bekleniyor", "PROFIsafe mesajlarını ve F-Host durumunu kontrol edin", 1],
+["A01953", "A", "CU SYNC: senkronizasyon tamamlanmadı", "Saat senkronizasyonu tamamlanamadı", "Enerjiyi kapatıp açın", 1],
+["A03510", "A", "Kalibrasyon verisi mantıksız", "Analog giriş kalibrasyon verisi geçersiz", "Enerjiyi kapatıp açın|Tekrarlarsa modülü değiştirin", 1],
+["A05065", "A", "Voltaj ölçüm değerleri mantıksız", "Gerilim ölçümü anlamsız değerler veriyor", "Gerilim ölçümünü kapatın (p0247.0 = 0)", 1],
+["A06921", "A", "Fren direnci faz asimetrisi", "Fren dirençleri dengesiz veya DC bara salınımı", "Besleme kablolarını kontrol edin", 1],
+["A07014", "A", "Motor sıcaklık modeli yapılandırma uyarısı", "Model sıcaklığı kaydedilemiyor", "p0610 = 2 yapın", 1],
+["A07089", "A", "Birim değişimi: fonksiyon modülü etkinleştirme engelli", "Birim değişiminden sonra modül etkinleştirildi", "Birimleri fabrika ayarına getirin", 1],
+["A07092", "A", "Atalet momenti kestiricisi henüz hazır değil", "Kestirici geçerli değer üretmedi", "Kestirici hazır olunca işlemi tekrarlayın", 1],
+["A07094", "A", "Genel parametre sınırı aşıldı", "Parametre otomatik olarak sınıra çekildi", "Ayarlanan değerleri kontrol edin", 1],
+["A07352", "A", "Limit şalteri sinyalleri mantıksız", "Limit girişleri geçersiz veya ikisi de 0", "BICO (p3342, p3343) ve sensörleri kontrol edin", 1],
+["A07428", "A", "Teknoloji regülatörü parametre hatası", "Üst çıkış sınırı alt sınırın altında", "p2291'i p2292'den yüksek yapın", 1],
+["A07960", "A", "Sürtünme eğrisi hatalı", "Sürtünme eğrisi koşulları sağlanmadı", "Koşulları sağlayın|Motor verisi değiştiyse p0340 = 5 ile yeniden hesaplayın", 1],
+["A07961", "A", "Sürtünme eğrisi kaydı etkin", "Otomatik sürtünme kaydı açık", "Gerekmiyor", 1],
+["A08564", "A", "PN/COMM BOARD: yapılandırma dosyasında sözdizimi hatası", "Yapılandırma dosyasında hata", "PROFINET ayarlarını (p8920 ve sonrası) düzeltip etkinleştirin", 1],
+["A08751", "A", "CAN: telgraf kaybı", "Alınan telgraf kayboldu", "Alma mesaj çevrim sürelerini artırın", 1],
+["A08752", "A", "CAN: hata sayacı aşıldı", "Hata sayacı 127'nin üstünde", "Kabloyu kontrol edin|Baud hızını ve bit zamanlamasını gözden geçirin", 1],
+["A08753", "A", "CAN: mesaj tamponu taştı", "Tampon taştı", "Kablo, baud hızı ve bit zamanlamasını kontrol edin", 1],
+["A08760", "A", "CAN: IF PZD azami boyutu aşıldı", "Proses veri boyutu aşıldı", "Daha az proses veri kelimesi eşleyin", 1],
+["A08800", "A", "PROFIenergy tasarruf modu etkin", "Enerji tasarruf modu etkin", "Moddan çıkınca kendiliğinden kaybolur", 1],
+["A30032", "A", "Güç ünitesi: V fazında donanım akım sınırı", "V fazında akım sınırı devreye girdi", "A30031 ile aynı kontrolleri yapın", 1],
+["A30033", "A", "Güç ünitesi: W fazında donanım akım sınırı", "W fazında akım sınırı devreye girdi", "A30031 ile aynı kontrolleri yapın", 1],
+["A30054", "A", "Güç ünitesi: fren açılırken düşük gerilim", "Fren açılırken besleme 21,4 V altında", "24 V beslemenin değerini ve kararlılığını kontrol edin", 1],
+["A30065", "A", "Voltaj ölçüm değerleri mantıksız", "Faz gerilim ölçümü anlamsız", "Gerilim ölçümünü kapatın (p0247.0 = 0)", 1],
+["A30693", "A", "Güvenlik P2: güvenlik ayarları değişti, enerji kapat-aç gerekli", "Güvenlik parametreleri değişti", "RAM'den ROM'a kopyalayın|Enerjiyi kapatıp açın", 1],
+["A30788", "A", "Otomatik test durdurması: STO bırakılmasını bekliyor", "STO seçili veya güvenlik mesajı var", "STO'yu bırakın, nedenleri giderin ve onaylayın", 1],
+["A30810", "A", "Güç ünitesi: watchdog zamanlayıcı", "Önceki reset watchdog taşmasından", "Tüm bileşenlere enerjiyi kapatıp açın|Firmware güncelleyin", 1],
+["A30999", "A", "Güç ünitesi: bilinmeyen uyarı", "Güç ünitesi uyarısı kontrol ünitesi tarafından anlaşılamadı", "Güç ünitesi ve kontrol ünitesi firmware sürümlerini eşleştirin", 1],
+["A50011", "A", "Ethernet/IP: yapılandırma hatası", "Telgraf uzunluğu uyuşmuyor", "Telgraf uzunluk ayarını kontrol edin (p0922)", 1],
+["A50513", "A", "FBLOCKS: sıra değeri zaten atanmış", "Çalışma sıra değeri tekrar kullanılmış", "Kullanılmayan bir sıra değeri atayın", 1]
+];
+FAULTS.sort(function(a,b){if(a[1]!==b[1])return a[1]==="F"?-1:1;return parseInt(a[0].slice(1),10)-parseInt(b[0].slice(1),10)});
+var PARAMS=[
+["r0002", "Sürücü çalışma durumu", "Sürücünün hangi durumda olduğunu sayı ile gösterir (örn. çalışıyor, çalıştırma engeli var)"],
+["r0018", "Kontrol ünitesi firmware sürümü", "Sürücünün yazılım sürümü. List Manual'ı bu sürüme göre seçin"],
+["r0020", "Hız set değeri (yumuşatılmış)", "Sürücünün içinde kullandığı set hızı"],
+["r0021", "Gerçek hız (yumuşatılmış)", "Motorun hesaplanan hızı, dev/dk"],
+["r0022", "Gerçek hız (dev/dk, yumuşatılmış)", "Motorun hesaplanan hızı"],
+["r0024", "Çıkış frekansı", "Hz"],
+["r0025", "Çıkış gerilimi", "V"],
+["r0026", "DC bara gerilimi", "V. Bakım öncesi bu değer sıfıra inmeli"],
+["r0027", "Akım (mutlak, yumuşatılmış)", "A"],
+["r0031", "Moment gerçek değeri", "Nm"],
+["r0032", "Aktif güç", "kW"],
+["r0034", "Motor termik yüklenme", "% olarak, motor sıcaklık modeli"],
+["r0035", "Motor sıcaklığı", "Sensör varsa °C"],
+["r0036", "Güç ünitesi I²t yüklenmesi", "% olarak, 100'e yaklaşınca F30005 riski"],
+["r0037", "Güç ünitesi sıcaklıkları", "Soğutucu ve çip sıcaklığı"],
+["r0039", "Enerji sayacı", "kWh cinsinden çekilen enerji"],
+["r0046", "Eksik etkinleştirme sinyalleri", "Bit bit hangi sinyalin eksik olduğunu gösterir (A07981 için)"],
+["r0048", "Çalışma saati sayacı", "Sürücünün toplam çalışma süresi"],
+["r0052", "Durum kelimesi 1", "Sürücü durum bitleri"],
+["r0054", "Kontrol kelimesi 1", "Sürücünün aldığı komut bitleri"],
+["r0063", "Gerçek hız (ham)", "Yumuşatılmamış hız değeri"],
+["r0066", "Çıkış frekansı (ham)", "Hz"],
+["r0067", "Maksimum çıkış akımı", "A, sürücünün o anda verebileceği en yüksek akım"],
+["r0068", "Akım (mutlak, ham)", "A"],
+["r0070", "DC bara gerilimi (ham)", "V"],
+["r0072", "Çıkış gerilimi (ham)", "V"],
+["r0074", "Modülasyon derinliği", "%, yüksek değer çıkış geriliminin sınıra dayandığını gösterir"],
+["r0076", "Manyetik alan akımı (gerçek)", "A, vektör kontrolde"],
+["r0078", "Moment akımı (gerçek)", "A, vektör kontrolde"],
+["r0080", "Moment gerçek değeri (ham)", "Nm"],
+["r0082", "Aktif güç (ham)", "kW"],
+["r0200", "Güç ünitesi kod numarası (gerçek)", "Takılı güç modülünün kimliği"],
+["r0206", "Güç ünitesi anma gücü", "kW. Motor gücüyle (p0307) karşılaştırın"],
+["r0207", "Güç ünitesi anma akımı", "A"],
+["r0208", "Güç ünitesi anma şebeke gerilimi", "V"],
+["r0209", "Güç ünitesi maksimum akımı", "A"],
+["r0722", "Dijital girişlerin durumu", "Bit bit, hangi girişin 1 olduğunu gösterir"],
+["r0747", "Dijital çıkışların durumu", "Bit bit"],
+["r0752", "Analog giriş gerçek değeri", "V veya mA"],
+["r0945", "Arıza kodu (kayıt)", "Arıza hafızasındaki kodlar"],
+["r0947", "Arıza numarası", "En son arıza kodu (kayıt)"],
+["r0948", "Arıza zamanı", "Arızanın oluştuğu an (ms)"],
+["r0949", "Arıza değeri", "Arızaya ait ek bilgi"],
+["r0964", "Cihaz kimliği", "[0] üretici, [1] cihaz tipi, [2] firmware sürümü"],
+["r0967", "Kontrol kelimesi 1 (PROFIdrive)", "Sürücünün aldığı komut kelimesi"],
+["r0968", "Durum kelimesi 1 (PROFIdrive)", "Sürücünün gönderdiği durum kelimesi"],
+["r1119", "Rampa girişi set değeri", "Rampa üretecine giren hız"],
+["r1150", "Rampa çıkışı set değeri", "Rampadan çıkan hız"],
+["r1538", "Etkin üst moment sınırı", "Nm, F07900 için"],
+["r1539", "Etkin alt moment sınırı", "Nm, F07900 için"],
+["r2050", "PZD alınan kelime (PLC → sürücü)", "Telegramda PLC'den gelen kelimeler, indeks 0, 1, 2 ... diye okunur"],
+["r2090", "PZD1 alınan bitler", "PLC'den gelen ilk kelimenin bitleri (kontrol kelimesi)"],
+["r2110", "Uyarı numarası", "Aktif uyarının kayıt numarası"],
+["r2114", "Sistem çalışma süresi", "Toplam çalışma süresi sayacı"],
+["r2122", "Uyarı kodu", "Son aktif uyarı"],
+["r2131", "Gerçek arıza kodu", "Şu an aktif arıza kodu (0 = arıza yok)"],
+["r2132", "Gerçek uyarı kodu", "Şu an aktif uyarı kodu (0 = uyarı yok)"],
+["r2294", "Teknoloji denetleyici çıkışı", "PID çıkışı, %"],
+["r61000", "PROFINET istasyon adı (gerçek)", "Sürücünün şu an kullandığı ad"],
+["r61001", "PROFINET IP adresi (gerçek)", "Sürücünün şu an kullandığı IP"],
+["p0003", "Erişim seviyesi", "1 = standart, 2 = genişletilmiş, 3 = uzman"],
+["p0010", "Devreye alma filtresi", "0 = hazır/çalışma, 1 = hızlı devreye alma, 30 = fabrika ayarı"],
+["p0015", "Makro seçimi", "Hazır bağlantı (terminal veya haberleşme) şablonu seçer"],
+["p0100", "50/60 Hz seçimi", "0 = Avrupa (kW, 50 Hz), 1 = ABD (hp, 60 Hz)"],
+["p0170", "Komut veri seti sayısı (CDS)", "Birden fazla komut/set değer ayarı gerekiyorsa artırılır"],
+["p0180", "Sürücü veri seti sayısı (DDS)", "Birden fazla motor veya ayar seti için"],
+["p0210", "Şebeke gerilimi", "V. Hatalı olursa F30002, F30003, F06310"],
+["p0230", "Motor tarafı filtre tipi", "Çıkış reaktörü, sinüs filtresi vb. takılıysa seçilir"],
+["p0233", "Güç ünitesi motor reaktörü", "mH, takılı reaktörün değeri"],
+["p0290", "Güç ünitesi aşırı yük tepkisi", "Aşırı yükte sürücünün ne yapacağını seçer"],
+["p0292", "Güç ünitesi sıcaklık uyarı eşiği", "Soğutucu sıcaklığı uyarısı için fark değeri"],
+["p0295", "Fan gecikmeli durma süresi", "s, sürücü durduktan sonra fanın çalışmaya devam süresi"],
+["p0300", "Motor tipi", "1 = asenkron"],
+["p0304", "Motor anma gerilimi", "Etiketten, V"],
+["p0305", "Motor anma akımı", "Etiketten, A"],
+["p0307", "Motor anma gücü", "Etiketten, kW"],
+["p0308", "Motor cos φ", "Etiketten"],
+["p0309", "Motor verimi", "% ya da cos φ ile birlikte kullanılır"],
+["p0310", "Motor anma frekansı", "Etiketten, Hz"],
+["p0311", "Motor anma hızı", "Etiketten, dev/dk"],
+["p0322", "Motor maksimum hızı", "dev/dk"],
+["p0335", "Motor soğutma tipi", "Kendinden soğutmalı veya harici fanlı"],
+["p0340", "Motor parametrelerini hesapla", "1 = etiket değerlerinden tüm motor/denetleyici parametrelerini hesapla"],
+["p0341", "Motor atalet momenti", "kg·m², yük atalet oranıyla (p0342) birlikte hız kontrolcüsünü etkiler"],
+["p0350", "Motor stator direnci (soğuk)", "Ω, motor verisi tanıma ile ölçülür"],
+["p0352", "Kablo direnci", "Ω, uzun motor kablosunda dikkate alınır"],
+["p0354", "Motor rotor direnci (soğuk)", "Ω"],
+["p0356", "Motor stator kaçak endüktansı", "mH"],
+["p0360", "Motor ana endüktansı", "mH"],
+["p0400", "Enkoder tipi seçimi", "Enkoder kullanıyorsanız seçilir"],
+["p0408", "Enkoder darbe sayısı", "Devir başına"],
+["p0500", "Teknoloji uygulaması", "Standart, pompa/fan vb."],
+["p0505", "Birim sistemi seçimi", "1 = SI (metrik)"],
+["p0601", "Motor sıcaklık sensörü tipi", "PTC, KTY84, PT1000 vb."],
+["p0604", "Motor sıcaklık uyarı eşiği", "A07910 için"],
+["p0605", "Motor sıcaklık arıza eşiği", "F07011 için"],
+["p0610", "Motor aşırı sıcaklık tepkisi", "Sıcaklık eşiği aşılınca sürücünün uyarı mı arıza mı vereceğini seçer"],
+["p0611", "Motor I²t modeli termik zaman sabiti", "s, A07012 için"],
+["p0625", "Motor ortam sıcaklığı", "°C, termik model için"],
+["p0640", "Akım sınırı", "A. Aşırı akım hatalarında ilk bakılacak yer"],
+["p0700", "Komut kaynağı", "Terminal, haberleşme veya panel seçimi"],
+["p0701", "Dijital giriş 0 fonksiyonu", "Aynı mantıkla p0702, p0703 ..."],
+["p0702", "Dijital giriş 1 fonksiyonu", "Terminal 1. p0703, p0704 ... aynı mantıkla"],
+["p0724", "Dijital giriş filtre süresi", "ms, parazit ve sıçramayı filtreler"],
+["p0730", "Dijital çıkış 0 sinyal kaynağı", "DO0 (röle) çıkışının hangi sinyali vereceğini seçer (örn. arıza, çalışıyor)"],
+["p0731", "Dijital çıkış 1 sinyal kaynağı", "DO1 çıkışının hangi sinyali vereceğini seçer (örn. r0052.3 = arıza var)"],
+["p0748", "Dijital çıkışları ters çevir", "Çıkışın mantığını tersler"],
+["p0753", "Analog giriş filtre süresi", "ms, dalgalı sinyalleri yumuşatır"],
+["p0756", "Analog giriş tipi", "0-10 V, 4-20 mA vb."],
+["p0757", "Analog giriş x1", "Ölçek: giriş gerilimi veya akımı alt noktası"],
+["p0758", "Analog giriş y1", "Ölçek: x1'e karşılık gelen yüzde değeri"],
+["p0759", "Analog giriş x2", "Ölçek: üst nokta"],
+["p0760", "Analog giriş y2", "Ölçek: x2'ye karşılık gelen yüzde değeri"],
+["p0761", "Analog giriş kablo kopukluğu eşiği", "Altına düşünce F03505 gelir"],
+["p0762", "Kablo kopukluğu gecikmesi", "ms"],
+["p0771", "Analog çıkış sinyal kaynağı", "Çıkışta hangi değerin (hız, akım vb.) gösterileceği"],
+["p0776", "Analog çıkış tipi", "0-20 mA, 4-20 mA veya 0-10 V seçimi"],
+["p0810", "Komut veri seti seçimi (bit 0)", "CDS değiştirmek için sinyal kaynağı"],
+["p0840", "ON/OFF1 komut kaynağı", "Çalıştırma komutunun nereden geleceği (BICO)"],
+["p0844", "OFF2 kaynağı", "Serbest durdurma sinyali"],
+["p0848", "OFF3 kaynağı", "Hızlı durdurma sinyali"],
+["p0852", "Çalışmaya izin kaynağı", "Etkinleştirme sinyali"],
+["p0854", "PLC kontrolü kaynağı", "Kontrol kelimesi bit 10'a bağlıdır"],
+["p0861", "Şebeke kontaktörü izleme süresi", "ms, F07300 için"],
+["p0922", "PROFIdrive telegram seçimi", "1 = Standart Telegram 1, 999 = serbest telegram (BICO ile r2050/p2051 bağlanır). TIA Portal'daki seçimle aynı olmalı"],
+["p0952", "Arıza sayacı", "Kayıtlı arıza sayısı"],
+["p9400", "Güvenli kart çıkarma", "2 = kartı çıkarmaya hazırla. 3 olunca kartı çıkarabilirsiniz"],
+["p0970", "Parametreleri sıfırla", "1 = fabrika ayarı (önce p0010 = 30)"],
+["p0971", "Kalıcı kaydet", "1 = RAM'den kalıcı belleğe kaydet"],
+["p0972", "Sürücüyü yeniden başlat (reset)", "Donanımsal yeniden başlatma"],
+["p1000", "Hız set değeri kaynağı", "Analog, sabit hız, haberleşme vb."],
+["p1001", "Sabit hız 1", "dev/dk"],
+["p1002", "Sabit hız 2", "dev/dk. p1003, p1004 ... aynı mantıkla"],
+["p1016", "Sabit hız seçim modu", "1 = doğrudan (tek giriş = tek hız), 2 = ikili kod"],
+["p1020", "Sabit hız seçimi (bit 0)", "Hangi sinyalin sabit hızı seçtiği (BICO)"],
+["p1030", "Motorlu potansiyometre ayarı", "MOP (yukarı/aşağı butonla hız) davranışı"],
+["p1035", "MOP: artır", "Hızı artıran sinyal kaynağı"],
+["p1036", "MOP: azalt", "Hızı azaltan sinyal kaynağı"],
+["p1040", "MOP başlangıç değeri", "dev/dk"],
+["p1055", "Jog bit 0 kaynağı", "Jog (kısa süreli döndürme) komutu"],
+["p1058", "Jog 1 hız set değeri", "dev/dk"],
+["p1070", "Ana set değeri kaynağı", "BICO ile bağlanır"],
+["p1080", "Minimum hız", "dev/dk"],
+["p1082", "Maksimum hız", "dev/dk"],
+["p1083", "Pozitif yönde hız sınırı", "dev/dk"],
+["p1086", "Negatif yönde hız sınırı", "dev/dk (eksi değer girilir)"],
+["p1110", "Negatif yönü engelle", "Sinyal ile ters yön engellenir"],
+["p1111", "Pozitif yönü engelle", "Sinyal ile ileri yön engellenir"],
+["p1113", "Set değeri ters çevirme kaynağı", "Yön değiştirme sinyali"],
+["p1120", "Hızlanma süresi", "s"],
+["p1121", "Yavaşlama süresi", "s"],
+["p1130", "Rampa başlangıç yuvarlama süresi", "s, hızlanmayı yumuşatır"],
+["p1131", "Rampa bitiş yuvarlama süresi", "s"],
+["p1135", "OFF3 yavaşlama süresi", "Hızlı durdurma rampası, s"],
+["p1140", "Rampa üreteci etkinleştirme", "Kontrol kelimesi bit 4'e bağlıdır"],
+["p1141", "Rampa üreteci başlatma", "Kontrol kelimesi bit 5'e bağlıdır"],
+["p1142", "Hız set değeri etkinleştirme", "Kontrol kelimesi bit 6'ya bağlıdır"],
+["p1200", "Yakalama (flying restart) modu", "Dönen motoru yakalayarak başlatma"],
+["p1201", "Yakalama etkinleştirme kaynağı", "Dönen motoru yakalama için"],
+["p1202", "Yakalama arama akımı", "% olarak. F07330'da artırın"],
+["p1203", "Yakalama arama hızı faktörü", "Küçük değer aramayı yavaşlatır, daha güvenli yapar"],
+["p1206", "Otomatik yeniden başlatma yapılmayacak arızalar", "Listedeki arızalar için sürücü kendiliğinden başlamaz"],
+["p1210", "Otomatik yeniden başlatma modu", "Arıza sonrası kendiliğinden tekrar başlatma (değer tablosuna bakın)"],
+["p1211", "Otomatik yeniden başlatma deneme sayısı", "Arıza sonrası kaç kez tekrar denesin"],
+["p1212", "Yeniden başlatma bekleme süresi", "s, denemeler arası"],
+["p1213", "Otomatik yeniden başlatma izleme süresi", "s"],
+["p1215", "Motor tutma freni yapılandırması", "0 = fren yok, 1 = fren rölesi sürücüyle kontrol edilir"],
+["p1216", "Fren açma süresi", "ms, fren açılana kadar bekleme"],
+["p1217", "Fren kapama süresi", "ms"],
+["p1226", "Sıfır hız algılama eşiği", "dev/dk"],
+["p1228", "Darbe kesme gecikmesi", "s, durma sonrası çıkışı kapatma gecikmesi"],
+["p1230", "DC fren etkinleştirme kaynağı", "Sinyal ile DC frenleme"],
+["p1232", "DC fren akımı", "A, motoru durdururken uygulanan"],
+["p1233", "DC fren süresi", "s"],
+["p1234", "DC fren başlama hızı", "dev/dk, bu hızın altında DC fren devreye girer"],
+["p1240", "Vdc denetleyici ayarı (vektör)", "Aşırı gerilimden kaçınma"],
+["p1255", "Kinetik tamponlama süre sınırı", "s, F07406 için"],
+["p1257", "Kinetik tamponlama hız eşiği", "dev/dk, F07405 için"],
+["p1280", "Vdc denetleyici ayarı (U/f)", "Aşırı gerilimden kaçınma"],
+["p1300", "Kontrol tipi", "0 = lineer U/f, 1 = FCC'li U/f, 2 = parabolik U/f, 20 = enkodersiz vektör hız kontrolü, 21 = enkoderli vektör"],
+["p1310", "Sabit gerilim yükseltme (boost)", "% , U/f modunda düşük hızda momenti artırır"],
+["p1311", "Hızlanmada gerilim yükseltme", "%"],
+["p1312", "Kalkışta gerilim yükseltme", "%"],
+["p1335", "Kayma kompanzasyonu", "U/f modunda yükte hız düşmesini azaltır"],
+["p1338", "Rezonans sönümleme kazancı", "U/f modunda motor titreşimi için"],
+["p1340", "Imax denetleyicisi P kazancı", "Akım sınırlayıcı denetleyici"],
+["p1341", "Imax denetleyicisi I süresi", "ms"],
+["p1452", "Hız ölçüm yumuşatma süresi", "ms, vektör kontrolde"],
+["p1470", "Hız denetleyicisi (enkodersiz) P kazancı", "Vektör kontrolde ayar"],
+["p1472", "Hız denetleyicisi (enkodersiz) I süresi", "ms"],
+["p1520", "Moment sınırı üst", "Nm"],
+["p1521", "Moment sınırı alt", "Nm (eksi değer)"],
+["p1530", "Güç sınırı (motor modu)", "kW"],
+["p1531", "Güç sınırı (generatör modu)", "kW (eksi değer)"],
+["p1800", "Darbe frekansı", "Yüksek değer gürültüyü azaltır, ısınmayı artırır"],
+["p1900", "Motor verisi tanıma seçimi", "2 = duruyorken ölçüm"],
+["p2000", "Referans hız", "dev/dk. Telegram 1'de %100 = 16384 bu hıza karşılık gelir"],
+["p2001", "Referans gerilim", "V"],
+["p2002", "Referans akım", "A"],
+["p2003", "Referans moment", "Nm"],
+["p2020", "RS485 haberleşme hızı", "USS / Modbus için baud"],
+["p2021", "RS485 adresi", "USS / Modbus istasyon numarası"],
+["p2030", "Haberleşme protokolü seçimi", "Hangi arayüzün (PROFINET, USS, Modbus vb.) kullanılacağı"],
+["p2038", "PROFIdrive kontrol/durum kelimesi modu", "0 = SINAMICS (standart), 2 = VIK-NAMUR"],
+["p2040", "Haberleşme izleme süresi (PROFIBUS / USS)", "ms. Aşılırsa F01910"],
+["p2044", "PROFINET izleme süresi", "ms. Aşılırsa F08501"],
+["p2051", "PZD gönderilen kelime (sürücü → PLC)", "Serbest telegramda PLC'ye hangi değerlerin gideceği, BICO ile bağlanır"],
+["p2080", "Durum kelimesi 1 bitleri bağlama", "Durum kelimesinin her bitine hangi sinyalin bağlanacağı"],
+["p2100", "Arıza tepkisi için arıza no", "Arızanın tepkisini değiştirmek için"],
+["p2101", "Arıza tepkisi", "OFF1, OFF2, OFF3 vb."],
+["p2103", "Arıza onayı kaynağı 1", "Reset sinyali"],
+["p2104", "Arıza onayı kaynağı 2", "İkinci reset sinyali"],
+["p2106", "Harici arıza 1 kaynağı", "F07860"],
+["p2107", "Harici arıza 2 kaynağı", "F07861"],
+["p2108", "Harici arıza 3 kaynağı", "F07862"],
+["p2112", "Harici uyarı 1 kaynağı", "A07850"],
+["p2116", "Harici uyarı 2 kaynağı", "A07851"],
+["p2117", "Harici uyarı 3 kaynağı", "A07852"],
+["p2126", "Arıza onay modu için arıza no", "Hangi arızanın onay biçimi değiştirilecek"],
+["p2127", "Arıza onay modu", "Otomatik veya elle onay"],
+["p2163", "Hız sapması toleransı", "dev/dk, bu fark aşılırsa uyarı/arıza süreci başlar"],
+["p2166", "Rampa tamamlandı gecikmesi", "s, durum kelimesi bit 8 için"],
+["p2171", "Akım eşiği gecikmesi", "s"],
+["p2175", "Motor kilit hız eşiği", "dev/dk, F07900 için"],
+["p2177", "Motor kilit gecikmesi", "s, F07900 için"],
+["p2200", "PID etkinleştirme", "Teknoloji denetleyicisini açan sinyal"],
+["p2253", "PID set değeri 1 kaynağı", "Hedef değerin nereden geleceği"],
+["p2257", "PID set değeri rampa yükselme süresi", "s"],
+["p2264", "PID gerçek değer kaynağı", "Örn. analog giriş (sensör)"],
+["p2267", "Teknoloji denetleyicisi gerçek değer üst sınırı", "%, F07426 için"],
+["p2268", "Teknoloji denetleyicisi gerçek değer alt sınırı", "%, F07426 için"],
+["p2280", "PID oransal kazanç", "Kp"],
+["p2285", "PID integral süresi", "s, Ti"],
+["p2291", "PID çıkış üst sınırı", "%"],
+["p2292", "PID çıkış alt sınırı", "%"],
+["p2354", "PID otomatik ayar zaman izleme", "F07445 çıkarsa artırılır"],
+["p2900", "Sabit değer 1", "%, BICO ile bağlanabilen sabit sayı. p2901 ikinci değer"],
+["p3981", "Arızaları onayla", "1 yapınca arızalar silinir"],
+["p7765", "Kopya koruma", "Hafıza kartı ile kopya koruma açık/kapalı (F13100)"],
+["p8608", "CAN yeniden başlat", "1 yapınca CAN haberleşmesi yeniden başlar"],
+["p8622", "CAN baud hızı", "F08700 için"],
+["p8623", "CAN bit zamanlaması", "F08700 için"],
+["p8920", "PN cihaz adı", "TIA Portal'daki ad ile eşleşmeli"],
+["p8921", "PN IP adresi", "Sürücünün IP adresi"],
+["p8923", "PN alt ağ maskesi", "Örn. 255.255.255.0"],
+["p8925", "PN arayüz ayarı", "2 = ayarları uygula ve kaydet"],
+["p8929", "PROFINET uzak denetleyici sayısı (Shared Device)", "2 = Shared Device etkin"],
+["p9601", "Güvenlik fonksiyonlarını etkinleştir", "STO gibi güvenlik fonksiyonlarını açar. Yalnız yetkili kişi değiştirmeli"],
+["p9761", "Güvenlik şifresi girişi", "Güvenlik parametrelerini değiştirmeden önce girilir"],
+["p0005", "Çalışma göstergesi seçimi", "Panelde (BOP/IOP) hangi değerin gösterileceğini seçer, örn. 21 = gerçek hız, 25 = çıkış gerilimi, 27 = akım"],
+["p0006", "Çalışma göstergesi modu", "Panelde göstergenin nasıl görüneceğini belirler"],
+["p0009", "Cihaz devreye alma filtresi", "Hangi parametre gruplarının değiştirilebileceğini belirler. Güç ünitesi ayarı için 2, motor için 3 yapılır, bitince 0"],
+["p0205", "Güç ünitesi uygulaması", "Ağır yük (HO) veya hafif yük (LO) seçimi. Güç ünitesinin anma akımını ve aşırı yük kabiliyetini etkiler"],
+["p0314", "Motor kutup çifti sayısı", "2 kutuplu motor = 1, 4 kutuplu = 2, 6 kutuplu = 3. Motor etiketinden hesaplanır"],
+["p0320", "Motor anma mıknatıslanma akımı", "Boşta çalışma akımına yakın değer (A). Motor tanıma ile bulunur"],
+["p0346", "Motor mıknatıslanma süresi", "Motorun akı oluşturma süresi (s). Start sonrası motorun ilk hareket bekleme süresi"],
+["p0347", "Motor mıknatıslanma boşaltma süresi", "Motor akısının sönmesi için beklenen süre (s)"],
+["p0703", "Dijital giriş 2 fonksiyonu", "DI2 klemensinin işlevini seçer (örn. 1 = ON/OFF1, 12 = ters yön, 9 = hata onayı)"],
+["p0704", "Dijital giriş 3 fonksiyonu", "DI3 klemensinin işlevini seçer"],
+["p0732", "Dijital çıkış 2 sinyal kaynağı", "DO2 çıkışının hangi sinyali vereceğini seçer (bazı kontrol ünitelerinde)"],
+["p0775", "Analog çıkış mutlak değer", "1 yapılırsa analog çıkış her zaman pozitif değer verir"],
+["p0777", "Analog çıkış eğrisi x1", "Analog çıkış ölçeklemesinin ilk noktası (giriş değeri, %)"],
+["p0778", "Analog çıkış eğrisi y1", "Analog çıkış ölçeklemesinin ilk noktası için çıkış değeri (V veya mA)"],
+["p0779", "Analog çıkış eğrisi x2", "Analog çıkış ölçeklemesinin ikinci noktası (giriş değeri, %)"],
+["p0780", "Analog çıkış eğrisi y2", "Analog çıkış ölçeklemesinin ikinci noktası için çıkış değeri (V veya mA)"],
+["p0845", "OFF2 komutu (2. kaynak)", "İkinci OFF2 (serbest duruş) kaynağı. Hem p0844 hem p0845 kaynağı 1 olmalı ki sürücü çalışsın"],
+["p0849", "OFF3 komutu (2. kaynak)", "İkinci OFF3 (hızlı duruş) kaynağı"],
+["p0855", "Frenin zorla açılması", "Motor freni komutunu zorla açar. Sadece bakım ve test için"],
+["p0856", "Hız regülatörü serbest bırakma", "Hız regülatörünü açar veya kapatır"],
+["p0860", "Hat kontaktörü geri beslemesi", "Hat kontaktörünün geri bildirim kaynağı"],
+["p1003", "Sabit hız set değeri 3", "Üçüncü sabit hız, dev/dk"],
+["p1004", "Sabit hız set değeri 4", "Dördüncü sabit hız, dev/dk"],
+["p1021", "Sabit hız seçimi bit 1", "Sabit hız seçimi için ikinci seçim biti kaynağı"],
+["p1022", "Sabit hız seçimi bit 2", "Sabit hız seçimi için üçüncü seçim biti kaynağı"],
+["p1023", "Sabit hız seçimi bit 3", "Sabit hız seçimi için dördüncü seçim biti kaynağı"],
+["p1037", "Motorlu potansiyometre maksimum hız", "Motorlu potansiyometrenin çıkabileceği en yüksek hız, dev/dk"],
+["p1038", "Motorlu potansiyometre minimum hız", "Motorlu potansiyometrenin düşebileceği en düşük hız, dev/dk"],
+["p1047", "Motorlu potansiyometre hızlanma süresi", "Artırma tuşuna basılınca set değerin ne kadar sürede değiştiği (s)"],
+["p1048", "Motorlu potansiyometre yavaşlama süresi", "Azaltma tuşuna basılınca set değerin ne kadar sürede değiştiği (s)"],
+["p1056", "JOG bit 1 kaynağı", "JOG 2 komutunun kaynağı"],
+["p1059", "JOG 2 hız set değeri", "İkinci JOG hızı, dev/dk"],
+["p1091", "Atlanan hız 1", "Titreşim veya rezonans yapan hızdan geçiş için atlanan hız, dev/dk"],
+["p1101", "Atlanan hız bant genişliği", "Atlanan hızın etrafındaki bant, dev/dk"],
+["p1227", "Sıfır hız algılama izleme süresi", "Motor durdu sayılmadan önce hızın sıfırın altında kalma süresi (s)"],
+["p1231", "DC frenleme yapılandırması", "DC frenlemenin hangi koşulda devreye gireceğini belirler"],
+["p1254", "Vdc_max otomatik algılama", "DC bara aşırı gerilim regülatörünün eşiğini otomatik ayarlar"],
+["p1320", "Programlanabilir V/f eğrisi frekans 1", "Serbest V/f eğrisinin birinci frekans noktası (Hz)"],
+["p1321", "Programlanabilir V/f eğrisi gerilim 1", "Serbest V/f eğrisinin birinci gerilim noktası (V)"],
+["p1336", "Kayma sınırı", "Kayma kompanzasyonunun en fazla değeri (%)"],
+["p1345", "Akım sınırlama regülatörü P kazancı", "Aşırı akımda hızlanmayı sınırlayan regülatörün kazancı"],
+["p1346", "Akım sınırlama regülatörü integral süresi", "Akım sınırlama regülatörünün integral zamanı (ms)"],
+["p1400", "Hız kontrol yapılandırması", "Hız regülatörü seçenekleri ve enkodersiz çalışma ayarları"],
+["p1570", "Akı set değeri", "Motor akısı set değeri (% olarak)"],
+["p1580", "Verimlilik optimizasyonu", "Düşük yükte akıyı azaltarak enerji tasarrufu yapar"],
+["p1802", "Modülatör modu", "Darbe genişlik modülasyonu tipini seçer"],
+["p1820", "Çıkış faz sırasını ters çevir", "1 yapılırsa motor yönü değişir, kablo yerleri değiştirilmez"],
+["p1910", "Motor veri tanıma seçimi", "Motor tanıma (otomatik ölçüm) için hangi ölçümün yapılacağını seçer"],
+["p1960", "Dönerek ölçüm seçimi (hız regülatörü optimizasyonu)", "Hız regülatörünün otomatik ayarını başlatan seçim"],
+["p2022", "USS PZD sayısı", "USS haberleşmede proses veri kelime sayısı"],
+["p2023", "USS PKW sayısı", "USS haberleşmede parametre kanalı uzunluğu"],
+["p2031", "Modbus eşlik biti", "Modbus RTU için parity ayarı (none/odd/even)"],
+["p2111", "Uyarı sayacı", "Oluşan uyarı sayısı. 0 yapınca sıfırlanır"],
+["p2118", "Mesaj tipi değiştirilecek mesaj numarası", "Bir arıza veya uyarının tipini değiştirmek için mesaj numarası girilir"],
+["p2119", "Mesaj tipi", "p2118'de seçilen mesajın tipini (arıza, uyarı veya yok) belirler"],
+["p2170", "Akım eşik değeri", "Akım eşiği, bu değerin üstünde çıkış sinyali verilir (A)"],
+["p2172", "DC bara eşik değeri", "DC bara gerilimi bu eşik değerin üstünde sinyal verilir (V)"],
+["p2181", "Yük izleme tepkisi", "Yük izlemede hata veya uyarı seçimi (kayış kopması, kuru çalışma vb.)"],
+["p2258", "Teknoloji regülatörü set değer rampa süresi (aşağı)", "PID set değerinin azalma süresi (s)"],
+["p2261", "Teknoloji regülatörü set değer filtre süresi", "PID set değer yumuşatma süresi (s)"],
+["p2265", "Teknoloji regülatörü gerçek değer filtre süresi", "PID geri besleme yumuşatma süresi (s)"],
+["p2269", "Teknoloji regülatörü gerçek değer kazancı", "PID geri besleme ölçekleme kazancı (%)"],
+["p2271", "Teknoloji regülatörü tipi", "Gerçek değerin ters çevrilmesi. Basınç veya sıcaklık tersine çalışıyorsa 1 yapılır"],
+["p2274", "Teknoloji regülatörü türev zamanı", "PID D (türev) zamanı (s)"],
+["p3330", "2/3 telli kontrol komutu 1", "Üç telli kontrolde birinci komutun kaynağı"],
+["p3331", "2/3 telli kontrol komutu 2", "Üç telli kontrolde ikinci komutun kaynağı"],
+["p3900", "Hızlı devreye alma tamamlandı", "Hızlı devreye almayı bitirir ve gerekli hesaplamaları yapar (1 = bitir)"],
+["p8922", "PN varsayılan ağ geçidi", "Sürücünün varsayılan ağ geçidi adresi"],
+["p9651", "STO filtre süresi", "Güvenli moment kapatma girişlerinin filtreleme süresi"],
+["p9652", "Güvenli durma 1 gecikme süresi", "SS1 için güvenli kapatmadan önceki bekleme süresi"],
+["p9659", "Zorunlu kontrol süresi", "Güvenlik fonksiyonlarının test edilme periyodu (saat)"],
+["p9762", "Yeni güvenlik şifresi", "Güvenlik şifresi değiştirilirken yeni şifre girilir"],
+["r0047", "Motor tanıma durumu", "Motor veri tanıma sürecinin hangi aşamada olduğunu gösterir"],
+["r0050", "Aktif komut veri seti (CDS)", "Şu an etkin olan komut veri seti numarası"],
+["r0051", "Aktif sürücü veri seti (DDS)", "Şu an etkin olan sürücü veri seti numarası"],
+["r0056", "Kontrol durum kelimesi", "Kontrol (akı, hız regülatörü) durum bitleri"],
+["r0060", "Hız set değeri (filtre öncesi)", "Hız set değerinin filtreye girmeden önceki hali"],
+["r0062", "Hız set değeri (filtre sonrası)", "Hız set değerinin filtreden geçtikten sonraki hali"],
+["r0064", "Hız regülatörü sapması", "Hız set değeri ile gerçek hız arasındaki fark"],
+["r0069", "Faz akımı gerçek değeri", "Her üç faz için akım değeri (A)"],
+["r0071", "Maksimum çıkış gerilimi", "Sürücünün verebileceği en yüksek çıkış gerilimi (V)"],
+["r0075", "Alan üreten akım set değeri", "Akının oluşması için gerekli akım bileşeni (A)"],
+["r0077", "Moment üreten akım set değeri", "Momenti üreten akım bileşeni (A)"],
+["r0079", "Toplam moment set değeri", "Nm"],
+["r0086", "Aktif akım gerçek değeri", "Motorun aktif akım bileşeni (A)"],
+["r0087", "Güç faktörü", "Gerçek cos φ değeri"],
+["r0201", "Güç ünitesi kod numarası", "Takılı güç ünitesinin tanım kodu"],
+["r0203", "Güç ünitesi tipi", "Takılı güç ünitesinin türü"],
+["r0210", "Şebeke gerilimi", "Sürücünün ölçtüğü şebeke gerilimi (V)"],
+["r0755", "Analog giriş ölçeklenmiş değer", "Analog girişin ölçeklemeden sonraki değeri (%)"],
+["r0774", "Analog çıkış gerçek değeri", "Analog çıkışın verdiği gerilim veya akım (V veya mA)"],
+["r0807", "Üst kontrol aktif", "1 ise sürücü PLC / haberleşme üzerinden kontrol ediliyor"],
+["r0898", "Sıralı kontrol kelimesi", "Sürücünün komut kelimesinin (STW1) sürücü içindeki hali"],
+["r0899", "Sıralı kontrol durum kelimesi", "Sürücünün durum kelimesi (ZSW1) sürücü içindeki hali"],
+["r0944", "Arıza tampon sayacı", "Arıza tamponu değiştikçe artan sayaç"],
+["r1170", "Hız regülatörü set değer toplamı", "Hız regülatörüne giden toplam set değer (dev/dk)"],
+["r2133", "Arıza değeri (ondalıklı)", "Arıza koduna ait ondalıklı sayı bilgisi"],
+["r2272", "Teknoloji regülatörü gerçek değer (ölçekli)", "PID geri besleme değeri (%)"],
+["r2273", "Teknoloji regülatörü sapma", "PID set değeri ile gerçek değer arasındaki fark (%)"],
+["p0404", "Enkoder 1 yapılandırması", "Enkoder tipi ve çalışma biçimini belirleyen bit ayarları"],
+["p0405", "Kare dalga enkoder sinyal izleme", "Kare dalga (TTL) enkoderde A, B, R sinyal ve ters sinyalinin izlenmesi. F31117 ile ilgili"],
+["p0410", "Enkoder yön tersleme", "Enkoder sayma yönünü tersler. Motor ters dönüyormuş gibi görünüyorsa kullanılır"],
+["p0491", "Motor enkoder arıza tepkisi", "Enkoder arızasında sürücünün ne yapacağını seçer (örn. enkodersiz çalışmaya geç)"],
+["p0492", "Enkoder 1 hız farkı eşiği", "Ardışık ölçümlerde izin verilen en büyük hız farkı. F31118 için"],
+["r0061", "Gerçek hız (enkoder, filtresiz)", "Enkoderden okunan ham hız, dev/dk"]
+];
+PARAMS.sort(function(a,b){var x=parseInt(a[0].slice(1),10),y=parseInt(b[0].slice(1),10);return x-y||(a[0][0]<b[0][0]?1:-1)});
+// kategori: kod numarasına göre
+function pcat(c){
+  var n=parseInt(c.slice(1),10),r=c[0]==="r";
+  if(n>=9000)return "Güvenlik";
+  if(n>=2200&&n<2300)return "PID";
+  if(r&&n>=945&&n<=949||n===952||n===3981||n>=2100&&n<2200)return "Arıza";
+  if(r&&n<2000)return "İzleme";
+  if(n>=2000&&n<2100||n>=8900)return "Haberleşme";
+  if(n>=100&&n<700)return "Motor ve güç";
+  if(n>=700&&n<800)return "Giriş/Çıkış";
+  if(n>=1000&&n<1200)return "Set değer";
+  if(n>=1200&&n<1300)return "Başlatma, fren";
+  if(n>=1300&&n<2000)return "Kontrol";
+  return "Genel ve komut";
+}
+var CATS=["İzleme","Motor ve güç","Giriş/Çıkış","Genel ve komut","Set değer","Başlatma, fren","Kontrol","Haberleşme","Arıza","PID","Güvenlik"];
+
+function norm(s){return s.toLowerCase().replace(/ı/g,"i").replace(/İ/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").replace(/²/g,"2").replace(/φ/g,"phi")}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+
+var GROUPS=[
+[0,99,"Genel ve izleme","Erişim seviyesi, devreye alma filtresi ve ana okunan değerler (hız, akım, gerilim, durum kelimeleri)."],
+[100,199,"Temel ayarlar","50/60 Hz seçimi, komut ve sürücü veri setleri sayısı."],
+[200,299,"Güç ünitesi","Takılı güç modülü bilgileri, şebeke gerilimi, çıkış filtresi, fan ve sıcaklık ayarları."],
+[300,399,"Motor verileri","Motor etiket değerleri (gerilim, akım, güç, hız) ve motor modeli parametreleri."],
+[400,499,"Enkoder","Enkoder tipi ve darbe sayısı gibi geri besleme ayarları."],
+[500,599,"Uygulama ve birimler","Teknoloji uygulaması ve birim sistemi seçimi."],
+[600,699,"Motor sıcaklığı ve akım sınırı","Sıcaklık sensörü, aşırı sıcaklık eşikleri ve tepkisi, akım sınırı."],
+[700,799,"Terminal giriş / çıkışları","Dijital giriş ve çıkış fonksiyonları, analog giriş ve çıkış tipi, ölçekleme, kablo kopukluğu."],
+[800,899,"Komut kaynakları ve veri setleri","ON/OFF1, OFF2, OFF3, çalışmaya izin gibi komutların nereden geleceği (BICO) ve komut seti seçimi."],
+[900,999,"Haberleşme tanı, kayıt ve sıfırlama","Telegram seçimi, arıza sayacı, fabrika ayarı ve parametreleri kaydetme."],
+[1000,1099,"Set değer kanalı","Hız set değeri kaynağı, sabit hızlar, motorlu potansiyometre, jog, minimum ve maksimum hız, yön sınırları."],
+[1100,1199,"Rampa üreteci","Hızlanma ve yavaşlama süreleri, yuvarlama, yön engelleme ve ters çevirme, rampa etkinleştirme."],
+[1200,1299,"Başlatma ve durdurma fonksiyonları","Yakalama, otomatik yeniden başlatma, tutma freni, DC fren, DC bara denetleyicileri."],
+[1300,1399,"U/f kontrol","Kontrol tipi, gerilim yükseltme, kayma kompanzasyonu, rezonans sönümleme, akım sınırlayıcı."],
+[1400,1499,"Hız denetleyicisi (vektör)","Hız denetleyicisi kazancı ve integral süresi, hız ölçüm yumuşatma."],
+[1500,1599,"Moment ve güç sınırları","Üst ve alt moment sınırı, motor ve generatör güç sınırı."],
+[1600,1799,"Akım ve vektör kontrol ayrıntıları","Akım denetleyicisi ve vektör kontrolün iç ayarları (genellikle değiştirilmez)."],
+[1800,1899,"Darbe frekansı ve modülasyon","Darbe frekansı ve modülatör ayarları."],
+[1900,1999,"Motor verisi tanıma","Motor verisini ölçen ve hız denetleyicisini ayarlayan fonksiyonlar."],
+[2000,2099,"Referans değerler ve haberleşme","Referans hız, gerilim, akım, moment; protokol seçimi, izleme süresi, PZD (proses verisi) bağlantıları, RS485 ayarları."],
+[2100,2199,"Arıza ve uyarı yönetimi","Arıza tepkisi, onay kaynakları, harici arıza ve uyarı girişleri, hız eşiği mesajları, motor kilit denetimi."],
+[2200,2399,"Teknoloji denetleyicisi (PID)","PID etkinleştirme, set değer ve gerçek değer kaynakları, kazançlar, çıkış sınırları."],
+[2800,2999,"Serbest fonksiyon blokları ve sabit değerler","Mantık blokları (AND, OR) ve BICO ile bağlanabilen sabit değerler."],
+[3900,3999,"Devreye alma sonu ve servis","Arızaları onaylama ve servis parametreleri."],
+[8900,8999,"PROFINET ayarları","Cihaz adı, IP adresi, alt ağ maskesi, arayüz yapılandırması."],
+[9300,9999,"Güvenlik fonksiyonları (Safety Integrated)","STO gibi güvenlik fonksiyonları ve şifre. Yalnız yetkili kişi değiştirmeli."]
+];
+function gcode(lo,hi){var f=function(n){return "p"+("0000"+n).slice(-4)};return f(lo)+" – "+f(hi)}
+function groupCard(g){
+  var m=PARAMS.filter(function(p){var n=parseInt(p[0].slice(1),10);return n>=g[0]&&n<=g[1]}).sort(function(a,b){return parseInt(a[0].slice(1),10)-parseInt(b[0].slice(1),10)||(a[0][0]==="r"?-1:1)});
+  var list=m.length?"<h4>Bu aralıktaki parametreler</h4><ul>"+m.map(function(p){return "<li><span class='mono'>"+p[0]+"</span> "+esc(p[1])+"</li>"}).join("")+"</ul>":"";
+  return '<div class="card"><button aria-expanded="false"><span class="code P">'+gcode(g[0],g[1])+'</span><span><div class="ttl">'+esc(g[2])+'</div><div class="sub">'+esc(g[3])+'</div></span></button><div class="body">'+list+'</div></div>';
+}
+var VALS={"p0010": [["0", "Hazır / çalışma"], ["1", "Hızlı devreye alma"], ["2", "Güç ünitesi devreye alma"], ["3", "Motor devreye alma"], ["5", "Teknoloji uygulaması ve birimler"], ["15", "Veri setleri"], ["30", "Parametre sıfırlama (fabrika ayarı)"]], "p0100": [["0", "Avrupa: kW, 50 Hz"], ["1", "ABD: hp, 60 Hz"], ["2", "ABD: kW, 60 Hz"]], "p0505": [["1", "SI birimleri"], ["2", "SI birimleri, bazı değerler % olarak"], ["3", "ABD birimleri"], ["4", "ABD birimleri, bazı değerler % olarak"]], "p0700": [["1", "Panel (BOP / IOP)"], ["2", "Terminal (dijital girişler)"], ["6", "Haberleşme (fieldbus)"]], "p0756": [["0", "Tek yönlü gerilim: 0 – 10 V"], ["1", "Tek yönlü gerilim, kablo kopukluğu izlemeli: 2 – 10 V"], ["2", "Tek yönlü akım: 0 – 20 mA"], ["3", "Tek yönlü akım, kablo kopukluğu izlemeli: 4 – 20 mA"], ["4", "Çift yönlü gerilim: -10 – +10 V"], ["8", "Bağlı değil"]], "p0776": [["0", "Akım çıkışı: 0 – 20 mA"], ["1", "Gerilim çıkışı: 0 – 10 V"], ["2", "Akım çıkışı: 4 – 20 mA"]], "p0922": [["1", "Standart telegram 1 (hız kontrolü, 2 kelime gelir / 2 kelime gider)"], ["20", "VIK-NAMUR telegram"], ["350", "Siemens telegram 350"], ["352", "PCS7 telegram 352 (6 / 6 kelime)"], ["353", "Telegram 353 (parametre erişimi + 2 / 2 kelime)"], ["354", "Telegram 354 (parametre erişimi + 6 / 6 kelime)"], ["999", "Serbest telegram (BICO ile kendiniz bağlarsınız)"]], "p0970": [["1", "Parametreleri fabrika ayarına döndür (önce p0010 = 30)"], ["5", "Güvenlik parametrelerini fabrika ayarına döndür"]], "p0971": [["1", "RAM'deki ayarları kalıcı belleğe kaydet"]], "p1000": [["1", "Motorlu potansiyometre (MOP)"], ["2", "Analog set değeri"], ["3", "Sabit hız"], ["6", "Fieldbus (haberleşme)"], ["7", "Analog set değeri 2"]], "p1016": [["1", "Doğrudan: her giriş kendi sabit hızını seçer"], ["2", "İkili kod: girişlerin birleşimi bir hız seçer"]], "p1210": [["0", "Kapalı"], ["1", "Arızaları onayla, kendiliğinden yeniden başlama yok"], ["4", "Şebeke kesintisinden sonra yeniden başla"], ["6", "Arızadan sonra ve şebeke kesintisinden sonra yeniden başla"]], "p1215": [["0", "Tutma freni yok"], ["1", "Tutma freni sürücü tarafından sıralı kontrol ile kumanda edilir"]], "p1300": [["0", "Doğrusal U/f"], ["1", "FCC'li doğrusal U/f"], ["2", "Parabolik U/f"], ["3", "Programlanabilir U/f"], ["19", "Bağımsız gerilim set değerli U/f"], ["20", "Enkodersiz vektör hız kontrolü"], ["21", "Enkoderli vektör hız kontrolü"], ["22", "Enkodersiz moment kontrolü"], ["23", "Enkoderli moment kontrolü"]], "p1900": [["0", "Kapalı"], ["2", "Duran motorda motor verisi tanıma"]], "p2030": [["0", "Protokol yok"], ["1", "USS"], ["2", "Modbus RTU"], ["3", "PROFIBUS"], ["7", "PROFINET"], ["8", "EtherNet/IP"]], "p2038": [["0", "SINAMICS (standart) kontrol/durum kelimesi"], ["2", "VIK-NAMUR"]], "p8925": [["2", "Ayarları uygula ve kaydet"]], "p0701": [["0", "Kullanılmıyor"], ["1", "ON / OFF1 (çalıştır / yavaşlayarak durdur)"], ["2", "ON ters yön / OFF1"], ["3", "OFF2 (serbest duruş)"], ["4", "OFF3 (hızlı duruş)"], ["9", "Arıza onayla"], ["10", "JOG bit 0"], ["11", "JOG bit 1"], ["12", "Yön değiştir (ters)"], ["13", "Motorlu potansiyometre yukarı"], ["14", "Motorlu potansiyometre aşağı"], ["15", "Komut veri seti seçimi bit 0"]], "p0702": [["0", "Kullanılmıyor"], ["1", "ON / OFF1 (çalıştır / yavaşlayarak durdur)"], ["2", "ON ters yön / OFF1"], ["3", "OFF2 (serbest duruş)"], ["4", "OFF3 (hızlı duruş)"], ["9", "Arıza onayla"], ["10", "JOG bit 0"], ["11", "JOG bit 1"], ["12", "Yön değiştir (ters)"], ["13", "Motorlu potansiyometre yukarı"], ["14", "Motorlu potansiyometre aşağı"], ["15", "Komut veri seti seçimi bit 0"]], "p0703": [["0", "Kullanılmıyor"], ["1", "ON / OFF1 (çalıştır / yavaşlayarak durdur)"], ["2", "ON ters yön / OFF1"], ["3", "OFF2 (serbest duruş)"], ["4", "OFF3 (hızlı duruş)"], ["9", "Arıza onayla"], ["10", "JOG bit 0"], ["11", "JOG bit 1"], ["12", "Yön değiştir (ters)"], ["13", "Motorlu potansiyometre yukarı"], ["14", "Motorlu potansiyometre aşağı"], ["15", "Komut veri seti seçimi bit 0"]], "p0704": [["0", "Kullanılmıyor"], ["1", "ON / OFF1 (çalıştır / yavaşlayarak durdur)"], ["2", "ON ters yön / OFF1"], ["3", "OFF2 (serbest duruş)"], ["4", "OFF3 (hızlı duruş)"], ["9", "Arıza onayla"], ["10", "JOG bit 0"], ["11", "JOG bit 1"], ["12", "Yön değiştir (ters)"], ["13", "Motorlu potansiyometre yukarı"], ["14", "Motorlu potansiyometre aşağı"], ["15", "Komut veri seti seçimi bit 0"]], "p1820": [["0", "Normal"], ["1", "Faz sırası ters (motor yönü değişir)"]], "p2271": [["0", "Normal"], ["1", "Gerçek değer ters çevrilir"]], "p0300": [["1", "Asenkron motor"], ["2", "Senkron motor"]], "p1231": [["0", "DC frenleme yok"], ["4", "DC frenleme etkin"], ["5", "OFF1 veya OFF3 komutunda DC frenleme"], ["14", "Başlangıç hızının altında DC frenleme"]]};
+var FAV={};try{FAV=JSON.parse(localStorage.getItem("g120fav")||"{}")||{}}catch(e){FAV={}}
+function saveFav(){try{localStorage.setItem("g120fav",JSON.stringify(FAV))}catch(e){}}
+function strip(c){return c.replace(/^([a-z])0+(?=\d)/i,"$1")}
+function link(t){return esc(t).replace(/\b([FApr]\d{4,5})\b/g,'<span class="ref" data-q="$1" role="link" tabindex="0">$1</span>')}
+function fcat(f){
+  var n=parseInt(f[0].slice(1),10);
+  if(n>=31000&&n<33000)return "Enkoder";
+  if(n===30662||n===30664)return "Kontrol ünitesi";
+  if(n>=1600&&n<1800||n>=30600&&n<30800)return "Güvenlik";
+  if(n>=30000&&n<30600||n>=30601&&n<31000||n>=5000&&n<7000)return "Güç ünitesi";
+  if(n>=8500&&n<8800||n>=50000&&n<51000||n>=1900&&n<2000)return "Haberleşme";
+  if(n>=7000&&n<8000)return "Motor ve sürücü";
+  return "Kontrol ünitesi";
+}
+var FCATS=["Güç ünitesi","Motor ve sürücü","Enkoder","Haberleşme","Kontrol ünitesi","Güvenlik"];
+function star(k){return '<span class="star'+(FAV[k]?' on':'')+'" data-k="'+k+'" role="button" aria-label="Favori">'+(FAV[k]?'★':'☆')+'</span>'}
+var DETAIL={"F30001": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Motor kablosunu sürücü çıkışından (U, V, W) sökün. Kablonun fazlar arası ve faz-toprak izolasyonunu megger ile ölçün. Düşük çıkarsa kablo veya motor arızalıdır.", "Motoru kablodan ayırıp sargı dirençlerini ölçün. Üç faz birbirine yakın olmalı. Faz-toprak izolasyonu yüksek olmalı.", "Kablo ve motor temizse motor verilerini (p0304, p0305, p0307, p0311) etiketle karşılaştırın.", "Hızlanma süresi (p1120) çok kısaysa uzatın. V/f kontrolünde gerilim yükseltme (p1310) çok yüksekse düşürün.", "Motor gücü sürücü gücüne göre çok büyükse (p0307, r0206) sürücüyü büyütmeyi düşünün.", "Hepsi temizse güç ünitesi arızası olabilir. Siemens servisine başvurun."], "F30002": ["Önce DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Çalışırken DC bara gerilimini (r0026) izleyin. Yavaşlama sırasında yükseliyorsa sorun yavaşlamadadır.", "Yavaşlama süresini (p1121) uzatın.", "DC bara gerilim regülatörünü (p1240) etkinleştirin. Bu regülatör gerekirse yavaşlamayı kendisi uzatır.", "Şebeke gerilimini ölçün, p0210 ile uyumlu olmalı.", "Büyük atalet (volan, fan) veya aşağı inen yük (vinç) varsa fren direnci veya geri besleme ünitesi gerekir. Mevcut fren direncinin kablosunu ve değerini kontrol edin."], "F30003": ["Üç fazın şebeke gerilimini ölçün. Faz kaybı veya düşük gerilim var mı bakın.", "Besleme sigortalarını ve kontaktörün giriş klemenslerini kontrol edin.", "Şebeke gerilimi p0210 ile uyumlu mu kontrol edin (400 V şebekede p0210 = 400).", "Arıza sadece yük binince oluyorsa besleme kablosunun kesitini ve gerilim düşümünü kontrol edin."], "F30004": ["Sürücü fanının döndüğünü kontrol edin. Dönmüyorsa fanı değiştirin.", "Soğutucu kanatlarını ve hava giriş filtrelerini temizleyin. Tozlu soğutucu en sık sebep.", "Pano sıcaklığını ölçün, havalandırma yeterli mi kontrol edin. Sürücü çevresinde boşluk bırakılmış olmalı.", "Darbe frekansını (p1800) düşürün. Düşük frekans daha az ısınır.", "Motor akımını (r0027) anma akımıyla karşılaştırın. Sürekli aşırı yük varsa daha büyük sürücü gerekir."], "F30005": ["Yüklenme değerini (r0036) izleyin. Yüksekse sürücü sürekli aşırı yük altındadır.", "Motor akımını (r0027) sürücü anma akımıyla karşılaştırın.", "Hızlanma süresini (p1120) uzatın veya yük çevrimini hafifletin.", "Darbe frekansını (p1800) düşürün.", "Sürekli aşırı yük varsa bir üst güç sürücü gerekir."], "F30011": ["Besleme sigortalarının üçünü de kontrol edin. Biri atmış olabilir.", "Üç faz gerilimini ölçün. Fazlardan biri yok veya dengesiz olabilir.", "Besleme kontaktörü ve klemens sıkılığını kontrol edin.", "Şebeke bobini (varsa) ve kablo bağlantılarını kontrol edin."], "F30015": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Motor kablosunun sürücü ve motor klemenslerindeki bağlantı sıkılığını kontrol edin.", "Çıkışta kontaktör veya motor koruma şalteri varsa kontaklarını kontrol edin.", "Motorun üç sargı direncini ölçün, eşit olmalı.", "Hızlanma süresini (p1120) uzatın."], "F30021": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Motor kablosunu sürücüden ayırıp faz-toprak izolasyonunu megger ile ölçün.", "Motoru kablodan ayırıp sargı-toprak izolasyonunu ayrıca ölçün. Böylece kablo mu motor mu anlaşılır.", "Fren direnci veya motor freni varsa kablolarını da kontrol edin.", "Kablo nemliyse veya kablo kanalında ezilme varsa değiştirin."], "F30022": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Motor kablosunu ve motoru kısa devre açısından kontrol edin (fazlar arası ve faz-toprak).", "Kablo ve motor temizse sorun güç ünitesinde olabilir. Siemens servisine başvurun."], "F30027": ["Şebeke gerilimini ve besleme kontaktörünü kontrol edin.", "p0210 değerini şebeke gerilimiyle karşılaştırın.", "Sürücü kısa aralıklarla sık açılıp kapatılmış olabilir. Birkaç dakika bekleyip tekrar deneyin."], "F30074": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Kontrol ünitesinin güç ünitesine tam oturduğunu kontrol edin. Çıkarıp yeniden takın.", "Sürücüye enerjiyi kapatıp açın.", "Sürerse kontrol ünitesini veya güç ünitesini değiştirmeyi düşünün."], "F30071": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Kontrol ünitesini güç ünitesinden çıkarıp doğru oturacak şekilde yeniden takın.", "Enerjiyi kapatıp açın. Sürerse kontrol veya güç ünitesi arızalı olabilir."], "F30072": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Kontrol ünitesini güç ünitesinden çıkarıp doğru oturacak şekilde yeniden takın.", "Enerjiyi kapatıp açın. Sürerse kontrol veya güç ünitesi arızalı olabilir."], "F30059": ["Sürücünün iç fanını kontrol edin. Dönmüyorsa veya sıkışmışsa değiştirin.", "Fan değiştirdikten sonra çalışma saati sayacını sıfırlayın."], "F07011": ["Motorun yüklenmesini (r0027, r0034) kontrol edin. Sürekli yüksekse yük azaltılmalı.", "Motor fanının döndüğünü, motor kanatlarının temiz olduğunu kontrol edin.", "Ortam sıcaklığını kontrol edin.", "Sıcaklık sensörü (PTC/KTY) kablosunu ve sensör tipini (p0601) kontrol edin. Kopuk kablo da bu arızayı verebilir.", "Eşik değeri (p0604) motor sıcaklık sınırından düşük ayarlanmış olabilir."], "F07801": ["Akım limitini (p0640) kontrol edin. Yükü karşılamıyorsa uygun değere getirin.", "Yük mekanik olarak sıkışmış mı bakın. Motor milini elle çevirmeyi deneyin.", "Hızlanma süresini (p1120) uzatın.", "Motor verilerini (p0304–p0311) etiketle karşılaştırın.", "Motor kablosunda kısa devre veya toprak kaçağı olup olmadığını megger ile kontrol edin."], "F07807": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Motor kablosunu sürücü ve motor tarafında kontrol edin. Fazlar arası kısa devre veya faz-toprak kaçağı olabilir.", "Megger ile kablo ve motoru ayrı ayrı ölçün.", "Faz sıralaması değişmiş olabilir. Bağlantıyı etiketle karşılaştırın."], "F07900": ["Motorun mekanik olarak serbest dönüp dönmediğini kontrol edin. Sıkışma veya frenin açılmaması sebep olabilir.", "Moment sınırlarını (r1538, r1539) kontrol edin.", "Düşük hızda uzun süre moment sınırında kalınıyorsa yük çok ağırdır. Hızlanma süresini uzatın.", "Fren varsa açılma komutunu kontrol edin."], "F07901": ["Maksimum hız ayarını (p1082) kontrol edin.", "Yük motoru sürüklüyor olabilir (düşen yük, atalet). Fren veya yavaşlama süresini gözden geçirin.", "Hız set değeri kaynağını (analog giriş veya PLC) kontrol edin. Hatalı veya gürültülü sinyal olabilir."], "F07902": ["Motorun mekanik olarak serbest dönüp dönmediğini kontrol edin.", "Akım limitini (p0640) ve rampa sürelerini kontrol edin.", "Yük çok ağırsa motor ve sürücü gücünü gözden geçirin."], "F07860": ["Harici arıza girişine bağlı cihazı bulun (p2106 hangi sinyale bağlı ise). Örn. termik röle, basınç şalteri.", "O cihazı kontrol edip sebebi giderin.", "Sebep gittikten sonra arızayı onaylayın."], "F07320": ["Otomatik yeniden start deneme sayısını (p1211) artırın.", "Başlangıçtaki asıl arıza sebebini bulun. Otomatik start sadece geçici arızalar içindir.", "Bekleme süresini (p1212, p1213) gözden geçirin."], "F07300": ["Hat kontaktörü geri besleme girişini (p0860) ve kablosunu kontrol edin.", "Kontaktör çekiyor mu, yardımcı kontak doğru çalışıyor mu bakın.", "Kontaktör yavaşsa bekleme süresini (p0861) artırın."], "F07410": ["Motorun sürücüye bağlı olduğunu, kontaktör varsa kapalı olduğunu kontrol edin.", "DC bara gerilimini (r0026) kontrol edin.", "Güç ünitesi ve motor kablosunu kontrol edin."], "F01910": ["PLC'nin RUN modunda olduğunu ve haberleşmenin kurulu olduğunu kontrol edin.", "Haberleşme kablosunu ve bağlantıları kontrol edin.", "İzleme süresini (p2040) gözden geçirin. Çok kısaysa küçük kesintilerde de arıza verir.", "PLC tarafında sürücünün cihaz adı ve adresini kontrol edin."], "F08501": ["PLC'nin RUN modunda olduğunu ve PROFINET bağlantısının kurulu olduğunu kontrol edin.", "Kabloyu, switch'i ve konnektörleri kontrol edin.", "Sürücünün cihaz adı (p8920) ve IP adresi (p8921) TIA Portal'daki ile aynı olmalı.", "İzleme süresini (p2040) gözden geçirin."], "F01000": ["Sürücünün enerjisini kapatıp açın.", "Firmware sürümünü (r0018) kontrol edin ve gerekirse güncelleyin.", "Sürerse Siemens desteğine başvurun, kontrol ünitesi değişmesi gerekebilir."], "F31117": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Enkoder tipini kontrol edin. Kare dalga (TTL/RS422) enkoder her iz için hem normal hem ters sinyal verir: A ve A-, B ve B-, Z ve Z-.", "Kablonun kontrol ünitesindeki konnektörde ve enkoder tarafında bu 6 hattın hepsinin bağlı olduğunu kontrol edin. Bir hattın kopması veya yer değiştirmesi bu arızayı verir.", "Enkoderde R (Z) izi yoksa izin izleme ayarını (p0405) buna göre düzenleyin.", "Kablo ekranının her iki uçta uygun bağlandığını ve güç kablolarından ayrı döşendiğini kontrol edin.", "Sorun sürerse enkoderi veya kabloyu değiştirip deneyin."], "F31116": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Enkoder kablosunu ve konnektörleri kontrol edin. Gevşek veya oksitlenmiş kontaklar sık sebeptir.", "Enkoder besleme gerilimini ölçün.", "Enkoderin kirli, nemli veya mekanik olarak hasarlı olup olmadığına bakın.", "Kablo ekranı ve topraklamasını kontrol edin.", "Sürerse enkoderi değiştirin."], "F31118": ["Kablo ekranının ve topraklamanın doğru olduğunu kontrol edin. Güç kabloları ile enkoder kablosu ayrı kanaldan geçmeli.", "Enkoder ile motor mili arasındaki kaplini kontrol edin. Gevşek kaplin hız ölçümünü bozar.", "Enkoder kablosunun konnektörlerini kontrol edin.", "Hız farkı eşiğini (p0492) kontrol edin. Çok düşükse gereksiz arıza verir.", "Sürerse enkoderi değiştirin."], "F31100": ["Enkoder etiketindeki darbe sayısı ile p0408 değerini karşılaştırın. Aynı olmalı.", "Enkoder kablosu ve ekranını kontrol edin.", "Enkoder kaplinini ve mekanik sabitlemeyi kontrol edin. Mil kayıyorsa sıfır işareti mesafesi bozulur.", "Sorun sürerse enkoderi değiştirin."], "F31110": ["Enkoder kablosunu, konnektörünü ve ekran bağlantısını kontrol edin.", "Enkoder besleme gerilimini ölçün.", "Enkoder tipini ve ayarlarını (p0404) kontrol edin.", "Sürerse enkoderi değiştirin."], "F31120": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Enkoder besleme gerilimini ölçün. Enkoderin istediği gerilim (5 V veya 24 V) ile uyumlu olmalı.", "Besleme hattını kısa devre ve kopukluk açısından kontrol edin.", "Gerilim doğruysa enkoderi veya kabloyu değiştirip deneyin."], "F30035": ["Sürücü hava girişini ve filtrelerini temizleyin.", "Fanın döndüğünü kontrol edin.", "Pano sıcaklığını ve havalandırmayı kontrol edin."], "F30036": ["Sürücü fanını ve hava kanallarını kontrol edin. Dönmüyorsa değiştirin.", "Pano sıcaklığını ve havalandırmayı kontrol edin.", "Sürekli aşırı yük varsa (r0027, r0036) yükü azaltın veya daha büyük sürücü seçin."], "F30037": ["Sürücü fanını ve hava kanallarını kontrol edin.", "Besleme fazlarının dengeli olduğunu ölçün.", "Sürekli aşırı yük varsa yükü azaltın."], "F30024": ["Yük çevrimini hafifletin. Kısa sürede çok sık ve ağır yük binmesi çip sıcaklığını yükseltir.", "Fanı, ortam sıcaklığını ve havalandırmayı kontrol edin.", "Darbe frekansını (p1800) düşürün.", "Fren akımı yüksekse düşürün."], "F30025": ["Yük çevrimini hafifletin.", "Fanı, ortam sıcaklığını ve havalandırmayı kontrol edin.", "Darbe frekansını (p1800) düşürün."], "F30055": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Fren direncini ve kablosunu kısa devre açısından kontrol edin.", "Fren direncinin değeri sürücünün izin verdiği en düşük değerden küçükse değiştirin."], "F30017": ["Motor verilerini (p0304–p0311) etiketle karşılaştırın.", "Motor kablosunu ve motoru megger ile ölçün.", "Yükün aşırı ani değişip değişmediğine bakın. Hızlanma süresini (p1120) uzatın."], "F30080": ["Motor kablosunu ve motoru kısa devre açısından kontrol edin.", "Motor verilerini ve gerilim yükseltmeyi (p1310) kontrol edin.", "Sürerse güç ünitesini kontrol ettirin."], "F30081": ["Motor kablosunu ve motoru kontrol edin.", "Hızlanma süresini (p1120) uzatın.", "Yük çok dalgalıysa akım limitini (p0640) gözden geçirin."], "F30051": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "Motor frenini ve kablosunu kontrol edin. Kısa devre veya ezilmiş kablo olabilir.", "Fren bobininin direncini ölçün."], "F30012": ["Güç ünitesinin soğutucu sıcaklık sensörü arızalı. Kullanıcı müdahalesi sınırlıdır.", "Enerjiyi kapatıp açın. Sürerse güç ünitesini Siemens servisine gönderin."], "F07220": ["PLC'nin sürücüye komut gönderdiğini ve PLC'nin RUN modunda olduğunu kontrol edin.", "PLC tarafında komut kelimesinde üst kontrol biti (bit 10) 1 olmalı.", "Haberleşme kablosunu ve p0854 bağlantısını kontrol edin."], "F07404": ["Şebeke gerilimini ölçün ve p0210 ile karşılaştırın.", "Yavaşlama süresini (p1121) uzatın.", "Fren direnci veya fren modülü varsa kablo ve değerini kontrol edin."], "F07802": ["DC bara gerilimini (r0026) ölçün. Şebeke geliyor mu kontrol edin.", "Şebeke gerilimini ve p0210'u kontrol edin.", "Besleme kontaktörünü ve sigortaları kontrol edin."], "F08502": ["Sürücüye enerjiyi kapatıp açın.", "PLC ve ağ cihazlarını (switch, kablo) kontrol edin.", "Sürerse teknik destekle iletişime geçin."], "F06310": ["Şebeke gerilimini ölçün.", "p0210'u gerçek şebeke gerilimine eşitleyin (örn. 400).", "Şebeke gerilimi sürekli düşük veya yüksekse besleme tarafını kontrol ettirin."], "A07805": ["Motor akımını (r0027) ve güç ünitesi yüklenmesini (r0036) izleyin.", "Sürekli yükü azaltın veya yük çevrimini hafifletin.", "Darbe frekansını (p1800) düşürün."], "A07910": ["Motorun yüklenmesini ve soğutmasını kontrol edin.", "Sıcaklık sensörünü ve sensör tipini (p0601) kontrol edin.", "Eşik (p0604) çok düşükse gözden geçirin."], "A07012": ["Motor yükünü kontrol edin. Uyarı arızaya dönüşmeden yükü azaltın.", "Ortam sıcaklığı ve motor soğutmasını kontrol edin.", "Motor sıcaklık modelinin verilerini (motor etiketi) gözden geçirin."], "A07015": ["Sensör kablosunun kopuk olup olmadığını kontrol edin.", "Sensör tipini (p0601) kontrol edin.", "Sensör arızalıysa değiştirin."], "F07016": ["Sensör kablosunu ve bağlantısını kontrol edin.", "Sensör tipini (p0601) kontrol edin.", "Sensör arızalıysa değiştirin."], "F01600": ["Önce enerjiyi kesin, DC bara gerilimi (r0026) sıfıra inene kadar bekleyin.", "STO girişlerini seçip bırakın ve arızayı onaylayın.", "Enerjiyi kapatıp açın.", "Sürerse güvenlik ayarlarını ve güç ünitesini kontrol ettirin."], "F13100": ["Hafıza kartının sürücüye ait doğru kart olduğunu kontrol edin.", "Kartı doğru takıp enerjiyi kapatıp açın.", "Kopya korumayı (p7765) gerekmiyorsa kapatın."], "A30049": ["Sürücünün iç fanını kontrol edin.", "Fan dönmüyorsa değiştirin."], "A30502": ["Şebeke gerilimini ölçün ve p0210 ile karşılaştırın.", "Şebeke bobininin uygun seçildiğinden emin olun."], "A50001": ["Denetleyicideki cihaz yapılandırmasını kontrol edin.", "Telgraf seçimini sürücüde (p0922) ve denetleyicide aynı yapın.", "p8929 ayarını kontrol edin."]};
+var DEV=false;try{DEV=localStorage.getItem("g120dev")==="1"}catch(e){}
+function olist(a){return "<ol>"+a.map(function(x){return "<li>"+link(x)+"</li>"}).join("")+"</ol>"}
+(function(){
+  var n=0,t=null,h=document.querySelector("header h1");
+  function toast(m){var e=document.getElementById("toast");e.textContent=m;e.style.display="block";setTimeout(function(){e.style.display="none"},2200)}
+  function note(){var e=document.getElementById("devnote");e.style.display=DEV?"block":"none"}
+  h.onclick=function(){
+    n++;clearTimeout(t);t=setTimeout(function(){n=0},2500);
+    if(n>=7){n=0;DEV=!DEV;try{localStorage.setItem("g120dev",DEV?"1":"0")}catch(e){}
+      toast(DEV?"Geliştirici modu açıldı":"Geliştirici modu kapandı");note();render()}
+  };
+  note();
+})();
+function faultCard(f){
+  return '<div class="card"><button aria-expanded="false"><span class="code '+f[1]+'">'+f[0]+'</span><span><div class="ttl">'+esc(f[2])+'</div><div class="sub">'+fcat(f)+(f[5]?' · <span class="vtag">✓ kılavuzla doğrulandı</span>':'')+'</div></span></button>'+star(f[0])+
+  '<div class="body"><h4>Olası nedenler</h4>'+li(f[3])+(DEV?'<h4>Ne yapmalı'+(DETAIL[f[0]]?' (ayrıntılı)':'')+'</h4>'+(DETAIL[f[0]]?olist(DETAIL[f[0]]):li(f[4])):'')+'</div></div>';
+}
+var VP={"p9400": 1, "r0002": 1, "r0018": 1, "r0020": 1, "r0021": 1, "r0022": 1, "r0024": 1, "r0025": 1, "r0026": 1, "r0027": 1, "r0031": 1, "r0032": 1, "r0034": 1, "r0035": 1, "r0036": 1, "r0037": 1, "r0039": 1, "r0046": 1, "r0047": 1, "r0050": 1, "r0051": 1, "r0052": 1, "r0054": 1, "r0056": 1, "r0060": 1, "r0062": 1, "r0063": 1, "r0064": 1, "r0066": 1, "r0067": 1, "r0068": 1, "r0069": 1, "r0070": 1, "r0071": 1, "r0072": 1, "r0074": 1, "r0075": 1, "r0076": 1, "r0077": 1, "r0078": 1, "r0079": 1, "r0080": 1, "r0082": 1, "r0087": 1, "r0206": 1, "r0207": 1, "r0208": 1, "r0209": 1, "r0722": 1, "r0747": 1, "r0752": 1, "r0755": 1, "r0774": 1, "r0807": 1, "r0898": 1, "r0899": 1, "r0944": 1, "r0945": 1, "r0947": 1, "r0948": 1, "r0949": 1, "r0964": 1, "r1119": 1, "r1150": 1, "r1170": 1, "r1538": 1, "r1539": 1, "r2050": 1, "r2090": 1, "r2110": 1, "r2122": 1, "r2131": 1, "r2132": 1, "r2133": 1, "r2272": 1, "r2273": 1, "r2294": 1, "p0003": 1, "p0010": 1, "p0015": 1, "p0100": 1, "p0170": 1, "p0180": 1, "p0205": 1, "p0210": 1, "p0230": 1, "p0233": 1, "p0290": 1, "p0292": 1, "p0295": 1, "p0300": 1, "p0304": 1, "p0305": 1, "p0307": 1, "p0308": 1, "p0309": 1, "p0310": 1, "p0311": 1, "p0314": 1, "p0320": 1, "p0322": 1, "p0335": 1, "p0340": 1, "p0341": 1, "p0346": 1, "p0347": 1, "p0350": 1, "p0352": 1, "p0354": 1, "p0356": 1, "p0360": 1, "p0500": 1, "p0505": 1, "p0601": 1, "p0604": 1, "p0605": 1, "p0610": 1, "p0611": 1, "p0625": 1, "p0640": 1, "p0724": 1, "p0731": 1, "p0748": 1, "p0753": 1, "p0756": 1, "p0757": 1, "p0758": 1, "p0759": 1, "p0760": 1, "p0761": 1, "p0762": 1, "p0771": 1, "p0775": 1, "p0776": 1, "p0777": 1, "p0778": 1, "p0779": 1, "p0780": 1, "p0810": 1, "p0840": 1, "p0844": 1, "p0845": 1, "p0848": 1, "p0849": 1, "p0852": 1, "p0854": 1, "p0855": 1, "p0856": 1, "p0860": 1, "p0861": 1, "p0922": 1, "p0952": 1, "p0970": 1, "p0971": 1, "p0972": 1, "p1000": 1, "p1001": 1, "p1002": 1, "p1003": 1, "p1004": 1, "p1016": 1, "p1020": 1, "p1021": 1, "p1022": 1, "p1023": 1, "p1030": 1, "p1035": 1, "p1036": 1, "p1037": 1, "p1038": 1, "p1040": 1, "p1047": 1, "p1048": 1, "p1055": 1, "p1056": 1, "p1058": 1, "p1059": 1, "p1070": 1, "p1080": 1, "p1082": 1, "p1083": 1, "p1086": 1, "p1091": 1, "p1101": 1, "p1110": 1, "p1111": 1, "p1113": 1, "p1120": 1, "p1121": 1, "p1130": 1, "p1131": 1, "p1135": 1, "p1140": 1, "p1141": 1, "p1142": 1, "p1200": 1, "p1201": 1, "p1202": 1, "p1203": 1, "p1206": 1, "p1210": 1, "p1211": 1, "p1212": 1, "p1213": 1, "p1215": 1, "p1216": 1, "p1217": 1, "p1226": 1, "p1227": 1, "p1228": 1, "p1230": 1, "p1231": 1, "p1232": 1, "p1233": 1, "p1234": 1, "p1240": 1, "p1254": 1, "p1255": 1, "p1257": 1, "p1280": 1, "p1300": 1, "p1310": 1, "p1311": 1, "p1312": 1, "p1320": 1, "p1321": 1, "p1335": 1, "p1336": 1, "p1338": 1, "p1340": 1, "p1341": 1, "p1345": 1, "p1346": 1, "p1400": 1, "p1452": 1, "p1470": 1, "p1472": 1, "p1520": 1, "p1521": 1, "p1530": 1, "p1531": 1, "p1570": 1, "p1580": 1, "p1800": 1, "p1802": 1, "p1820": 1, "p1900": 1, "p1910": 1, "p1960": 1, "p2000": 1, "p2001": 1, "p2002": 1, "p2003": 1, "p2020": 1, "p2021": 1, "p2022": 1, "p2023": 1, "p2030": 1, "p2031": 1, "p2038": 1, "p2040": 1, "p2044": 1, "p2051": 1, "p2080": 1, "p2100": 1, "p2101": 1, "p2103": 1, "p2104": 1, "p2106": 1, "p2111": 1, "p2112": 1, "p2118": 1, "p2119": 1, "p2126": 1, "p2127": 1, "p2170": 1, "p2171": 1, "p2172": 1, "p2200": 1, "p2253": 1, "p2257": 1, "p2258": 1, "p2261": 1, "p2264": 1, "p2265": 1, "p2267": 1, "p2268": 1, "p2269": 1, "p2271": 1, "p2274": 1, "p2280": 1, "p2285": 1, "p2291": 1, "p2292": 1, "p2354": 1, "p2900": 1, "p3330": 1, "p3331": 1, "p3900": 1, "p3981": 1};
+function paramCard(p){
+  var v=VALS[p[0]];
+  var body=v?'<div class="body"><h4>Değerler</h4><div class="tbl"><table>'+v.map(function(x){return '<tr><td><b>'+esc(x[0])+'</b></td><td>'+esc(x[1])+'</td></tr>'}).join("")+'</table></div></div>':"";
+  return '<div class="card"><button aria-expanded="false"><span class="code P">'+p[0]+'</span><span><div class="ttl">'+esc(p[1])+'</div><div class="sub">'+link(p[2])+'</div>'+(VP[p[0]]?'<div class="sub"><span class="vtag">✓ kılavuzla doğrulandı</span></div>':'')+(v?'<div class="sub"><b>Değer tablosu var ▾</b></div>':'')+'</span></button>'+star(p[0])+body+'</div>';
+}
+function li(s){return "<ul>"+s.split("|").map(function(x){return "<li>"+link(x)+"</li>"}).join("")+"</ul>"}
+function codeMatch(code,q){
+  var m=q.match(/^([a-z])\s*(\d+)$/);
+  if(!m)return -1;
+  if(code[0].toLowerCase()!==m[1])return 0;
+  var d=m[2],cd=code.slice(1);
+  if(d===cd||(m[1]==="f"||m[1]==="a")&&strip(code).toLowerCase()===strip(m[1]+d).toLowerCase())return 2;
+  if(cd.indexOf(d)===0)return 1;
+  return 0;
+}
+var SYN=[["enkoder","encoder"],["sicaklik","isi isindi isinma sicak"],["gerilim","voltaj"],["akim","amper"],["hiz","devir"],["fren","durdurma"],["haberlesme","iletisim baglanti"],["sensor","algilayici"],["ariza","hata"],["uyari","alarm"],["asiri","yuksek"]];
+function hay(a){var h=norm(a.slice(0,5).join(" ")+" "+strip(a[0])),x=h;SYN.forEach(function(p){if(h.indexOf(p[0])>=0)x+=" "+p[1]});return x}
+function exactFirst(arr,q){
+  if(!q)return arr;
+  var hit=[],rest=[];
+  arr.forEach(function(x){(codeMatch(x[0],q)===2||norm(x[0])===q?hit:rest).push(x)});
+  return hit.concat(rest);
+}
+var state={tab:"faults",type:"",q:"",cat:"",fcat:"",fav:false};
+function mkChips(id,list,key){
+  var box=document.getElementById(id);
+  box.insertAdjacentHTML("beforeend",list.map(function(c){return '<button class="chip" data-c="'+c+'" aria-pressed="false">'+c+'</button>'}).join(""));
+  box.addEventListener("click",function(e){
+    var b=e.target.closest(".chip");if(!b||b.classList.contains("favchip"))return;
+    var on=b.getAttribute("aria-pressed")==="true";
+    box.querySelectorAll(".chip[data-c]").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    state[key]=on?"":b.dataset.c;
+    if(!on)b.setAttribute("aria-pressed","true");
+    render();
+  });
+}
+mkChips("pcats",CATS,"cat");
+mkChips("fcats",FCATS,"fcat");
+function syncFav(){document.querySelectorAll(".favchip").forEach(function(c){c.setAttribute("aria-pressed",state.fav)})}
+document.querySelectorAll(".favchip").forEach(function(c){c.onclick=function(){state.fav=!state.fav;syncFav();render()}});
+function render(){
+  var q=norm(state.q.trim());
+  document.getElementById("quick").style.display=(q||state.type||state.fcat||state.fav)?"none":"block";
+  var fl=FAULTS.filter(function(f){return (!state.type||f[1]===state.type)&&(!state.fcat||fcat(f)===state.fcat)&&(!state.fav||FAV[f[0]])&&(!q||(codeMatch(f[0],q)>=0?codeMatch(f[0],q)>0:hay(f).indexOf(q)>-1))});
+  fl=exactFirst(fl,q);
+  document.getElementById("flist").innerHTML=fl.length?fl.map(faultCard).join(""):'<div class="empty">'+(state.fav&&!q?"Henüz favori yok. Kartların köşesindeki ☆ ile ekleyin.":"Sonuç yok")+'</div>';
+  document.getElementById("fcnt").textContent=fl.length+" sonuç";
+  var pl=PARAMS.filter(function(p){return (!state.cat||pcat(p[0])===state.cat)&&(!state.fav||FAV[p[0]])&&(!q||(codeMatch(p[0],q)>=0?codeMatch(p[0],q)>0:hay(p).indexOf(q)>-1))});
+  pl.sort(function(a,b){return a[0][0]===b[0][0]?parseInt(a[0].slice(1),10)-parseInt(b[0].slice(1),10):(a[0][0]==="r"?-1:1)});
+  pl=exactFirst(pl,q);
+  document.getElementById("plist").innerHTML=pl.length?pl.map(paramCard).join(""):'<div class="empty">'+(state.fav&&!q?"Henüz favori yok. Kartların köşesindeki ☆ ile ekleyin.":"Sonuç yok")+'</div>';
+  document.getElementById("pcnt").textContent=pl.length+" sonuç";
+  var gl=GROUPS.filter(function(g){return !q||norm(gcode(g[0],g[1])+" "+g[2]+" "+g[3]+" "+PARAMS.filter(function(p){var n=parseInt(p[0].slice(1),10);return n>=g[0]&&n<=g[1]}).map(function(p){return p.join(" ")}).join(" ")).indexOf(q)>-1});
+  document.getElementById("glist").innerHTML=gl.length?gl.map(groupCard).join(""):'<div class="empty">Sonuç yok</div>';
+}
+function setTab(t){
+  state.tab=t;
+  document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t)});
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===t)});
+  document.getElementById("q").style.display=(t==="calc"||t==="setup"||t==="saha")?"none":"block";
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){setTab(b.dataset.t)}});
+document.getElementById("q").oninput=function(e){
+  state.q=e.target.value;
+  if(/^\s*[pr]\d{2,}/i.test(state.q)&&state.tab==="faults")setTab("params");
+  else if(/^\s*[fa]\d{3,}/i.test(state.q)&&state.tab==="params")setTab("faults");
+  render();
+};
+document.getElementById("ftype").addEventListener("click",function(e){
+  var b=e.target.closest(".chip[data-v]");if(!b)return;
+  var on=b.getAttribute("aria-pressed")==="true";
+  document.querySelectorAll("#ftype .chip[data-v]").forEach(function(c){c.setAttribute("aria-pressed","false")});
+  state.type=on?"":b.dataset.v;
+  if(!on)b.setAttribute("aria-pressed","true");
+  render();
+});
+function goRef(code){
+  state.type="";state.cat="";state.fcat="";state.fav=false;
+  document.querySelectorAll(".chip[aria-pressed=true]").forEach(function(c){c.setAttribute("aria-pressed","false")});
+  document.getElementById("q").value=code;state.q=code;
+  setTab(/^[FA]/.test(code)?"faults":"params");
+  render();
+  var c=document.querySelector(".panel.on .card");
+  if(c&&c.querySelector(".body")){c.classList.add("open");c.querySelector("button").setAttribute("aria-expanded","true")}
+}
+document.addEventListener("click",function(e){
+  var r=e.target.closest(".ref");
+  if(r){goRef(r.dataset.q);return}
+  var st=e.target.closest(".star");
+  if(st){
+    var k=st.dataset.k;
+    if(FAV[k])delete FAV[k];else FAV[k]=1;
+    saveFav();
+    st.classList.toggle("on",!!FAV[k]);st.textContent=FAV[k]?"★":"☆";
+    if(state.fav)render();
+    return;
+  }
+  var b=e.target.closest(".card>button");if(!b)return;
+  var c=b.parentElement;c.classList.toggle("open");
+  b.setAttribute("aria-expanded",c.classList.contains("open"));
+});
+
+var CB_SIZES=[1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240],CB_PVC={"B2": [15, 20, 27, 34, 46, 62, 80, 99, 118, 149, 179, 206, 225, 255, 297], "C": [17.5, 24, 32, 41, 57, 76, 96, 119, 144, 184, 223, 259, 299, 341, 403], "E": [18.5, 25, 34, 43, 60, 80, 101, 126, 153, 196, 238, 276, 318, 362, 424]},CB_TCF={"30": 1.0, "35": 0.94, "40": 0.87, "45": 0.79, "50": 0.71},CB_GCNT=[1, 2, 3, 4, 6, 9],CB_GF={"B2": [1.0, 0.8, 0.7, 0.7, 0.55, 0.5], "C": [1.0, 0.85, 0.8, 0.75, 0.7, 0.7], "E": [1.0, 0.9, 0.8, 0.75, 0.75, 0.7]};
+
+function num(id){var v=parseFloat(String(document.getElementById(id).value).replace(",","."));return isNaN(v)?null:v}
+function fmt(x,d){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString().replace(".",",")}
+var cbManual=false;
+function calcMotor(){
+  var p=num("mi-p"),u=num("mi-u"),c=num("mi-c"),e=num("mi-e"),o=document.getElementById("mi-out"),f=document.getElementById("mi-f");
+  if(p&&u&&c&&e){
+    var I=p*1000/(Math.sqrt(3)*u*c*e);
+    o.innerHTML='Motor akımı ≈ <b>'+fmt(I,1)+' A</b>';
+    f.textContent='I = '+fmt(p,2)+' × 1000 ÷ (√3 × '+fmt(u,0)+' × '+fmt(c,2)+' × '+fmt(e,2)+') = '+fmt(I,1)+' A';
+    if(!cbManual){document.getElementById("cb-i").value=Math.round(I*10)/10;calcCable()}
+  }else{o.textContent="Motor gücünü girin";f.textContent="I = P × 1000 ÷ (√3 × U × cos φ × η)"}
+}
+function calcCable(){
+  var out=document.getElementById("cb-out"),sub=document.getElementById("cb-sub"),st=document.getElementById("cb-steps");
+  var I=num("cb-i"),m=document.getElementById("cb-m").value,t=document.getElementById("cb-t").value,cnt=parseInt(document.getElementById("cb-n").value,10);
+  if(!I||I<=0){out.textContent="Akımı girin";sub.textContent="";st.innerHTML="";return}
+  var k1=CB_TCF[t],k2=CB_GF[m][CB_GCNT.indexOf(cnt)],req=I/(k1*k2),tbl=CB_PVC[m],pick=-1;
+  for(var i=0;i<tbl.length;i++){if(tbl[i]>=req){pick=i;break}}
+  if(pick<0){out.innerHTML='Tek kablo yetmiyor';sub.textContent="Paralel kablo kullanın veya proje sorumlusuna danışın.";st.innerHTML="";return}
+  var S=CB_SIZES[pick],Iz=tbl[pick]*k1*k2,fin=S,steps='1) Sıcaklık çarpanı ('+t+' °C): '+fmt(k1,2)+'<br>2) Gruplama çarpanı ('+cnt+' kablo): '+fmt(k2,2)+'<br>3) Gerekli tablo akımı = '+fmt(I,1)+' ÷ ('+fmt(k1,2)+' × '+fmt(k2,2)+') = '+fmt(req,1)+' A<br>4) Tabloda bu değeri geçen en küçük kesit: '+fmt(S,1)+' mm² ('+fmt(tbl[pick],1)+' A)<br>';
+  var txt='Bu kablo bu koşullarda yaklaşık '+fmt(Iz,0)+' A taşır. Sigorta veya şalter bu değeri aşmamalı.';
+  var L=num("cb-l"),U=num("mi-u")||400,cs=num("mi-c")||0.85;
+  if(L){
+    var vd=function(s2){return Math.sqrt(3)*I*L*cs/(47*s2)/U*100},j=pick;
+    steps+='5) Gerilim düşümü (sınır %3): %ΔU = √3 × '+fmt(I,1)+' × '+fmt(L,0)+' × '+fmt(cs,2)+' ÷ (47 × S) ÷ '+fmt(U,0)+' × 100<br>'+fmt(S,1)+' mm² için %'+fmt(vd(S),2)+'<br>';
+    while(j<CB_SIZES.length&&vd(CB_SIZES[j])>3)j++;
+    if(j>=CB_SIZES.length){txt+=' Bu uzunlukta 240 mm² ile de gerilim düşümü %3\'ü aşıyor.'}
+    else if(j!==pick){fin=CB_SIZES[j];Iz=tbl[j]*k1*k2;txt='Kablo boyu uzun olduğu için kesit büyütüldü (gerilim düşümü %'+fmt(vd(fin),1)+'). Bu kablo yaklaşık '+fmt(Iz,0)+' A taşır. Sigorta veya şalter bu değeri aşmamalı.'}
+    else{txt+=' Gerilim düşümü %'+fmt(vd(S),1)+' ile sınırın altında.'}
+  }
+  out.innerHTML='Önerilen en az kablo: <b>'+fmt(fin,1)+' mm²</b>';
+  sub.textContent=txt;st.innerHTML=steps;
+}
+["mi-p","mi-u","mi-c","mi-e"].forEach(function(id){document.getElementById(id).oninput=calcMotor});
+document.getElementById("cb-i").oninput=function(){cbManual=document.getElementById("cb-i").value!=="";calcCable()};
+["cb-l","cb-m","cb-t","cb-n"].forEach(function(id){var e=document.getElementById(id);e.oninput=calcCable;e.onchange=calcCable});
+(function(){
+  var h="<tr><th>mm²</th><th>Boru / kanal</th><th>Klipsli</th><th>Tava / hava</th></tr>";
+  CB_SIZES.forEach(function(S,i){h+="<tr><td><b>"+fmt(S,1)+"</b></td><td>"+fmt(CB_PVC.B2[i],1)+"</td><td>"+fmt(CB_PVC.C[i],1)+"</td><td>"+fmt(CB_PVC.E[i],1)+"</td></tr>"});
+  document.getElementById("tb-table").innerHTML=h;
+})();
+calcMotor();calcCable();
+
+var STEPS=[["Hazırlık", "Sürücüyü hızlı devreye alma moduna alın. Bu modda motor ve güç ünitesi parametreleri değiştirilebilir.", [["p0010", "1 yapın", "Hızlı devreye alma. Bitince p3900 ile kapatılır.", "Sabit değer: 1 = hızlı devreye alma"], ["p0100", "0 (Avrupa, kW, 50 Hz)", "Güç birimi ve şebeke frekansı seçimi.", "Türkiye'de şebeke 50 Hz olduğundan 0 seçilir."]]], ["Motor etiket değerleri", "Motorun üzerindeki etiketten okunur. Motor yıldız mı üçgen mi bağlıysa o bağlantıya ait gerilim ve akım girilir.", [["p0304", "Anma gerilimi (V)", "Etiketteki gerilim. Örn. 400 V (yıldız) veya 230 V (üçgen).", "Etiketin gerilim satırı"], ["p0305", "Anma akımı (A)", "Etiketteki akım. Yıldız ve üçgen için farklıdır.", "Etiketin akım satırı"], ["p0307", "Anma gücü (kW)", "Etiketteki güç.", "Etiketin kW satırı"], ["p0308", "cos φ", "Etiketteki güç faktörü.", "Etiketin cos φ satırı"], ["p0310", "Anma frekansı (Hz)", "Genelde 50 Hz.", "Etiketin Hz satırı"], ["p0311", "Anma hızı (dev/dk)", "Etiketteki hız. Örn. 4 kutuplu motorda yaklaşık 1450.", "Etiketin dev/dk satırı"], ["p0300", "Motor tipi", "Standart asenkron motor için 1.", "Sabit değer: 1 = asenkron motor"]]], ["Kontrol türü", "Sürücünün motoru nasıl süreceğini seçer.", [["p1300", "0 = doğrusal V/f", "Pompa ve fan gibi basit yüklerde yeterlidir. Daha yüksek moment ve hız hassasiyeti için 20 (enkodersiz vektör) seçilir.", "Uygulamaya göre"]]], ["Hız sınırları ve rampalar", "Motorun en az ve en çok kaç dev/dk dönebileceği ve ne kadar sürede hızlanıp yavaşlayacağı.", [["p1080", "Minimum hız (dev/dk)", "Altına inilmeyecek hız.", "Makine gereksinimi"], ["p1082", "Maksimum hız (dev/dk)", "Üstüne çıkılmayacak hız. Genelde motor anma hızına yakın seçilir.", "Motor ve makine gereksinimi"], ["p1120", "Hızlanma süresi (s)", "0 dev/dk'dan p1082'ye çıkma süresi.", "Yükün atalet ve moment durumuna göre"], ["p1121", "Yavaşlama süresi (s)", "p1082'den 0'a düşme süresi. Çok kısa olursa DC bara aşırı gerilim arızası verir (F30002).", "Yükün atalet ve moment durumuna göre"]]], ["Komut ve set değer kaynağı", "Sürücüye start komutunu ve hız set değerini nereden alacağını söyler.", [["p0700", "Komut kaynağı", "2 = klemens, 6 = haberleşme (PROFINET). Makro (p0015) seçildiyse otomatik atanır.", "Değerler için parametre kartına bakın"], ["p1000", "Hız set değeri kaynağı", "2 = analog giriş, 6 = haberleşme, 1 = motorlu potansiyometre vb.", "Değerler için parametre kartına bakın"]]], ["Bitirme", "Devreye alma modunu kapatır ve girilen değerlere göre sürücü ayarlarını hesaplar.", [["p3900", "Devreye almayı bitir", "1 yapın. Hesaplamalar yapılır ve p0010 otomatik 0'a döner.", "Sabit değer: 1"]]], ["Kalıcı kaydet ve kontrol", "Ayarlar sadece RAM'de kalırsa güç kesilince silinir.", [["p0971", "Kalıcı kaydet", "1 yapın. Parametreler sürücüde kalıcı saklanır. Kaydı sonra r0971 ile takip edebilirsiniz.", "Sabit değer: 1"], ["r0002", "Sürücü durumu", "Test çalıştırmada sürücü durumunu buradan izleyin.", "İzleme değeri"], ["r0021", "Gerçek hız", "Motor dönerken değerin set hıza yaklaştığını kontrol edin.", "İzleme değeri"], ["r0027", "Çıkış akımı", "Motor akımının etiket akımını (p0305) geçmediğini kontrol edin.", "İzleme değeri"]]]];
+
+(function(){
+  var h="";
+  STEPS.forEach(function(st,i){
+    h+='<div class="box"><h2><span class="step">'+(i+1)+'</span> '+esc(st[0])+'</h2><p class="hint" style="margin-top:0">'+esc(st[1])+'</p>';
+    st[2].forEach(function(r){
+      h+='<div class="srow"><span class="ref code P" data-q="'+r[0]+'" role="link" tabindex="0">'+r[0]+'</span><div><b>'+esc(r[1])+'</b><div class="hint" style="margin-top:2px">'+esc(r[2])+'</div><div class="hint" style="margin-top:2px;font-style:italic">Nereden: '+esc(r[3])+'</div></div></div>';
+    });
+    h+='</div>';
+  });
+  document.getElementById("slist").innerHTML=h;
+})();
+
+
+var SAHA=[{"id": "bel", "chip": "Belirti", "note": "Arıza kodu yoksa ya da kodu bilmiyorsan, sürücünün <b>ne yaptığına</b> göre başla. Bir kartı açın, adımları sırayla uygulayın. Kod görünüyorsa koda dokunup arıza kartına geçebilirsiniz.", "blocks": [{"t": "cards", "items": [{"t": "Sürücü hiç açılmıyor", "s": "Ekran yok, ışık yok", "sec": [["Sırayla bak", ["Pano şalteri ve sigortalar açık mı? Sürücü girişinde 3 faz gerilimi var mı? (Ölçümü yetkili kişi yapsın.)", "Harici 24 V ile besleniyorsa (klemens 31-32) 24 V geliyor mu?", "Güç ünitesi ile kontrol ünitesi yerine tam oturmuş mu? (Sadece enerji kesikken, DC bara boşalınca kontrol edin.)", "Enerjiyi kesip birkaç dakika bekleyin, yeniden verin. Yine açılmazsa sürücü arızalı olabilir, bakım sorumlusuna bildirin."]]]}, {"t": "Start veriyorum, motor dönmüyor", "s": "Arıza yok, sürücü hazır görünüyor", "sec": [["Önce bak", ["Panelde arıza (sabit sembol) veya uyarı (yanıp sönen sembol) var mı? Varsa önce onu çözün.", "Sürücü <b>HAND</b> modunda mı? HAND'de komut panelden verilir, klemens ve PLC komutu çalışmaz. AUTO'ya alın.", "Komut kaynağı doğru mu? p0700 ve p1000 değerlerine bakın. Klemensle çalışıyorsa r0722 ile girişin geldiğini görün.", "Hız set değeri sıfır mı? r0020 değerine bakın. Analog giriş kullanıyorsanız r0755 değerine bakın."]], ["PLC ile çalışıyorsa", ["Durum kelimesinde <b>açma engeli</b> (bit 6) 1 ise sürücü komutu kabul etmez. Kontrol kelimesini önce 16#047E yapıp sonra 16#047F verin. Start komutu yükselen kenarla çalışır.", "STO köprüsü veya acil stop devresi açık mı? STO etkinken sürücü çalışmaz.", "PLC RUN modunda mı? PROFINET bağlantısı kuruldu mu? (F01910 ve F08501 bu durumda görülür.)"]], ["Mekanik", ["Motor freni varsa açılıyor mu? Mil elle dönüyor mu? Yük sıkışmış olabilir."]]]}, {"t": "Motor dönüyor ama set hıza çıkmıyor", "s": "Yavaş, hıza ulaşamıyor", "sec": [["Kontrol et", ["Maksimum hız sınırı p1082 yeterli mi? Minimum hız p1080 yanlış girilmiş olabilir.", "Hızlanma süresi p1120 çok uzun olabilir.", "Analog set değer: potansiyometre ya da PLC çıkışı gerçekten 10 V veriyor mu? r0755 değerini izleyin. Giriş tipi p0756 doğru mu (0-10 V ya da 4-20 mA)?", "Yük ağır olabilir. Çıkış akımı r0027 motor etiket akımını (p0305) geçiyorsa sürücü akımı sınırlar.", "Motor etiket değerleri (p0304, p0305, p0307, p0310, p0311) doğru girildi mi?"]]]}, {"t": "Hızlanırken veya yavaşlarken arıza veriyor", "s": "Aşırı akım, aşırı gerilim", "sec": [["Hızlanırken aşırı akım (F30001)", ["Hızlanma süresi p1120 çok kısa olabilir, uzatın.", "Motor kablosunda kısa devre veya toprak kaçağı olabilir. Sürücüyü ayırıp motor kablosunu yetkili kişiye ölçtürün.", "Motor etiket verileri yanlış olabilir.", "Mekanik sıkışma veya aşırı yük olabilir."]], ["Yavaşlarken aşırı gerilim (F30002)", ["Yavaşlama süresi p1121 çok kısa. Uzatın.", "Büyük atalet varsa fren direnci gerekebilir.", "Şebeke gerilimi çok yüksek olabilir."]]]}, {"t": "Motor ya da sürücü çok ısınıyor", "s": "Sıcaklık arızası ve uyarıları", "sec": [["Motor", ["Motor akımı r0027 etiket akımından yüksek mi? Yük fazla olabilir. (F07011, A07910)", "Kendi fanıyla soğuyan motor düşük hızda uzun çalışırsa ısınır. Harici fan gerekebilir.", "Motor fanı ve soğutma kanatları kirli mi?", "Motor sıcaklık sensörü (PTC veya KTY) bağlıysa kablosu ve ayarı doğru mu?"]], ["Sürücü", ["Pano havalandırması, fan ve filtreler temiz mi? Sürücünün ön ve arkasında boşluk bırakılmış mı?", "Darbe frekansı p1800 düşürülürse sürücü ısınması azalır.", "Sürücünün soğutucu fanı dönüyor mu?"]]]}, {"t": "Hız dalgalanıyor, kararsız", "s": "Titreme, gidip geliyor", "sec": [["Analog set değer kullanıyorsa", ["Analog kablo ekranlı ve burgulu mu? Güç ve motor kablosundan ayrı geçiyor mu?", "Ekran sürücü tarafında topraklanmış mı?", "r0755 değerini izleyin. Değer oynuyorsa sorun kaynakta ya da kablodadır."]], ["Genel", ["Mekanik yük titreşimli olabilir (gevşek kaplin, bağlantı).", "Vektör kontrolde motor etiket verileri yanlışsa hız kararsız olur."]]]}, {"t": "Motor ters yöne dönüyor", "s": "Yön yanlış", "sec": [["Çözüm", ["Enerjiyi kesin, DC bara boşalmasını bekleyin. Motor klemensinde iki fazın yerini değiştirin.", "Ya da yön komutunu (PLC bitini ya da DI girişini) yazılımda ters çevirin."]]]}, {"t": "PLC ile haberleşme yok, PROFINET kopuyor", "s": "Ağ, cihaz adı, telegram", "sec": [["Sırayla bak", ["Ağ kablosu ve switch ışıkları (link ve veri) yanıyor mu?", "Sürücüye TIA Portal'da <b>cihaz adı</b> atanmış mı? Adı atanmamış cihaz PLC ile konuşmaz. Yeni sürücüde isim yoksa yeniden atayın.", "Telegram seçimi PLC ve sürücüde aynı mı? Telegram seçimi p0922'dedir.", "PLC STOP modundaysa sürücü set değer süresini aşıp arıza verir (F01910, F08501).", "Aynı IP veya cihaz adı başka cihazda kullanılıyor mu?"]]]}, {"t": "Arıza silince geri geliyor", "s": "Tekrarlayan arıza", "sec": [["Ne yapmalı", ["Arızayı silmek nedenini çözmez. Kodun arıza kartındaki nedenlerini sırayla kontrol edin.", "Arıza ne zaman çıkıyor? Hızlanırken mi, yük gelince mi, belli bir saatte mi? Not alın, çözüm buradan çıkar.", "Arıza hafızasına r0945 ile bakabilirsiniz. Önceki arızalar da burada kalır.", "Tekrar tekrar start denemeyin. Sürücüyü ve motoru yorar."]]]}]}]}, {"id": "pan", "chip": "Panel", "note": "Sürücünün üzerindeki <b>BOP-2</b> paneli ile arıza bakılır, parametre değiştirilir, yedek alınır. Aşağıdaki bilgiler BOP-2 içindir. Farklı panel kullanıyorsanız (örneğin IOP-2) menüler farklı olabilir.", "blocks": [{"t": "box", "h": "Tuşlar", "ul": ["<b>ON / OFF</b>: Motoru çalıştırır ve durdurur. Sadece kontrol panele alınmışsa (HAND) çalışır.", "<b>HAND / AUTO</b>: Kontrolü panele alır ya da geri bırakır. Servisten sonra mutlaka AUTO'ya dönün, yoksa PLC ve klemens komutu çalışmaz.", "<b>OK</b>: Seçer ve onaylar. <b>ESC</b>: Geri döner.", "<b>▲ ▼</b>: Menüde gezer, değeri artırır ve azaltır.", "Ekranda <b>sabit</b> sembol arıza, <b>yanıp sönen</b> sembol uyarı demektir."]}, {"t": "box", "h": "Menüler", "ul": ["<b>MONITOR</b>: Hız, akım, gerilim gibi anlık değerleri gösterir.", "<b>CONTROL</b>: Panelden set değer ve komut verme.", "<b>DIAGNOS</b>: Arıza ve uyarı bilgileri.", "<b>PARAMS</b>: Parametre okuma ve değiştirme.", "<b>SETUP</b>: Hızlı devreye alma.", "<b>EXTRAS</b>: Fabrika ayarı, karta yedek alma ve karttan yükleme, arızaları onaylama (ACKNALL)."]}, {"t": "box", "h": "Parametre değiştirme", "ol": ["<b>PARAMS</b> menüsünü seçip OK'e basın.", "Filtre olarak <b>STANDARD</b> seçerseniz sadece önemli parametreler görünür. Hepsini görmek için <b>EXPERT</b> seçin.", "Değiştirilecek parametre numarasını (p ile başlayan) bulup OK'e basın.", "▲ ▼ ile değeri seçip OK ile onaylayın.", "Değişiklikler elektrik kesilse de kalır. r ile başlayan parametreler sadece okunur, değiştirilemez."], "hint": "Büyük numarayı hızlı girmek için OK tuşuna 5 saniyeden uzun basılı tutun. Parametre numarasını ya da değeri hane hane girebilirsiniz. Ayrıca indeksli parametrelerde (örneğin p0756[0]) önce parametre numarası, OK, sonra indeks, OK, sonra değer girilir."}, {"t": "box", "h": "Arıza silme (onaylama)", "ol": ["Önce arızanın <b>nedenini</b> giderin. Neden devam ediyorsa arıza silinmez ya da hemen geri gelir.", "Panelden: EXTRAS menüsündeki <b>ACKNALL</b> ile tüm arızalar onaylanır. (Menüde sürüme göre DIAGNOS altında da bulunabilir.)", "Klemensten: varsayılan makrolarda DI 2 (klemens 7) arıza silme girişidir.", "PLC'den: kontrol kelimesinde bit 7'ye 0'dan 1'e geçiş verin (16#047E ile 16#04FE arasında geçiş)."]}, {"t": "box", "h": "Fabrika ayarına dönme", "ol": ["Önce <b>yedek alın</b> (Yedek sekmesine bakın). Fabrika ayarı tüm ayarları siler.", "p0010 = 30 yapın (parametre sıfırlama modu).", "p0970 = 1 yapın. Sürücü sıfırlamayı yapar, bitene kadar elektriği kesmeyin.", "Bitince p0970 kendiliğinden 0'a döner. p0010 hâlâ 30 ise 0 yapın. Sonra sürücüyü yeniden devreye alın (Kurulum sekmesi)."], "hint": "Güvenlik fonksiyonları (Safety) açıksa fabrika ayarı reddedilir. Bu durumda F01659 arıza kartındaki adımlara bakın."}]}, {"id": "yed", "chip": "Yedek", "note": "Arızalı sürücü değişirken en büyük zaman kaybı ayarların kaybolmasıdır. <b>Hafıza kartı (SD)</b> bunu çözer. Bilgiler Siemens G120C kılavuzundan kontrol edilmiştir.", "blocks": [{"t": "box", "h": "Hafıza kartı kuralları", "ul": ["Siemens'in kendi hafıza kartı önerilir.", "Başka SD ya da MMC kart kullanılacaksa <b>FAT16 veya FAT32</b> biçiminde ve en çok <b>2 GB</b> olmalı. SDHC ve SDXC kartlar kullanılamaz.", "Karta en fazla 99 ayar seti kaydedilebilir (BOP-2 ile)."]}, {"t": "box", "h": "Yedek alma", "ol": ["<b>Otomatik:</b> Sürücünün enerjisini kesin. Boş bir kart takın. Enerjiyi verin. Sürücü ayarlarını karta kopyalar.", "<b>Elle:</b> BOP-2'de EXTRAS menüsünden <b>TO CRD</b> ile karta kaydedin.", "Ayarların kalıcı olması için p0971 = 1 ile kaydetmeyi unutmayın."], "warn": "DİKKAT: Kartta daha önce kaydedilmiş ayar varsa sürücü açılışta o ayarları yükler ve sürücüdeki ayarların <b>üzerine yazar</b>. Kartları karıştırmayın, üzerine hangi makineye ait olduğunu yazın."}, {"t": "box", "h": "Karttan yükleme", "ol": ["<b>Otomatik:</b> Enerji kapalıyken kartı takın, enerjiyi verin. Kartta geçerli ayar varsa sürücü kabul eder.", "<b>Elle:</b> BOP-2'de EXTRAS menüsünden <b>FROM CRD</b> seçin. Sonra sürücünün enerjisini kesip yeniden verin, ayarlar yeni açılışta devreye girer."]}, {"t": "box", "h": "Sürücü değişimi sırası", "ol": ["Eski sürücüyü ve motoru enerjisiz yapın. <b>DC bara boşalmasını bekleyin</b> (Güvenlik sekmesi).", "Klemens kablolarına ve güç kablolarına <b>etiket</b> takın ya da fotoğrafını çekin. Yenisinde aynı yere takılacak.", "Yeni sürücü aynı <b>sipariş numarası</b>nda (article number) ve aynı ya da daha yeni yazılım sürümünde olmalı.", "Kartı eski sürücüden çıkarıp yenisine takın, enerjiyi verin. Ayarlar yüklenir.", "A01028 uyarısı çıkarsa yüklenen ayarlar uyumsuz demektir. p0971 = 1 ile temizleyip yeniden devreye alın.", "PROFINET kullanıyorsanız yeni sürücüye <b>cihaz adını</b> TIA Portal'dan yeniden atayın.", "Motoru yük bağlı değilken düşük hızda deneyin. Dönüş yönü doğru mu, çıkış akımı r0027 makul mü bakın."]}, {"t": "box", "h": "Kartı güvenli çıkarma", "ol": ["BOP-2'de p9400 = 2 yapın.", "Parametre p9400 = 3 olunca kartı çıkarabilirsiniz."], "warn": "Enerji açıkken kartı doğrudan çekmek kart dosya sistemini bozabilir."}, {"t": "box", "h": "Kartı yoksa", "p": "BOP-2 ile ayarlar bir panelden diğerine de kopyalanabilir (EXTRAS menüsünde TO BOP ve FROM BOP). TIA Portal ya da STARTER ile bilgisayardan da yedek alınabilir. Hangi yöntem olursa olsun, değişimden önce yedek aldığınızdan emin olun."}]}, {"id": "kle", "chip": "Klemens", "note": "<b>SINAMICS G120C</b> kontrol klemensleri. ✓ işaretli satırların klemens numarası ve adı Siemens kılavuzundan kontrol edildi. İşlev ayrıntıları (makro atamaları gibi) ve işaretsiz satırlar yaygın düzene göre yazıldı, pano başında klemens üzerindeki etiketle teyit edin. Kontrol ünitesine göre (CU250S-2, CU240E-2 vb.) klemens numaraları farklıdır.", "blocks": [{"t": "rows", "h": "Girişler", "rows": [["3 - 4", "AI 0", "Analog giriş 0. Hız set değeri girişi. Gerilim ya da akım tipi hem I/U anahtarı hem p0756 ile seçilir. Değeri r0755'ten izlenir.", 1], ["5", "DI 0", "Dijital giriş 0. Varsayılan makrolarda AÇ/KAPA (ON/OFF1). Durumu r0722.0'dır.", 1], ["6", "DI 1", "Dijital giriş 1. Makro 12'de yön değiştirme, makro 17'de ters yönde çalıştırma. Durumu r0722.1.", 1], ["7", "DI 2", "Dijital giriş 2. Varsayılan makrolarda arıza silme. Durumu r0722.2.", 1], ["8", "DI 3", "Dijital giriş 3. Durumu r0722.3.", 1], ["16 - 17", "DI 4, DI 5", "Dijital giriş 4 ve 5. Durumları r0722.4 ve r0722.5.", 1], ["10 - 11", "AI 1", "İkinci analog giriş.", 0], ["14 - 15", "Motor sıcaklık", "Motor PTC / KTY / Pt1000 sıcaklık sensörü girişi.", 0]]}, {"t": "rows", "h": "Çıkışlar ve besleme", "rows": [["1", "+10 V çıkış", "Potansiyometre besleme gerilimi.", 0], ["2", "GND", "Analog referans (0 V). Potansiyometre ve sensör ortak ucu.", 0], ["9", "+24 V çıkış", "Sürücünün kendi 24 V çıkışı. Dijital girişleri (butonları) beslemek için kullanılır. İç 24 V kullanılırsa GND, DI COM1 ve DI COM2 birbirine bağlanmalıdır.", 1], ["12 - 13", "AO 0", "Analog çıkış 0. Varsayılan olarak hız bilgisi. Çıkış sinyali p0771, tipi p0776 ile seçilir. 12 artı uç, 13 GND.", 1], ["18 - 19 - 20", "DO 0 (röle)", "Röle çıkışı. 18 normalde kapalı (NC), 19 normalde açık (NO), 20 ortak. Fonksiyonu p0730. Genelde arıza bilgisi verir.", 1], ["21 - 22", "DO 1 (röle)", "İkinci röle çıkışı, açık kontak (NO). Fonksiyonu p0731.", 1], ["31 - 32", "Harici 24 V", "Sürücünün kontrol ünitesini ayrı 24 V ile beslemek için. Şebeke kesilse bile kontrol ünitesi açık kalır, PROFINET kopmaz. Sadece SELV ya da PELV besleme bağlanmalı.", 1], ["34, 69", "DI COM / GND", "Dijital girişlerin referans klemensleri. DI COM1 ve DI COM2, GND'den elektriksel olarak yalıtılmıştır. Butonlar sürücünün kendi 24 V'u ile besleniyorsa bunları GND'ye bağlamanız gerekir. PLC çıkışı ile sürüyorsanız PLC'nin M ucuna bağlanır. Kılavuz Şekil 3-6'ya bakın.", 1]]}, {"t": "box", "h": "Varsayılan makrolar", "ul": ["<b>Makro 12 (Standart G/Ç, analog set değer):</b> DI 0 = AÇ/KAPA, DI 1 = yön değiştir, DI 2 = arıza sil. Hız set değeri AI 0'dan gelir.", "<b>Makro 17 (2 telli, ileri ve geri):</b> DI 0 = ileri çalıştır, DI 1 = geri çalıştır, DI 2 = arıza sil. Hız set değeri AI 0'dan gelir.", "Hangi makronun seçili olduğunu p0015 gösterir. Makro değiştirilince giriş ve çıkış atamaları da değişir."]}, {"t": "box", "h": "Basit bağlantı örneği: buton ve potansiyometre", "ol": ["Çalıştır butonunun bir ucunu klemens 9'a (+24 V), diğer ucunu klemens 5'e (DI 0) bağlayın.", "GND, DI COM1 ve DI COM2 klemenslerini birbirine bağlayın (iç 24 V kullanıldığı için şart).", "Potansiyometrenin bir ucu klemens 1'e (+10 V), diğer ucu klemens 2'ye (GND), orta ucu klemens 3'e (AI 0+) gider. Klemens 4'ü GND'ye bağlayın.", "Makro 12'yi seçin (p0015), motor etiket verilerini girin ve devreye almayı bitirin."], "hint": "Potansiyometre için 4,7 kΩ ile 10 kΩ arası kullanılır. Bu örnek bağlantı mantığını gösterir, mutlaka kılavuzdaki şekille karşılaştırın."}, {"t": "box", "h": "STO (güvenli tork kapatma)", "p": "STO girişleri sürücü modeline göre farklı klemenslerde olur. G120C'de STO için ayrı klemensler vardır. STO girişi 24 V görmüyorsa sürücü çalışmaz. Köprüyü ya da acil stop devresini kalıcı olarak bypass etmeyin. Klemens numaraları için kılavuzdaki STO bölümüne bakın."}, {"t": "box", "h": "Kablo önerileri", "ul": ["Kontrol kablolarını ince esnek kablo ve <b>yüksük (ferrule)</b> ile bağlayın.", "Analog sinyal kablosu <b>ekranlı ve burgulu çift</b> olmalı. Ekranı sürücü tarafında topraklayın.", "Kontrol kablolarını motor ve güç kablolarından ayrı kanaldan geçirin. Kesişmek zorundaysa 90 derece ile kesiştirin.", "24 V (+) ile GND'yi yanlışlıkla kısa devre etmeyin, sürücünün iç 24 V çıkışı bozulur."]}]}, {"id": "plc", "chip": "PLC", "note": "<b>S7-1200 (1212C) ile G120C bağlantısı</b>. İki yol var: klemensle (kablo ile) ve PROFINET ile (ağ kablosu ile). Bilgiler PLC'nin DC/DC/DC modeline göredir. Röle çıkışlı modelde (DC/DC/Relay) çıkış kuru kontaktır.", "blocks": [{"t": "rows", "h": "S7-1212C yapısı", "rows": [["L+ / M", "Besleme", "PLC'nin 24 V DC beslemesi. M, 0 V ucudur.", 0], ["I0.x", "Dijital giriş", "1212C'de 8 adet. 24 V DC giriş. Sürücünün çıkışlarını (DO) buraya bağlayabilirsiniz.", 0], ["Q0.x", "Dijital çıkış", "1212C'de 6 adet. DC/DC/DC modelde çıkış +24 V verir (P anahtarlamalı), 0,5 A taşır. Sürücünün DI girişini sürebilir.", 0], ["AI", "Analog giriş", "1212C'de 2 adet, 0-10 V. Sürücünün analog çıkışını okuyabilir.", 0], ["AQ", "Analog çıkış", "CPU'da yoktur. Sürücüye analog set değer göndermek için <b>SB 1232 AQ</b> sinyal kartı gerekir.", 0]]}, {"t": "box", "h": "1) PLC çıkışı ile sürücüyü başlatma (klemens)", "ol": ["PLC çıkışını (örneğin Q0.0) sürücünün DI 0 girişine (klemens 5) bağlayın. DC/DC/DC modelde Q0.0 çıkışı +24 V verir.", "<b>Ortak 0 V şart:</b> PLC'nin M ucu ile sürücünün GND ve DI COM klemenslerini birleştirin. Bu yapılmazsa giriş görünmez.", "Sürücüde komut kaynağı klemens olmalı (p0700 = 2 ya da makro 12). Girişin geldiğini r0722 ile doğrulayın.", "Röle çıkışlı PLC kullanıyorsanız, kontağı sürücünün klemens 9'u (+24 V çıkış) ile DI 0 arasına bağlayın. Bu durumda GND, DI COM1 ve DI COM2'yi kendi aranızda birleştirin."]}, {"t": "box", "h": "2) Analog hız set değeri (PLC'den sürücüye)", "ol": ["SB 1232 AQ çıkışının artı ucunu klemens 3'e (AI 0+), eksi ucunu klemens 4'e (AI 0−) bağlayın.", "p0756[0] ile giriş tipini seçin: 0 = 0-10 V, 3 = 4-20 mA (kablo kopukluğu izlemeli). Akım için ön paneldeki I/U anahtarını da akıma alın.", "p1000 = 2 yapın (analog set değer). Ya da makro 12 seçin.", "Varsayılanda 10 V (ya da 20 mA) referans hıza (p2000) karşılık gelir, hız p1082 ile sınırlanır. PLC'de 0-27648 aralığında değer yazarsınız (SB 1232 AQ 0-10 V için)."], "hint": "Kablo kopukluğunda F03505 arızası görmek için 4-20 mA ve p0756 = 3 kullanın."}, {"t": "box", "h": "3) Sürücüden PLC'ye bilgi", "ol": ["<b>Hız bilgisi:</b> Klemens 12 (AO 0+) ve 13 (GND) PLC'nin analog girişine bağlanır. Çıkış sinyalini p0771, tipini p0776 ile seçin (PLC girişi 0-10 V olduğu için gerilim).", "<b>Arıza bilgisi:</b> DO 0 röle kontağını (19 ve 20) PLC'nin dijital girişine, PLC'nin 24 V'u üzerinden bağlayın. Hangi sinyalin verileceği p0730 ile seçilir."]}, {"t": "box", "h": "4) PROFINET ile kontrol (önerilen)", "ol": ["TIA Portal'da G120C'yi (PN sürümü) ağa ekleyin, PLC ile aynı alt ağda olacak şekilde IP verin, <b>cihaz adını</b> atayın.", "Telegram seçin. Telegram 1 iki kelimedir: PLC → sürücü: kontrol kelimesi ve hız set değeri. Sürücü → PLC: durum kelimesi ve gerçek hız. Sürücüde p0922 = 1 olmalı.", "Komut ve set değer kaynağı haberleşme olmalı: p0700 = 6, p1000 = 6.", "PLC'de değişkenlere Türkçe isim verin: KontrolKelimesi, HizSetDegeri, DurumKelimesi, GercekHiz."]}, {"t": "box", "h": "Kontrol kelimesi: sayılar nereden geliyor", "p": "Kontrol kelimesi 16 bittir. Her bit sürücüye bir komut verir. Sürücüyü çalıştırmak için gerekli bitler 1 olmalıdır:", "ul": ["<b>Bit 0:</b> AÇ/KAPA (1 = çalıştır)", "<b>Bit 1:</b> Serbest duruş komutu pasif (1 olmalı)", "<b>Bit 2:</b> Hızlı duruş komutu pasif (1 olmalı)", "<b>Bit 3:</b> Çalışma izni (1 olmalı)", "<b>Bit 4, 5, 6:</b> Rampa üretici ve set değer izinleri (1 olmalı)", "<b>Bit 7:</b> Arıza silme (0'dan 1'e geçince arıza silinir)", "<b>Bit 10:</b> PLC kontrolde (1 olmalı)"], "hint": "Bit 1, 2, 3, 4, 5, 6 ve 10 yazılınca 16#047E olur. Buna bit 0 eklenince 16#047F olur."}, {"t": "box", "h": "Çalıştırma, durdurma, arıza silme", "ol": ["<b>Hazırla:</b> KontrolKelimesi = 16#047E. Durum kelimesinde \"çalışmaya hazır\" (bit 0) 1 olur.", "<b>Çalıştır:</b> KontrolKelimesi = 16#047F. Motor, hız set değerine çıkar. Durum kelimesinde \"çalışıyor\" (bit 2) 1 olur.", "<b>Durdur:</b> KontrolKelimesi = 16#047E. Motor rampa ile durur.", "<b>Arıza sil:</b> Bit 7'yi 0'dan 1'e geçirin (16#047E → 16#04FE), sonra tekrar 16#047E'ye dönün.", "<b>Açma engeli:</b> Durum kelimesinde bit 6 = 1 ise önce 16#047E gönderin, sonra 16#047F. Start komutu bit 0'ın yükselen kenarında kabul edilir."]}, {"t": "box", "h": "Hız set değeri: sayı nereden geliyor", "p": "Telegram 1'de hız set değeri yüzde olarak gönderilir. <b>16#4000 = 16384 = %100</b>. Yani referans hızın (p2000) tamamı. Gönderilecek değer şöyle hesaplanır:", "ul": ["Değer = istenen hız ÷ p2000 × 16384", "Örnek: p2000 = 1500 dev/dk ise 750 dev/dk için: 750 ÷ 1500 × 16384 = 8192 (16#2000).", "Negatif değer ters yön demektir (16#C000 gibi, işaretli sayı olarak)."], "hint": "Gerçek hızı okurken de aynı oran geçerlidir: gelen değer ÷ 16384 × p2000 = dev/dk."}, {"t": "box", "h": "Durum kelimesi: önemli bitler", "ul": ["<b>Bit 0:</b> Çalışmaya hazır", "<b>Bit 1:</b> Çalıştırmaya hazır", "<b>Bit 2:</b> Sürücü çalışıyor", "<b>Bit 3:</b> <b>Arıza var</b>", "<b>Bit 6:</b> Açma engeli (önce 16#047E gönder)", "<b>Bit 7:</b> <b>Uyarı var</b>"], "hint": "PLC'de bit 3'ü izleyip arıza kodunu panelden (ya da r0945) okuyabilirsiniz. Bu uygulamada kodu arayın."}]}, {"id": "gvn", "chip": "Güvenlik", "note": "Sahada sürücü ile çalışırken <b>her zaman</b> uyulacak kurallar. Kısa tuttum, ama atlamayın.", "blocks": [{"t": "warns", "items": [["Kapağı açmadan önce", "Enerjiyi kesin, şalteri kilitleyin ve etiketleyin. Sürücünün DC barası enerji kesildikten sonra da yüklü kalır. Kılavuzdaki bekleme süresine uyun (genellikle birkaç dakika) ve gerilimin gittiğini ölçerek doğrulayın."], ["Megger ile ölçüm", "Motor ya da kablo yalıtımını ölçerken <b>sürücü bağlı olmamalı</b>. Megger gerilimi sürücüyü yakar. Motor kablosunu sürücüden ayırın."], ["HAND modunda dikkat", "Panelde HAND modunda ON'a basınca motor hemen döner. Motorun ve makinenin çevresi boş mu bakın."], ["STO ve acil stop", "STO köprüsünü ya da acil stop devresini kalıcı olarak bypass etmeyin. Geçici test için yetkili kişiden izin alın."], ["Arızayı silip tekrar denemeden önce", "Önce arıza nedenini bulun. Aynı arızayla tekrar tekrar start denemek sürücüyü, motoru ve makineyi zorlar."], ["Parametre değiştirmeden önce", "Yedek alın. Yanlış parametre motoru ya da makineyi zarara uğratabilir. Değişikliği not edin."], ["Klemens ve kablo", "Enerjili klemenslerde çalışmayın. 24 V ile GND'yi kısa devre etmeyin. Gerilimi olan kabloyu yalıtmadan bırakmayın."], ["Bu uygulama yardımcıdır", "Üreticinin kılavuzu ve şirketinizin iş güvenliği prosedürleri her zaman önceliklidir. Emin değilseniz kılavuza ve yetkili kişiye danışın."]]}]}];
+(function(){
+  function lk(t){return t.replace(/\b([FApr]\d{4,5})\b/g,'<span class="ref" data-q="$1" role="link" tabindex="0">$1</span>')}
+  function li(a){return a.map(function(x){return "<li>"+lk(x)+"</li>"}).join("")}
+  function blk(b){
+    var h="";
+    if(b.t==="cards"){
+      b.items.forEach(function(c){
+        h+='<div class="card"><button aria-expanded="false"><div><div class="ttl">'+c.t+'</div><div class="sub">'+c.s+'</div></div></button><div class="body">';
+        c.sec.forEach(function(s){h+="<h4>"+lk(s[0])+"</h4><ul>"+li(s[1])+"</ul>"});
+        h+="</div></div>";
+      });
+    }else if(b.t==="box"){
+      h+='<div class="box"><h2>'+b.h+"</h2>";
+      if(b.p)h+="<p style='margin:6px 0 0'>"+lk(b.p)+"</p>";
+      if(b.ul)h+="<ul>"+li(b.ul)+"</ul>";
+      if(b.ol)h+="<ol>"+li(b.ol)+"</ol>";
+      if(b.warn)h+='<div class="warnb">'+lk(b.warn)+"</div>";
+      if(b.hint)h+='<p class="hint">'+lk(b.hint)+"</p>";
+      h+="</div>";
+    }else if(b.t==="rows"){
+      h+='<div class="box"><h2>'+b.h+"</h2>";
+      b.rows.forEach(function(r){
+        h+='<div class="srow"><span class="tg">'+r[0]+'</span><div><b>'+r[1]+(r[3]?' <span class="okm">✓</span>':"")+'</b><div class="hint" style="margin-top:2px">'+lk(r[2])+"</div></div></div>";
+      });
+      h+="</div>";
+    }else if(b.t==="warns"){
+      h+='<div class="box">';
+      b.items.forEach(function(w){h+='<div class="warnb"><b>'+w[0]+".</b> "+lk(w[1])+"</div>"});
+      h+="</div>";
+    }
+    return h;
+  }
+  var chips="",body="";
+  SAHA.forEach(function(s,i){
+    chips+='<button class="chip" data-s="'+s.id+'" aria-pressed="'+(i===0)+'">'+s.chip+"</button>";
+    body+='<div class="ssec" id="ss-'+s.id+'" style="display:'+(i===0?"block":"none")+'"><div class="note">'+s.note+"</div>"+s.blocks.map(blk).join("")+"</div>";
+  });
+  document.getElementById("schips").innerHTML=chips;
+  document.getElementById("sbody").innerHTML=body;
+  document.getElementById("schips").addEventListener("click",function(e){
+    var b=e.target.closest(".chip[data-s]");if(!b)return;
+    document.querySelectorAll("#schips .chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
+    document.querySelectorAll(".ssec").forEach(function(d){d.style.display=d.id==="ss-"+b.dataset.s?"block":"none"});
+    window.scrollTo(0,0);
+  });
+})();
+document.getElementById("ver").textContent="Sürüm 09.12.2026 · "+FAULTS.length+" arıza kaydı · "+PARAMS.length+" parametre";
+(function(){var Q=["F30001","F30002","F30003","F30004","F30005","F07011","F07801","F07900","F07901","F07860","F01910","F08501","F31117","A07910"],h="";Q.forEach(function(c){var f=FAULTS.filter(function(x){return x[0]===c})[0];if(f)h+='<span class="ref" data-q="'+c+'" role="link" tabindex="0">'+c+'</span>'});document.getElementById("qrow").innerHTML=h})();
+render();
+</script>
+<script>
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
