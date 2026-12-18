@@ -109,6 +109,7 @@ footer a{color:var(--acc)}
 .ana-bas h2{margin:4px 0 6px;font-size:calc(19px*var(--fs,1))}.ana-bas p{margin:0;font-size:calc(14px*var(--fs,1));opacity:.9}
 .ana-ust{font-size:calc(12px*var(--fs,1));letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .ana-kartlar{display:grid;gap:10px}
+.ana-etiket{font-weight:700;font-size:calc(13px*var(--fs,1));color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
 .ana-k{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:14px 16px;cursor:pointer}
 .ana-k:active{background:var(--accsoft)}.ana-k.son{box-shadow:0 0 0 2px var(--acc)}
 .ana-k.ana-df{border-left-color:var(--navy,#000028)}
@@ -125,6 +126,7 @@ footer a{color:var(--acc)}
 .ana-ekip input{font:inherit;font-size:calc(18px*var(--fs,1));letter-spacing:.2em;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff);color:inherit;width:100%;box-sizing:border-box}
 .ana-ekip .ana-ekip-ok{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:calc(14px*var(--fs,1))}
 .ana-ekip .ana-ekip-ok b{color:var(--ok,#1a7f37)}
+.ana-ekip .sf-sar{display:flex;gap:6px;align-items:stretch;font-weight:400}.ana-ekip .sf-sar input{flex:1;min-width:0;width:auto}.ana-ekip .sf-btn{flex:none;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:6px;padding:0 10px;font:600 calc(13px*var(--fs,1))/1 system-ui,sans-serif;cursor:pointer}.ana-ekip .sf-btn[aria-pressed=true]{background:var(--accsoft);border-color:var(--acc)}
 .ana-ekip .df-msg{margin-top:6px;min-height:0}
 .ana-ekip .hint{margin:6px 0 0}
 header.anada nav,header.anada #q,header.anada #bana{display:none}
@@ -141,13 +143,14 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(13.5
 </style>
 
 <section id="ana" class="panel">
-  <div class="ana-bas"><div class="ana-ust">Hasçelik Kablo · Bakım</div><h2>Hangi sürücüye bakacaksınız?</h2><p>Sürücünün ön kapağındaki veya yanındaki etiketten modeli okuyun. Seçtiğiniz rehber açılır, istediğiniz zaman sol üstteki ⌂ ile buraya dönebilirsiniz.</p></div>
+  <div class="ana-bas"><div class="ana-ust">Hasçelik Kablo · Bakım</div><h2>Ne yapacaksınız?</h2><p>Arıza kaydı girmek için Arıza Defteri'ni, sürücü arızası için aşağıdan sürücünün modelini seçin. Modeli sürücünün ön kapağındaki veya yanındaki etiketten okuyabilirsiniz. Seçtiğiniz rehber açılır, istediğiniz zaman sol üstteki ⌂ ile buraya dönebilirsiniz.</p></div>
   <div class="ana-kartlar">
+    <button class="ana-k ana-df" data-git="defter" type="button"><span class="ana-m">Fabrika</span><span class="ana-ad">Arıza Defteri</span><span class="ana-alt">Arıza kaydı, makine geçmişi, bakım ve yedek parça stoğu</span></button>
+    <div class="ana-ekip" id="ana-ekip"></div>
+    <div class="ana-etiket">Sürücü rehberleri</div>
     <button class="ana-k" data-sr="g120" type="button"><span class="ana-m">Siemens</span><span class="ana-ad">SINAMICS G120</span><span class="ana-alt">G120, G120C, CU240 / CU250 kontrol üniteli</span><span class="ana-say" data-say="g120"></span></button>
     <button class="ana-k" data-sr="v20" type="button"><span class="ana-m">Siemens</span><span class="ana-ad">SINAMICS V20</span><span class="ana-alt">Önünde dahili paneli olan küçük sürücü. Kodlar F1, A501 gibi kısadır</span><span class="ana-say" data-say="v20"></span></button>
     <button class="ana-k" data-sr="abb" type="button"><span class="ana-m">ABB</span><span class="ana-ad">ACS580</span><span class="ana-alt">ABB'nin genel amaçlı sürücüsü. Kodlar 2310, A2B1 gibi, parametreler 99.06 gibidir</span><span class="ana-say" data-say="abb"></span></button>
-    <button class="ana-k ana-df" data-git="defter" type="button"><span class="ana-m">Fabrika</span><span class="ana-ad">Arıza Defteri</span><span class="ana-alt">Arıza kaydı, makine geçmişi, bakım ve yedek parça stoğu</span></button>
-    <div class="ana-ekip" id="ana-ekip"></div>
   </div>
   <p class="hint ana-not">ABB rehberi ACS580 içindir. Etiketinizde başka bir ABB modeli yazıyorsa (ACS355, ACS880 gibi) kodların bir kısmı farklı olabilir. Panelin kapağı yoksa model, sürücünün yan yüzündeki etikette yazar.</p>
 </section>
@@ -4001,7 +4004,7 @@ const KEY="arizaDefteriKayitlari",PIN_DENEME="1234",EKIP_DENEME="0000";
 const ekipKod=()=>{try{return localStorage.getItem("adEkip")||""}catch(e){return ""}};
 const ekipHata=m=>/^Ekip şifresi|^Çok fazla yanlış ekip/.test(String(m||""));
 const VARSAYILAN_TEKNISYENLER=[{ad:"Süleyman Bülbül",ekip:"Ekip 1"},{ad:"Yaşar Kozan",ekip:"Ekip 1"},{ad:"Yusuf Gedik",ekip:"Ekip 2"},{ad:"Mustafa Özkan",ekip:"Ekip 2"},{ad:"Cafer Haşimoğlu",ekip:"Ekip 3"},{ad:"Hüseyin Öztürk",ekip:"Ekip 3"}];
-const VARSAYILAN_MAKINELER=["CV1","CV2","Büküm 401","Büküm 402","Büküm 403","Döküm","İzole 101","M30 Bakır Tel Çekme","Ekranlama 101","Ekranlama 102","Al Tel Çekme 401","Al Tel Çekme 402","Aktarma"];
+const VARSAYILAN_MAKINELER=["CV1","CV2","Büküm 401","Büküm 402","Büküm 403","Döküm","İzole 101","M30 Bakır Tel Çekme","Ekranlama 101","Ekranlama 102","Al Tel Çekme 401","Al Tel Çekme 402","Aktarma","Kompresör 1","Kompresör 2","Kompresör 3","Booster 1","Booster 2","Booster 3","Azot Jeneratörü 1","Azot Jeneratörü 2"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -5250,7 +5253,7 @@ function sesBasla(btn,el,m){
 function ekipCiz(not){
   const el=$("ana-ekip");if(!el)return;
   if(ekipKod()){el.innerHTML='<div class="ana-ekip-ok"><span><b>✓</b> Arıza defteri girişi açık</span><button class="df-btn" type="button" id="ana-ekip-cik">Ekip çıkışı</button></div>';return}
-  el.innerHTML='<form id="ana-ekip-f" autocomplete="off"><label>Arıza defteri ekip şifresi<input id="ana-ekip-k" type="password" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-describedby="ana-ekip-m"></label>'+
+  el.innerHTML='<form id="ana-ekip-f" autocomplete="off"><label>Arıza defteri ekip şifresi<span class="sf-sar"><input id="ana-ekip-k" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="ana-ekip-m"><button type="button" class="sf-btn" id="ana-ekip-goster" aria-pressed="false">Göster</button></span></label>'+
     '<button class="df-btn pri" type="submit">Giriş</button></form><div class="df-msg'+(not?" err":"")+'" id="ana-ekip-m" role="status">'+esc(not||"")+'</div>'+
     '<p class="hint">Rehberler şifresiz açılır. Ekip şifresi sadece arıza defteri için, bir kez yazmanız yeter; bu cihaz hatırlar.</p>';
 }
@@ -5262,13 +5265,16 @@ function ekipUnut(sebep){
   if(sebep&&state.tab==="defter"&&typeof anaGoster==="function"){anaGoster();setTimeout(()=>{const k=$("ana-ekip-k");if(k)k.focus()},50)}
 }
 $("ana").addEventListener("submit",async e=>{if(e.target.id!=="ana-ekip-f")return;e.preventDefault();
-  const k=$("ana-ekip-k").value.trim(),m=$("ana-ekip-m"),b=e.target.querySelector("button");
+  const k=$("ana-ekip-k").value.replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-0x6F0).replace(/[\uFF10-\uFF19]/g,c=>c.charCodeAt(0)-0xFF10).replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g,"").trim(),m=$("ana-ekip-m"),b=e.target.querySelector("button");
   if(!k){m.className="df-msg err";m.textContent="Şifreyi yazın.";return}
   m.className="df-msg";m.textContent="Kontrol ediliyor...";b.disabled=true;
   try{await Store.ekip(k);try{localStorage.setItem("adEkip",k)}catch(x){}
     ekipCiz();yuklendi=false;const nb=document.querySelector('nav button[data-t="defter"]');if(nb)nb.click();
     if(API)setTimeout(gonder,300)}
   catch(err){b.disabled=false;m.className="df-msg err";m.textContent=err.ag&&!err.ekip?"İnternet yok. Bağlantı gelince tekrar deneyin.":err.message}});
+$("ana").addEventListener("click",e=>{const id=e.target.id,k=$("ana-ekip-k");
+  if(id==="ana-ekip-goster"&&k){const ac=k.type==="password";k.type=ac?"text":"password";e.target.textContent=ac?"Gizle":"Göster";e.target.setAttribute("aria-pressed",ac);k.focus();return}
+});
 $("ana").addEventListener("click",e=>{if(e.target.id!=="ana-ekip-cik")return;const b=e.target;
   if(!b.dataset.emin){b.dataset.emin="1";b.textContent="Çıkmak için tekrar dokunun";return}
   ekipUnut("")});
