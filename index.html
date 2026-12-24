@@ -430,6 +430,8 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(13.5
       </div>
       <div class="row"><label>Makine (isteğe bağlı)<select id="df-tl-mk"></select></label></div>
       <div class="row"><label>Neden / not<textarea id="df-tl-not" data-ses placeholder="örn. CV1 sarıcı kontaktörü yandı, yedeği yok. Marka: Schneider LC1D25"></textarea></label></div>
+      <div class="row"><label>Ürünün fotoğrafı (en fazla 3, isteğe bağlı)<input id="df-tl-foto" type="file" accept="image/*" multiple></label></div>
+      <div class="df-phs" id="df-tl-phs"></div>
       <div class="row"><label>Talebi açan <span class="df-req">*</span><input id="df-tl-kisi" list="df-dl-kisi" autocomplete="name" placeholder="Ad Soyad"></label></div>
       <div class="df-btns"><button class="df-btn pri" type="button" id="df-tl-gonder">Talebi gönder</button></div>
       <div class="df-msg" id="df-tl-m" role="status"></div>
@@ -3789,6 +3791,19 @@ nav button{min-width:max-content}
 #defter .df-br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #defter .df-imza{text-align:center;font-size:calc(13px*var(--fs,1));color:var(--mute);margin:16px 0 4px}
 #defter .df-imza b{color:var(--ink)}
+.tk{max-width:340px}
+.tk-ust{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.tk-ust button{width:40px;height:40px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.tk-bas{flex:1;text-align:center;font-weight:800;font-size:19px;color:var(--ink)}
+.tk-hf,.tk-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.tk-hf span{font-size:13px;font-weight:700;color:var(--mute);padding:4px 0}.tk-hf .pz{color:var(--f)}
+.tk-g button{height:42px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.tk-g button.diger{color:var(--mute);opacity:.45}.tk-g button.pz{color:var(--f)}
+.tk-g button.bugun{border:2px solid var(--a)}
+.tk-g button.sec{background:var(--a);color:#fff;font-weight:800;opacity:1}
+.tk-g button:disabled{opacity:.25;cursor:default}
+.tk-btn{display:block;width:100%;min-height:44px;margin-top:4px;padding:10px;text-align:left;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.tk-btn.df-bad{border-color:var(--f);background:var(--fsoft)}
 .df-dlg{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:360px;width:92%}
 .df-dlg::backdrop{background:rgba(0,0,0,.5)}
 .df-dlg input{width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);margin-top:4px}
@@ -4028,6 +4043,14 @@ nav button{min-width:max-content}
     <div class="df-dr"><button class="df-btn" type="button" id="df-by-no">Vazgeç</button><button class="df-btn pri" type="submit">Kaydet</button></div>
   </form>
 </dialog>
+<dialog id="df-takvim" class="df-dlg tk">
+  <div class="tk-ust"><button type="button" id="tk-yo" aria-label="Önceki yıl">«</button><button type="button" id="tk-ao" aria-label="Önceki ay">‹</button>
+    <div class="tk-bas" id="tk-bas" aria-live="polite"></div>
+    <button type="button" id="tk-as" aria-label="Sonraki ay">›</button><button type="button" id="tk-ys" aria-label="Sonraki yıl">»</button></div>
+  <div class="tk-hf"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span class="pz">Paz</span></div>
+  <div class="tk-g" id="tk-g"></div>
+  <div class="df-dr"><button class="df-btn" type="button" id="tk-bugun">Bugün</button><button class="df-btn" type="button" id="tk-temiz">Temizle</button><button class="df-btn" type="button" id="tk-kapat">Kapat</button></div>
+</dialog>
 <dialog id="df-big" class="df-dlg"><img id="df-big-img" alt="Arıza fotoğrafı"><div class="df-dr"><button class="df-btn" type="button" id="df-big-x">Kapat</button></div></dialog>
 <script id="defter-kod">
 {
@@ -4041,7 +4064,7 @@ const KEY="arizaDefteriKayitlari",PIN_DENEME="1234",EKIP_DENEME="0000";
    bu sayfanın kodunda yazmaz. Doğru girilince bu cihazda saklanır, her istekle sunucuya gider. */
 const ekipKod=()=>{try{return localStorage.getItem("adEkip")||""}catch(e){return ""}};
 const ekipHata=m=>/^Ekip şifresi|^Çok fazla yanlış ekip/.test(String(m||""));
-const VARSAYILAN_TEKNISYENLER=[{ad:"Süleyman Bülbül",ekip:"Ekip 1"},{ad:"Yaşar Kozan",ekip:"Ekip 1"},{ad:"Yusuf Gedik",ekip:"Ekip 2"},{ad:"Mustafa Özkan",ekip:"Ekip 2"},{ad:"Cafer Haşimoğlu",ekip:"Ekip 3"},{ad:"Hüseyin Öztürk",ekip:"Ekip 3"}];
+const VARSAYILAN_TEKNISYENLER=[{ad:"Süleyman Bülbül",ekip:"Ekip 1"},{ad:"Yaşar Kozan",ekip:"Ekip 1"},{ad:"Yusuf Gedik",ekip:"Ekip 2"},{ad:"Mustafa Özkan",ekip:"Ekip 2"},{ad:"Cafer Haşimoğlu",ekip:"Ekip 3"},{ad:"Hüseyin Öztürk",ekip:"Ekip 3"},{ad:"Yılmaz Bayköse",ekip:""},{ad:"Erdoğan Taşçı",ekip:""},{ad:"Serkan Güman",ekip:""},{ad:"Mehmet Çağrı Bülbül",ekip:""},{ad:"Metin Oğuz Itıl",ekip:""}];
 const VARSAYILAN_MAKINELER=["CV1","CV2","Büküm 401","Büküm 402","Büküm 403","Döküm","İzole 101","M30 Bakır Tel Çekme","Ekranlama 101","Ekranlama 102","Al Tel Çekme 401","Al Tel Çekme 402","Aktarma","Kompresör 1","Kompresör 2","Kompresör 3","Booster 1","Booster 2","Booster 3","Azot Jeneratörü 1","Azot Jeneratörü 2"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -5104,8 +5127,49 @@ async function gonderYaDaBeklet(tur,veri,fn){
 const yeniId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
 
+
+/* ================= Türkçe takvim: tarih seçimi ================= */
+const GUNLER=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const tkMetin=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");if(!m)return"Tarih seçin";const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getDate()+" "+AYLAR[d.getMonth()]+" "+d.getFullYear()+", "+GUNLER[d.getDay()]};
+const takv={inp:null,y:0,a:0,temiz:false};
+function tkCiz(){
+  const inp=takv.inp,sec=inp.value,bg=bugun(),mx=inp.max||"",mn=inp.min||"";
+  $("tk-bas").textContent=AYLAR[takv.a]+" "+takv.y;
+  const ilk=new Date(takv.y,takv.a,1),sap=(ilk.getDay()+6)%7;let h="";
+  for(let i=0;i<42;i++){const d=new Date(takv.y,takv.a,1-sap+i),v=iso(d),pz=d.getDay()===0;
+    h+='<button type="button" data-d="'+v+'" class="'+[d.getMonth()!==takv.a?"diger":"",pz?"pz":"",v===bg?"bugun":"",v===sec?"sec":""].join(" ").trim()+'"'+((mx&&v>mx)||(mn&&v<mn)?" disabled":"")+' aria-label="'+d.getDate()+" "+AYLAR[d.getMonth()]+" "+d.getFullYear()+'">'+d.getDate()+'</button>'}
+  $("tk-g").innerHTML=h;
+}
+function tkAc(inp,temiz){
+  takv.inp=inp;takv.temiz=temiz;
+  const m=/^(\d{4})-(\d{2})/.exec(inp.value||bugun());takv.y=+m[1];takv.a=+m[2]-1;
+  $("tk-temiz").hidden=!temiz;tkCiz();$("df-takvim").showModal();
+}
+function tkGit(da,dy){let a=takv.a+da,y=takv.y+dy;while(a<0){a+=12;y--}while(a>11){a-=12;y++}takv.a=a;takv.y=y;tkCiz()}
+function tkSec(v){
+  takv.inp.value=v;takv.inp.dispatchEvent(new Event("input",{bubbles:true}));takv.inp.dispatchEvent(new Event("change",{bubbles:true}));
+  $("df-takvim").close();
+}
+$("tk-ao").addEventListener("click",()=>tkGit(-1,0));$("tk-as").addEventListener("click",()=>tkGit(1,0));
+$("tk-yo").addEventListener("click",()=>tkGit(0,-1));$("tk-ys").addEventListener("click",()=>tkGit(0,1));
+$("tk-kapat").addEventListener("click",()=>$("df-takvim").close());
+$("tk-bugun").addEventListener("click",()=>{const mx=takv.inp.max;tkSec(mx&&bugun()>mx?mx:bugun())});
+$("tk-temiz").addEventListener("click",()=>tkSec(""));
+$("tk-g").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b&&!b.disabled)tkSec(b.dataset.d)});
+function takvimBagla(id,temiz){
+  const inp=$(id);if(!inp)return;
+  const b=document.createElement("button");b.type="button";b.className="tk-btn";
+  const yaz=()=>{b.textContent=tkMetin(inp.value)};
+  inp.style.display="none";inp.insertAdjacentElement("afterend",b);
+  const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
+  Object.defineProperty(inp,"value",{get(){return d.get.call(inp)},set(v){d.set.call(inp,v);yaz()},configurable:true});
+  new MutationObserver(()=>b.classList.toggle("df-bad",inp.classList.contains("df-bad"))).observe(inp,{attributes:true,attributeFilter:["class"]});
+  b.addEventListener("click",()=>tkAc(inp,temiz));yaz();
+}
+[["df-tarih",0],["df-dv-tarih",0],["df-s-bas",1],["df-s-bit",1],["df-by-tarih",0],["df-bp-son",1]].forEach(a=>takvimBagla(a[0],!!a[1]));
+
 /* ================= Sipariş talepleri ================= */
-let tlParca=null;
+let tlParca=null,tlFotolar=[];const tlFotoOnb=new Map();
 const TL_DURUM_SINIF={"Talep edildi":"","Sipariş verildi":"sip","Teslim alındı":"tes","İptal":"ipt"};
 const stokEtiket=p=>p.ad+(p.kod?" ["+p.kod+"]":"");
 function tlGun(z){const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(String(z||""));if(!m)return 0;
@@ -5136,13 +5200,29 @@ function talepCiz(){
       '<div class="ad">'+esc(t.ad)+' × '+esc(sayiYaz(t.adet))+' '+esc(t.birim||"adet")+'</div>'+
       '<div class="ust">'+[t.kod?"Kod: "+t.kod:"",t.makine,"İsteyen: "+t.kisi].filter(Boolean).map(esc).join(" · ")+'</div>'+
       (t.not?'<p class="not">'+esc(t.not)+'</p>':"")+
+      (bekliyor?(t.fotolar&&t.fotolar.length?'<div class="df-phs">'+t.fotolar.filter(f=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f)).map(f=>'<img data-big="1" alt="Ürün fotoğrafı" src="'+f+'">').join("")+'</div>':""):
+        (t.fotolar&&t.fotolar.length?'<div class="df-phs" data-tf="'+esc(t.id)+'"></div>':""))+
       (t.gecmis?'<details><summary>Geçmiş</summary><pre>'+esc(t.gecmis)+'</pre></details>':"")+
       (b?'<div class="df-btns">'+b+'</div>':"")+'</div>'};
   const bekSay=talepler.filter(bek).length;
-  $("df-tl-list").innerHTML=(kb.length?kb.map(v=>kart({ad:v.ad,adet:sayi(v.adet),birim:v.birim,aciliyet:v.aciliyet,makine:v.makine,not:v.not,kisi:v.kisi,durum:"Talep edildi",zaman:""},true)).join(""):"")+
+  $("df-tl-list").innerHTML=(kb.length?kb.map(v=>kart({ad:v.ad,adet:sayi(v.adet),birim:v.birim,aciliyet:v.aciliyet,makine:v.makine,not:v.not,kisi:v.kisi,fotolar:v.fotolar||[],durum:"Talep edildi",zaman:""},true)).join(""):"")+
     (l.length?l.map(t=>kart(t,false)).join(""):(kb.length?"":'<div class="df-bos">'+(talepler.length?"Bu süzgece uyan talep yok.":"Henüz sipariş talebi yok.")+'</div>'));
   $("df-tl-wa").textContent="Bekleyenleri WhatsApp'a gönder"+(bekSay?" ("+bekSay+")":"");
+  document.querySelectorAll("#df-tl-list [data-tf]").forEach(el=>tlFotoYukle(el,talepler.find(x=>x.id===el.dataset.tf)));
 }
+async function tlFotoYukle(el,t){
+  if(!t)return;
+  for(const f of t.fotolar){
+    try{let v=tlFotoOnb.get(f);if(!v){v=await Store.foto(f);if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v))tlFotoOnb.set(f,v);else continue}
+      if(!el.isConnected)return;const i=document.createElement("img");i.src=v;i.alt="Ürün fotoğrafı";i.dataset.big="1";el.appendChild(i)}catch(e){}}
+}
+function tlFotoCiz(){$("df-tl-phs").innerHTML=tlFotolar.map((f,i)=>'<figure><img src="'+f+'" alt="Fotoğraf '+(i+1)+'"><button type="button" data-x="'+i+'" aria-label="Fotoğrafı kaldır">×</button></figure>').join("")}
+$("df-tl-phs").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b){tlFotolar.splice(+b.dataset.x,1);tlFotoCiz()}});
+$("df-tl-foto").addEventListener("change",async e=>{
+  const fs=[...e.target.files];e.target.value="";
+  for(const f of fs){if(tlFotolar.length>=3){msg("En fazla 3 fotoğraf eklenebilir.",1,"df-tl-m");break}
+    try{tlFotolar.push(await kucult(f))}catch(err){msg(err.message,1,"df-tl-m")}}
+  tlFotoCiz()});
 $("df-tl-f").addEventListener("change",talepCiz);
 $("df-tl-aci").addEventListener("click",e=>{const b=e.target.closest("button");if(b)segKoy("df-tl-aci",b.dataset.v)});
 /* Stoktaki parça seçilince bilgileri gelir; elle yazılırsa serbest parça olur */
@@ -5160,14 +5240,15 @@ $("df-tl-gonder").addEventListener("click",async()=>{
   if(!(adet>0)){msg("Adedi yazın.",1,"df-tl-m");return}
   if(!kisi){msg("Talebi açan kişinin adını yazın.",1,"df-tl-m");return}
   const t={id:yeniId(),ad:tlParca?tlParca.ad:ad,parcaId:tlParca?tlParca.id:"",kod:tlParca?tlParca.kod:"",birim:($("df-tl-birim").value.trim()||"adet"),adet:adet,
-    aciliyet:segAl("df-tl-aci")||"Normal",makine:$("df-tl-mk").value,not:$("df-tl-not").value.trim(),kisi:kisi};
+    aciliyet:segAl("df-tl-aci")||"Normal",makine:$("df-tl-mk").value,not:$("df-tl-not").value.trim(),kisi:kisi,fotolar:tlFotolar.slice()};
   $("df-tl-gonder").disabled=true;msg("Gönderiliyor...",0,"df-tl-m");
   try{const s=await gonderYaDaBeklet("talep",t,x=>Store.talepEkle(x));ls.s("adKisi",kisi);
-    $("df-tl-ad").value="";$("df-tl-adet").value="";$("df-tl-not").value="";$("df-tl-birim").value="adet";$("df-tl-mk").value="";segKoy("df-tl-aci","Normal");tlParca=null;
+    $("df-tl-ad").value="";$("df-tl-adet").value="";$("df-tl-not").value="";$("df-tl-birim").value="adet";$("df-tl-mk").value="";segKoy("df-tl-aci","Normal");tlParca=null;tlFotolar=[];tlFotoCiz();
     msg(s==="gitti"?"Talep kaydedildi, yöneticiye e-posta gitti.":"İnternet yok. Talep telefonda saklandı, bağlantı gelince gönderilecek.",2,"df-tl-m");
     if(s==="gitti")yukle(true);else talepCiz()}
   catch(err){msg("Gönderilemedi: "+err.message,1,"df-tl-m")}finally{$("df-tl-gonder").disabled=false}});
 $("df-tl-list").addEventListener("click",async e=>{
+  const im=e.target.closest("img[data-big]");if(im){$("df-big-img").src=im.src;$("df-big").showModal();return}
   const b=e.target.closest("[data-tid]");if(!b)return;
   const kisi=$("df-tl-yapan").value.trim();
   if(!kisi){msg("Önce yukarıdaki \"İşlemi yapan\" alanına adınızı yazın.",1,"df-tl-lm");try{$("df-tl-yapan").focus()}catch(x){}return}
