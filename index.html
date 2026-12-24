@@ -333,6 +333,15 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(13.5
   </div>
 
   <div id="df-liste" class="df-pan">
+    <div class="box" id="df-kt-box">
+      <div class="kt-ust"><button type="button" id="kt-yo" aria-label="Önceki yıl">«</button><button type="button" id="kt-ao" aria-label="Önceki ay">‹</button>
+        <div class="kt-bas"><b id="kt-bas"></b><span id="kt-alt"></span></div>
+        <button type="button" id="kt-as" aria-label="Sonraki ay">›</button><button type="button" id="kt-ys" aria-label="Sonraki yıl">»</button></div>
+      <div class="kt-hf"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span class="pz">Paz</span></div>
+      <div class="kt-g" id="kt-g"></div>
+      <p class="hint" id="kt-ipucu">Rakam o gün kaç arıza kaydı olduğunu gösterir, kırmızı olanlarda tamamlanmamış iş var. Bir güne dokununca altta o günün arızaları görünür.</p>
+      <div class="df-btns"><button class="df-btn" type="button" id="kt-bugun">Bugün</button><button class="df-btn" type="button" id="kt-tum">Tüm kayıtlar</button></div>
+    </div>
     <div class="df-chips" id="df-donem-l"></div>
     <div class="box">
       <div class="row"><label>Ara<input id="df-ara" type="search" placeholder="Makine, parça, kişi, kod, iş..." autocomplete="off"></label></div>
@@ -3791,6 +3800,19 @@ nav button{min-width:max-content}
 #defter .df-br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #defter .df-imza{text-align:center;font-size:calc(13px*var(--fs,1));color:var(--mute);margin:16px 0 4px}
 #defter .df-imza b{color:var(--ink)}
+.kt-ust{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.kt-ust button{width:40px;height:40px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.kt-bas{flex:1;text-align:center;line-height:1.2}.kt-bas b{display:block;font-size:19px;color:var(--ink)}.kt-bas span{font-size:12.5px;color:var(--mute)}
+.kt-hf,.kt-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.kt-hf span{font-size:12.5px;font-weight:700;color:var(--mute);padding:3px 0}.kt-hf .pz{color:var(--f)}
+.kt-g button{position:relative;min-height:50px;border:1px solid transparent;border-radius:6px;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;padding:4px 0 2px}
+.kt-g button.diger{opacity:.35}.kt-g button.pz{color:var(--f)}
+.kt-g button.bugun{border-color:var(--petrol,var(--acc,#0f766e))}
+.kt-g button.var{background:rgba(15,118,110,.14)}
+.kt-g button.sec{background:var(--petrol,var(--acc,#0f766e));color:#fff;font-weight:800;opacity:1}
+.kt-g button i{display:block;margin:2px auto 0;min-width:20px;padding:0 5px;border-radius:9px;background:var(--petrol,var(--acc,#0f766e));color:#fff;font:700 12px/18px inherit;font-style:normal}
+.kt-g button i.acik{background:var(--f)}
+.kt-g button.sec i{background:#fff;color:var(--petrol,var(--acc,#0f766e))}.kt-g button.sec i.acik{color:var(--f)}
 .tk{max-width:340px}
 .tk-ust{display:flex;align-items:center;gap:4px;margin-bottom:8px}
 .tk-ust button{width:40px;height:40px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
@@ -3799,10 +3821,10 @@ nav button{min-width:max-content}
 .tk-hf span{font-size:13px;font-weight:700;color:var(--mute);padding:4px 0}.tk-hf .pz{color:var(--f)}
 .tk-g button{height:42px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
 .tk-g button.diger{color:var(--mute);opacity:.45}.tk-g button.pz{color:var(--f)}
-.tk-g button.bugun{border:2px solid var(--a)}
-.tk-g button.sec{background:var(--a);color:#fff;font-weight:800;opacity:1}
+.tk-g button.bugun{border:2px solid var(--petrol,var(--acc,#0f766e))}
+.tk-g button.sec{background:var(--petrol,var(--acc,#0f766e));color:#fff;font-weight:800;opacity:1}
 .tk-g button:disabled{opacity:.25;cursor:default}
-.tk-btn{display:block;width:100%;min-height:44px;margin-top:4px;padding:10px;text-align:left;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.tk-btn{display:block;width:100%;min-height:44px;margin-top:4px;padding:10px;text-align:left;border:2px solid var(--petrol,var(--acc,#0f766e));border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .tk-btn.df-bad{border-color:var(--f);background:var(--fsoft)}
 .df-dlg{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:360px;width:92%}
 .df-dlg::backdrop{background:rgba(0,0,0,.5)}
@@ -4519,7 +4541,7 @@ function ciz(){
   const bek=kuyruk().filter(q=>q.tur==="ekle").map(q=>Object.assign({},q.veri,{no:"Gönderilmedi",bekliyor:true,fotolar:[]}));
   const l=bek.concat(suz()),dk=l.reduce((s,r)=>s+(parseInt(r.sure,10)||0),0),du=l.reduce((s,r)=>s+(parseInt(r.durus,10)||0),0);
   $("df-cnt").textContent=l.length?l.length+" kayıt · onarım "+sure(dk)+(du?" · duruş "+sure(du):""):"";
-  yonCiz();kuyrukCiz();
+  yonCiz();kuyrukCiz();takvimKayitCiz();
   $("df-list").innerHTML=l.length?l.map(r=>{const d=r.bekliyor?"gon":DURUM_CSS[r.durum]||"",pl=parcaListe(r),tk=!r.bekliyor&&tekrarMi(r);return '<div class="df-rec'+(d?" d-"+d:"")+(acik.has(r.id)?" open":"")+'" data-id="'+esc(r.id)+'"><button type="button" aria-expanded="'+acik.has(r.id)+'">'+
     '<div class="df-rh"><span class="df-no">'+esc(r.no||"")+'</span><span>'+esc(trTarih(r.tarih))+'</span><span>· '+esc(VARD[r.vardiya]||r.vardiya)+'</span>'+
     (r.bekliyor?'<span class="df-tag t-gon">İnternet bekleniyor</span>':r.durum?'<span class="df-tag t-'+d+'">'+esc(r.durum)+'</span>':"")+(tk?'<span class="df-tag t-tek" title="'+esc(tk)+'">Tekrarlayan</span>':"")+'</div>'+
@@ -5128,6 +5150,36 @@ const yeniId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
 
 
+
+/* ================= Kayıtlar: takvim görünümü ================= */
+var ktY,ktA;
+function ktAyarla(){if(ktY==null){const m=/^(\d{4})-(\d{2})/.exec($("df-s-bas").value&&$("df-s-bas").value===$("df-s-bit").value?$("df-s-bas").value:bugun());ktY=+m[1];ktA=+m[2]-1}}
+function takvimKayitCiz(){
+  if(!$("kt-g"))return;
+  ktAyarla();
+  const gun={};all.forEach(r=>{if(!r.tarih)return;const g=gun[r.tarih]||(gun[r.tarih]={n:0,acik:0});g.n++;if(r.durum&&r.durum!=="Tamamlandı")g.acik++});
+  const sec=$("df-s-bas").value&&$("df-s-bas").value===$("df-s-bit").value?$("df-s-bas").value:"",bg=bugun();
+  const ay=ktY+"-"+String(ktA+1).padStart(2,"0");let top=0;Object.keys(gun).forEach(k=>{if(k.slice(0,7)===ay)top+=gun[k].n});
+  $("kt-bas").textContent=AYLAR[ktA]+" "+ktY;$("kt-alt").textContent=top?top+" arıza kaydı":"Bu ay kayıt yok";
+  const sap=(new Date(ktY,ktA,1).getDay()+6)%7;let h="";
+  for(let i=0;i<42;i++){const d=new Date(ktY,ktA,1-sap+i),v=iso(d),g=gun[v];
+    if(i>=35&&d.getMonth()!==ktA)break;
+    h+='<button type="button" data-d="'+v+'" class="'+[d.getMonth()!==ktA?"diger":"",d.getDay()===0?"pz":"",v===bg?"bugun":"",g?"var":"",v===sec?"sec":""].join(" ").trim()+'" aria-pressed="'+(v===sec)+'" aria-label="'+d.getDate()+" "+AYLAR[d.getMonth()]+(g?", "+g.n+" arıza":"")+'">'+d.getDate()+(g?'<i class="'+(g.acik?"acik":"")+'">'+g.n+'</i>':"")+'</button>'}
+  $("kt-g").innerHTML=h;
+}
+function ktGit(da,dy){ktAyarla();let a=ktA+da,y=ktY+dy;while(a<0){a+=12;y--}while(a>11){a-=12;y++}ktA=a;ktY=y;takvimKayitCiz()}
+function ktGunSec(v){
+  const sec=$("df-s-bas").value===v&&$("df-s-bit").value===v;
+  $("df-s-bas").value=sec?"":v;$("df-s-bit").value=sec?"":v;chipCiz("df-donem-l",sec?"tum":"");
+  if(!sec){const m=/^(\d{4})-(\d{2})/.exec(v);ktY=+m[1];ktA=+m[2]-1}
+  ciz();if(!sec){try{$("df-cnt").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}
+}
+$("kt-ao").addEventListener("click",()=>ktGit(-1,0));$("kt-as").addEventListener("click",()=>ktGit(1,0));
+$("kt-yo").addEventListener("click",()=>ktGit(0,-1));$("kt-ys").addEventListener("click",()=>ktGit(0,1));
+$("kt-g").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b)ktGunSec(b.dataset.d)});
+$("kt-bugun").addEventListener("click",()=>{const b=bugun(),m=/^(\d{4})-(\d{2})/.exec(b);ktY=+m[1];ktA=+m[2]-1;$("df-s-bas").value=b;$("df-s-bit").value=b;chipCiz("df-donem-l","");ciz()});
+$("kt-tum").addEventListener("click",()=>{$("df-s-bas").value="";$("df-s-bit").value="";chipCiz("df-donem-l","tum");ciz()});
+
 /* ================= Türkçe takvim: tarih seçimi ================= */
 const GUNLER=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 const tkMetin=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");if(!m)return"Tarih seçin";const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getDate()+" "+AYLAR[d.getMonth()]+" "+d.getFullYear()+", "+GUNLER[d.getDay()]};
@@ -5159,7 +5211,7 @@ $("tk-g").addEventListener("click",e=>{const b=e.target.closest("button[data-d]"
 function takvimBagla(id,temiz){
   const inp=$(id);if(!inp)return;
   const b=document.createElement("button");b.type="button";b.className="tk-btn";
-  const yaz=()=>{b.textContent=tkMetin(inp.value)};
+  const yaz=()=>{b.textContent="📅 "+tkMetin(inp.value)};
   inp.style.display="none";inp.insertAdjacentElement("afterend",b);
   const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
   Object.defineProperty(inp,"value",{get(){return d.get.call(inp)},set(v){d.set.call(inp,v);yaz()},configurable:true});
