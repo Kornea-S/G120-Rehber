@@ -113,6 +113,7 @@ footer a{color:var(--acc)}
 .ana-k{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:14px 16px;cursor:pointer}
 .ana-k:active{background:var(--accsoft)}.ana-k.son{box-shadow:0 0 0 2px var(--acc)}
 .ana-k.ana-df{border-left-color:var(--navy,#000028)}
+.ana-vh{display:block;margin-top:6px;padding:4px 8px;border-radius:4px;background:#fff3cd;color:#7a4b00;font-size:13px;font-weight:700}
 .ana-m{font-size:calc(12px*var(--fs,1));color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 .ana-ad{font-weight:700;font-size:calc(18px*var(--fs,1))}
 .ana-alt{font-size:calc(14px*var(--fs,1));color:var(--mute)}
@@ -145,7 +146,7 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(13.5
 <section id="ana" class="panel">
   <div class="ana-bas"><div class="ana-ust">Hasçelik Kablo · Bakım</div><h2>Ne yapacaksınız?</h2><p>Arıza kaydı girmek için Arıza Defteri'ni, sürücü arızası için aşağıdan sürücünün modelini seçin. Modeli sürücünün ön kapağındaki veya yanındaki etiketten okuyabilirsiniz. Seçtiğiniz rehber açılır, istediğiniz zaman sol üstteki ⌂ ile buraya dönebilirsiniz.</p></div>
   <div class="ana-kartlar">
-    <button class="ana-k ana-df" data-git="defter" type="button"><span class="ana-m">Fabrika</span><span class="ana-ad">Arıza Defteri</span><span class="ana-alt">Arıza kaydı, makine geçmişi, bakım ve yedek parça stoğu</span></button>
+    <button class="ana-k ana-df" data-git="defter" type="button"><span class="ana-m">Fabrika</span><span class="ana-ad">Arıza Defteri</span><span class="ana-alt">Arıza kaydı, makine geçmişi, bakım ve yedek parça stoğu</span><span class="ana-vh" id="ana-vh" hidden></span></button>
     <div class="ana-ekip" id="ana-ekip"></div>
     <div class="ana-etiket">Sürücü rehberleri</div>
     <button class="ana-k" data-sr="g120" type="button"><span class="ana-m">Siemens</span><span class="ana-ad">SINAMICS G120</span><span class="ana-alt">G120, G120C, CU240 / CU250 kontrol üniteli</span><span class="ana-say" data-say="g120"></span></button>
@@ -239,12 +240,14 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(13.5
     <button type="button" role="tab" data-s="df-mkart" aria-selected="false">Makine</button>
     <button type="button" role="tab" data-s="df-stok" aria-selected="false">Stok</button>
     <button type="button" role="tab" data-s="df-talep" aria-selected="false">Talep</button>
+    <button type="button" role="tab" data-s="df-vard" aria-selected="false">Vardiya</button>
     <button type="button" role="tab" data-s="df-ozet" aria-selected="false">Özet</button>
   </div>
   <div class="df-not" id="df-not"><b>Deneme modu.</b> Kayıtlar şimdilik sadece bu cihazda saklanır, başkası göremez. Yönetici şifresi deneme modunda <b>1234</b>.</div>
   <div class="df-kuyruk" id="df-kuyruk" role="status" hidden><div id="df-ky-t"></div><div class="df-btns"><button class="df-btn pri" type="button" id="df-ky-gonder">Şimdi gönder</button><button class="df-btn" type="button" id="df-ky-ac">Ayrıntı</button></div><div id="df-ky-list" hidden></div></div>
 
   <div id="df-yeni" class="df-pan on">
+    <div class="df-not" id="df-vh" role="status" hidden></div>
     <form id="df-frm" novalidate>
       <div class="df-uyari df-duzen" id="df-duzen-b" role="status" hidden><b id="df-duzen-t"></b> kaydını düzeltiyorsunuz. Değiştirip "Değişiklikleri kaydet"e basın. Fotoğraflar aynı kalır. Takılan parçayı değiştirirseniz stok farkı kendiliğinden düzelir.
         <div class="df-btns"><button class="df-btn" type="button" id="df-duzen-vaz">Vazgeç</button></div></div>
@@ -453,6 +456,32 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(13.5
       <datalist id="df-dl-stokparca"></datalist>
     </div>
     <div id="df-tl-list"></div>
+  </div>
+
+  <div id="df-vard" class="df-pan">
+    <div class="box" id="vc-simdi"></div>
+    <div class="box">
+      <h2>Haftalık liste</h2>
+      <div class="vc-nav"><button type="button" id="vc-ho" aria-label="Önceki hafta">‹</button><div class="vc-nb" id="vc-hb"></div><button type="button" id="vc-hs" aria-label="Sonraki hafta">›</button></div>
+      <div class="vc-sar"><table class="vc-tab" id="vc-tab"></table></div>
+      <p class="hint">Bir günün başlığına dokunursanız altta o günün vardiyaları ve kimlerin olduğu görünür. Gündüz mesaisi pazar günü yoktur.</p>
+      <div class="vc-lej"><span class="vc-c-G">Gece 00-08</span><span class="vc-c-S">Gündüz 08-16</span><span class="vc-c-A">Akşam 16-00</span><span class="vc-c-M">Mesai</span><span class="vc-c-I">İzin</span></div>
+      <div id="vc-gun"></div>
+    </div>
+    <div class="box">
+      <h2>Kişiye göre</h2>
+      <div class="row"><label>Kişi<select id="vc-kisi"></select></label></div>
+      <div class="vc-nav"><button type="button" id="vc-ao" aria-label="Önceki ay">‹</button><div class="vc-nb" id="vc-ab"></div><button type="button" id="vc-as" aria-label="Sonraki ay">›</button></div>
+      <div class="vc-hf"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span class="pz">Paz</span></div>
+      <div class="vc-g" id="vc-ay"></div>
+      <div id="vc-sira"></div>
+    </div>
+    <div class="box">
+      <h2>Tek kişi kalan vardiyalar</h2>
+      <p class="hint">Önümüzdeki 30 gün. Bu vardiyalarda ekipten tek kişi vardır, arıza olursa yardım edecek vardiya arkadaşı yoktur.</p>
+      <div id="vc-tek"></div>
+    </div>
+    <p class="hint">Vardiya listesi 14.12.2026 tarihli çizelgeye göre hazırlandı ve aynı düzenle 31.12.2028'e kadar sürer. Bayram ve özel değişiklikler listeye işlenmemiştir, onlar için yöneticiye sorun.</p>
   </div>
 
   <div id="df-ozet" class="df-pan">
@@ -3813,6 +3842,31 @@ nav button{min-width:max-content}
 .kt-g button i{display:block;margin:2px auto 0;min-width:20px;padding:0 5px;border-radius:9px;background:var(--petrol,var(--acc,#0f766e));color:#fff;font:700 12px/18px inherit;font-style:normal}
 .kt-g button i.acik{background:var(--f)}
 .kt-g button.sec i{background:#fff;color:var(--petrol,var(--acc,#0f766e))}.kt-g button.sec i.acik{color:var(--f)}
+.vc-nav{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.vc-nav button{width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.vc-nb{flex:1;text-align:center;font-weight:800;font-size:16px;color:var(--ink)}
+.vc-sar{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+.vc-tab{border-collapse:separate;border-spacing:2px;width:100%;min-width:560px;font-size:12.5px}
+.vc-tab th{font-weight:700;color:var(--ink);padding:4px 2px;text-align:center;border-radius:4px;background:none;border:0;cursor:pointer}
+.vc-tab th.ad{text-align:left;position:sticky;left:0;background:var(--card);cursor:default;min-width:104px;padding-left:4px;z-index:1}
+.vc-tab th.bg{background:var(--accsoft,#e1f2f2)}.vc-tab th.sc{outline:2px solid var(--petrol,#009999)}
+.vc-tab th small{display:block;font-weight:400;color:var(--mute)}
+.vc-tab td{padding:6px 2px;text-align:center;border-radius:4px;font-weight:600;white-space:nowrap}
+.vc-tab td.bg{outline:2px solid var(--petrol,#009999)}
+.vc-tab tr.ayr td,.vc-tab tr.ayr th{border-top:6px solid transparent}
+.vc-c-G{background:#1e3a5f;color:#fff}.vc-c-A{background:#f4b266;color:#3a2200}.vc-c-S{background:#ffe680;color:#3a3000}
+.vc-c-M{background:#cfeeee;color:#064}.vc-c-I{background:#d9dde2;color:#444}
+.vc-lej{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.vc-lej span{padding:3px 9px;border-radius:4px;font-size:12.5px;font-weight:600}
+.vc-hf,.vc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.vc-hf span{font-size:12.5px;font-weight:700;color:var(--mute);padding:3px 0}.vc-hf .pz{color:var(--f)}
+.vc-g div{min-height:54px;border-radius:6px;padding:3px 0;font-size:15px;color:var(--ink);border:2px solid transparent}
+.vc-g div b{display:block;font-size:11px;line-height:1.15;margin-top:2px;font-weight:700}
+.vc-g div.diger{opacity:.35}.vc-g div.bugun{border-color:var(--petrol,#009999)}
+.vc-g div.yok{background:none;color:var(--mute)}
+.vc-ch{display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border-radius:14px;background:var(--accsoft,#e1f2f2);font-weight:600}
+.vc-uy{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#fff3cd;color:#7a4b00;font-weight:700;font-size:14px}
+.vc-sat{padding:6px 0;border-bottom:1px solid var(--line)}.vc-sat:last-child{border-bottom:0}
+.vc-sat b{display:inline-block;min-width:96px}
 .tk{max-width:340px}
 .tk-ust{display:flex;align-items:center;gap:4px;margin-bottom:8px}
 .tk-ust button{width:40px;height:40px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
@@ -4065,6 +4119,11 @@ nav button{min-width:max-content}
     <div class="df-dr"><button class="df-btn" type="button" id="df-by-no">Vazgeç</button><button class="df-btn pri" type="submit">Kaydet</button></div>
   </form>
 </dialog>
+<dialog id="df-dlg-vh" class="df-dlg">
+  <p style="margin-top:0"><b>Vardiya bitmek üzere</b></p>
+  <p class="hint" id="df-vh-t"></p>
+  <div class="df-dr"><button class="df-btn pri" type="button" id="df-vh-ekle">Arıza ekle</button><button class="df-btn" type="button" id="df-vh-sonra">Arıza yoktu</button></div>
+</dialog>
 <dialog id="df-takvim" class="df-dlg tk">
   <div class="tk-ust"><button type="button" id="tk-yo" aria-label="Önceki yıl">«</button><button type="button" id="tk-ao" aria-label="Önceki ay">‹</button>
     <div class="tk-bas" id="tk-bas" aria-live="polite"></div>
@@ -4253,7 +4312,7 @@ function altSekme(s){
   document.querySelectorAll("#defter .df-pan").forEach(p=>p.classList.toggle("on",p.id===s));
   if(s!=="df-yeni")yukle();
   if(s!=="df-liste"&&$("df-duz-m"))$("df-duz-m").hidden=true;
-  if(s==="df-devir")devirCiz();if(s==="df-bakim")bakimCiz();if(s==="df-mkart")kartCiz();if(s==="df-talep")talepCiz();
+  if(s==="df-devir")devirCiz();if(s==="df-bakim")bakimCiz();if(s==="df-mkart")kartCiz();if(s==="df-talep")talepCiz();if(s==="df-vard")vcCiz();
 }
 $("df-sek").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b)altSekme(b.dataset.s)});
 /* Ana menüde Defter'e geçince kayıtları getir */
@@ -4520,7 +4579,7 @@ async function yukle(sessiz){if(yukleniyor){tekrarYukle=true;return}yukleniyor=t
   const mk=[...new Set(makList.concat(uniq(r=>r.makine)))];
   const sec=$("df-s-makine").value;$("df-s-makine").innerHTML='<option value="">Hepsi</option>'+mk.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join("");
   if(mk.includes(sec))$("df-s-makine").value=sec;
-  makineCiz();tekCiz();parcaCiz();ciz();ozet();ayCiz();rapor();stokCiz();devirCiz();bakimCiz();kartCiz();talepCiz();ipucuCiz();
+  makineCiz();tekCiz();parcaCiz();ciz();ozet();ayCiz();rapor();stokCiz();devirCiz();bakimCiz();kartCiz();talepCiz();vhHazir=true;vhCiz();ipucuCiz();
   if(tekrarYukle){tekrarYukle=false;yukle(true)}}
 function suz(){
   const b=$("df-s-bas").value,t=$("df-s-bit").value,v=$("df-s-vardiya").value,m=$("df-s-makine").value,tu=$("df-s-tur").value,du=$("df-s-durum").value,q=$("df-ara").value.trim().toLocaleLowerCase("tr");
@@ -5150,6 +5209,144 @@ const yeniId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
 
 
+
+
+
+/* ================= Vardiya listesi =================
+   Çizelge 14.12.2026 tarihli listeden çıkarılan kuraldır: vardiya çalışanları 6 gün çalışıp 1 gün haftalık izin yapar.
+   Her çalışma haftası izinden sonraki gün başlar ve vardiya gece(00-08) > akşam(16-00) > gündüz(08-16) > gece... diye döner.
+   Gündüz mesaisi pazartesi-cumartesi, pazar izin. Liste 31.12.2028'e kadar gösterilir. */
+const VC_GUN=864e5,VC_BAS=Date.UTC(2026,11,14),VC_SON=Date.UTC(2028,11,31);
+const VC_VK=["G","A","S"],VC_VAD={G:"Gece",A:"Akşam",S:"Gündüz"},VC_SAAT={G:"00-08",A:"16-00",S:"08-16"},VC_V2K={"1":"S","2":"A","3":"G"},VC_K2V={S:"1",A:"2",G:"3"};
+const VC_KISI=[
+  {ad:"Yusuf Gedik",v:1,off:0,ref:Date.UTC(2026,11,14),s:0},{ad:"Mustafa Özkan",v:1,off:5,ref:Date.UTC(2026,11,12),s:0},
+  {ad:"Süleyman Bülbül",v:1,off:0,ref:Date.UTC(2026,11,14),s:2},{ad:"Yaşar Kozan",v:1,off:6,ref:Date.UTC(2026,11,13),s:2},
+  {ad:"Cafer Haşimoğlu",v:1,off:6,ref:Date.UTC(2026,11,13),s:1},{ad:"Hüseyin Öztürk",v:1,off:5,ref:Date.UTC(2026,11,12),s:1},
+  {ad:"Serkan Güman"},{ad:"Mehmet Çağrı Bülbül"},{ad:"Erdoğan Taşçı"},{ad:"Metin Oğuz Itıl"},{ad:"Yılmaz Bayköse"}];
+const vcUtc=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());
+const vcIso=u=>{const d=new Date(u);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")};
+const vcWd=u=>new Date(u).getUTCDay();
+const VC_GN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"],VC_GNU=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const vcTarih=u=>{const d=new Date(u);return String(d.getUTCDate()).padStart(2,"0")+"."+String(d.getUTCMonth()+1).padStart(2,"0")};
+function vcKod(p,u){
+  const wd=vcWd(u);
+  if(!p.v)return wd===0?"I":"M";
+  if(wd===p.off)return "I";
+  const bas=u-((wd-((p.off+1)%7)+7)%7)*VC_GUN;
+  return VC_VK[(((p.s+Math.round((bas-p.ref)/(7*VC_GUN)))%3)+3)%3];
+}
+const vcMesai=(p,u)=>p.ad==="Serkan Güman"&&u>=Date.UTC(2026,11,21)?[480,960]:[510,1050];
+const vcMs=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function vcEt(p,u,k){return k==="M"?(p.ad==="Serkan Güman"&&u>=Date.UTC(2026,11,21)?"08-16":"08:30-17:30"):k==="I"?"İzin":VC_SAAT[k]}
+function vcGun(u){const g={G:[],A:[],S:[],M:[],I:[]};VC_KISI.forEach(p=>g[vcKod(p,u)].push(p));return g}
+const vcAdlar=l=>l.map(p=>p.ad).join(", ");
+/* Bir vardiyada gerçekte kaç kişi var: gündüz vardiyasında mesai de sayılır */
+const vcSayi=(g,k)=>g[k].length+(k==="S"?g.M.length:0);
+function vcSimdi(){
+  const n=new Date(),u=vcUtc(n),dk=n.getHours()*60+n.getMinutes(),k=VC_V2K[saatVardiya(n.getHours())],el=$("vc-simdi");
+  if(u<VC_BAS||u>VC_SON){el.innerHTML='<h2>Şu an vardiyada</h2><p class="hint">Vardiya listesi 14.12.2026 ile 31.12.2028 arasını kapsar.</p>';return}
+  const g=vcGun(u),ms=g.M.filter(p=>{const m=vcMesai(p,u);return dk>=m[0]&&dk<m[1]});
+  const sk=k==="G"?"S":k==="S"?"A":"G",su=k==="A"?u+VC_GUN:u,sg=vcGun(su),sb=sk==="G"?"00:00":sk==="S"?"08:00":"16:00";
+  let h='<h2>Şu an vardiyada</h2><div class="df-lbl">'+esc(VARD[VC_K2V[k]])+' · '+VC_GNU[vcWd(u)]+' '+vcTarih(u)+'</div><div>'+
+    (g[k].length?g[k].map(p=>'<span class="vc-ch">'+esc(p.ad)+'</span>').join(""):'<span class="hint">Vardiya çalışanı yok</span>')+'</div>';
+  if(g[k].length===1&&!(k==="S"&&ms.length))h+='<div class="vc-uy">Bu vardiyada tek kişi var: '+esc(g[k][0].ad)+'</div>';
+  if(ms.length)h+='<div class="df-lbl">Gündüz mesaisinde şu an ('+ms.length+' kişi)</div><div>'+ms.map(p=>'<span class="vc-ch">'+esc(p.ad)+'</span>').join("")+'</div>';
+  h+='<div class="df-lbl">Sonraki vardiya: '+VC_SAAT[sk]+' ('+(k==="A"?"yarın ":"")+sb+'\'da başlar)</div><div>'+(sg[sk].length?sg[sk].map(p=>'<span class="vc-ch">'+esc(p.ad)+'</span>').join(""):"-")+'</div>';
+  const iz=g.I;if(iz.length)h+='<div class="df-lbl">Bugün izinli</div><div class="hint">'+esc(vcAdlar(iz))+'</div>';
+  el.innerHTML=h;
+}
+/* ---- haftalık tablo ---- */
+var vcHafta,vcSec,vcAyU,vcKisiSec;
+function vcBaslat(){
+  if(vcHafta!=null)return;
+  let u=Math.min(Math.max(vcUtc(new Date()),VC_BAS),VC_SON);
+  vcSec=u;vcHafta=u-((vcWd(u)+6)%7)*VC_GUN;vcAyU=Date.UTC(new Date(u).getUTCFullYear(),new Date(u).getUTCMonth(),1);
+  const ad=ls.g("adKisi");vcKisiSec=VC_KISI.some(p=>p.ad===ad)?ad:VC_KISI[0].ad;
+}
+function vcTabloCiz(){
+  const bg=vcUtc(new Date()),gunler=[0,1,2,3,4,5,6].map(i=>vcHafta+i*VC_GUN);
+  $("vc-hb").textContent=vcTarih(gunler[0])+"."+new Date(gunler[0]).getUTCFullYear()+" - "+vcTarih(gunler[6])+"."+new Date(gunler[6]).getUTCFullYear();
+  $("vc-ho").disabled=vcHafta<=VC_BAS;$("vc-hs").disabled=vcHafta+7*VC_GUN>VC_SON;
+  let h='<tr><th class="ad">Ad Soyad</th>'+gunler.map(u=>'<th data-u="'+u+'" class="'+(u===bg?"bg ":"")+(u===vcSec?"sc":"")+'">'+VC_GN[vcWd(u)]+'<small>'+vcTarih(u)+'</small></th>').join("")+'</tr>';
+  VC_KISI.forEach((p,i)=>{h+='<tr'+(i===6?' class="ayr"':"")+'><th class="ad">'+esc(p.ad)+'</th>'+gunler.map(u=>{const k=vcKod(p,u);return '<td class="vc-c-'+k+(u===bg?" bg":"")+'">'+vcEt(p,u,k)+'</td>'}).join("")+'</tr>'});
+  $("vc-tab").innerHTML=h;vcGunCiz();
+}
+function vcGunCiz(){
+  const g=vcGun(vcSec);
+  const sat=k=>{const n=vcSayi(g,k),tek=n===1;return '<div class="vc-sat"><b>'+VC_VAD[k]+' '+VC_SAAT[k]+'</b> '+(g[k].length?esc(vcAdlar(g[k])):"-")+
+    (k==="S"&&g.M.length?' <span class="hint">(+ '+g.M.length+' kişi mesaide)</span>':"")+(tek?' <span class="hint" style="color:var(--f);font-weight:700">tek kişi</span>':"")+'</div>'};
+  $("vc-gun").innerHTML='<div class="df-lbl">'+VC_GNU[vcWd(vcSec)]+' '+vcTarih(vcSec)+'.'+new Date(vcSec).getUTCFullYear()+'</div>'+sat("S")+sat("A")+sat("G")+
+    (g.M.length?'<div class="vc-sat"><b>Mesai</b> '+esc(vcAdlar(g.M))+' <span class="hint">('+vcMs(vcMesai(g.M[0],vcSec)[0])+' - '+vcMs(vcMesai(g.M[0],vcSec)[1])+(g.M.some(p=>vcMesai(p,vcSec)[0]!==vcMesai(g.M[0],vcSec)[0])?", Serkan Güman farklı":"")+')</span></div>':"")+
+    '<div class="vc-sat"><b>İzinli</b> '+(g.I.length?esc(vcAdlar(g.I)):"-")+'</div>';
+}
+function vcAyCiz(){
+  const p=VC_KISI.find(x=>x.ad===vcKisiSec)||VC_KISI[0],d0=new Date(vcAyU),y=d0.getUTCFullYear(),a=d0.getUTCMonth(),bg=vcUtc(new Date());
+  $("vc-ab").textContent=AYLAR[a]+" "+y;
+  $("vc-ao").disabled=vcAyU<=Date.UTC(2026,11,1);$("vc-as").disabled=Date.UTC(y,a+1,1)>VC_SON;
+  const sap=(vcWd(vcAyU)+6)%7;let h="";
+  for(let i=0;i<42;i++){const u=vcAyU-sap*VC_GUN+i*VC_GUN,ay=new Date(u).getUTCMonth()===a;if(i>=35&&!ay)break;
+    const var_=u>=VC_BAS&&u<=VC_SON;
+    if(!var_){h+='<div class="yok'+(ay?"":" diger")+'">'+new Date(u).getUTCDate()+'</div>';continue}
+    const k=vcKod(p,u);h+='<div class="vc-c-'+k+(ay?"":" diger")+(u===bg?" bugun":"")+'">'+new Date(u).getUTCDate()+'<b>'+(k==="M"?vcEt(p,u,k):vcEt(p,u,k))+'</b></div>'}
+  $("vc-ay").innerHTML=h;
+  /* sıradaki günler: bugünden itibaren 7 gün */
+  const bas=Math.min(Math.max(bg,VC_BAS),VC_SON);let s="";
+  for(let i=0;i<7&&bas+i*VC_GUN<=VC_SON;i++){const u=bas+i*VC_GUN,k=vcKod(p,u);
+    s+='<div class="vc-sat"><b>'+VC_GN[vcWd(u)]+' '+vcTarih(u)+'</b> <span class="vc-ch vc-c-'+k+'" style="margin:0">'+(k==="I"?"İzin":k==="M"?"Mesai "+vcEt(p,u,k):VC_VAD[k]+" "+VC_SAAT[k])+'</span></div>'}
+  $("vc-sira").innerHTML='<div class="df-lbl">'+esc(p.ad)+' için önümüzdeki 7 gün</div>'+s;
+}
+function vcTekCiz(){
+  const bas=Math.min(Math.max(vcUtc(new Date()),VC_BAS),VC_SON);let h="";
+  for(let i=0;i<30&&bas+i*VC_GUN<=VC_SON;i++){const u=bas+i*VC_GUN,g=vcGun(u),l=[];
+    ["S","A","G"].forEach(k=>{if(vcSayi(g,k)===1)l.push(VC_VAD[k]+" "+VC_SAAT[k]+": <b>"+esc(g[k][0].ad)+"</b>")});
+    if(l.length)h+='<div class="vc-sat"><b>'+VC_GN[vcWd(u)]+' '+vcTarih(u)+'</b> '+l.join(" · ")+'</div>'}
+  $("vc-tek").innerHTML=h||'<p class="hint">Bu dönemde tek kişi kalan vardiya yok.</p>';
+}
+function vcCiz(){vcBaslat();
+  $("vc-kisi").innerHTML=VC_KISI.map(p=>'<option value="'+esc(p.ad)+'"'+(p.ad===vcKisiSec?" selected":"")+'>'+esc(p.ad)+'</option>').join("");
+  vcSimdi();vcTabloCiz();vcAyCiz();vcTekCiz()}
+$("vc-ho").addEventListener("click",()=>{vcHafta-=7*VC_GUN;vcSec=vcHafta;vcTabloCiz()});
+$("vc-hs").addEventListener("click",()=>{vcHafta+=7*VC_GUN;vcSec=vcHafta;vcTabloCiz()});
+$("vc-tab").addEventListener("click",e=>{const t=e.target.closest("th[data-u]");if(t){vcSec=+t.dataset.u;vcTabloCiz()}});
+$("vc-kisi").addEventListener("change",()=>{vcKisiSec=$("vc-kisi").value;vcAyCiz()});
+$("vc-ao").addEventListener("click",()=>{const d=new Date(vcAyU);vcAyU=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-1,1);vcAyCiz()});
+$("vc-as").addEventListener("click",()=>{const d=new Date(vcAyU);vcAyU=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1);vcAyCiz()});
+
+/* ================= Vardiya hatırlatması: kayıt girmeyi unutmayın ================= */
+var vhHazir=false;
+const VH_SON={"1":16*60,"2":24*60,"3":8*60},VH_ONCE={"1":"3","2":"1","3":"2"};
+const vhSay=(t,v)=>all.filter(r=>r.tarih===t&&String(r.vardiya)===v).length+kuyruk().filter(q=>q.tur==="ekle"&&q.veri.tarih===t&&String(q.veri.vardiya)===v).length;
+function vhDurum(){
+  const n=new Date(),dk=n.getHours()*60+n.getMinutes(),c=saatVardiya(n.getHours()),bg=bugun();
+  const o=VH_ONCE[c],ot=c==="3"?iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1)):bg;
+  return{c:c,t:bg,sayi:vhSay(bg,c),kalan:VH_SON[c]-dk,o:o,ot:ot,osayi:vhSay(ot,o)};
+}
+function vhCiz(){
+  if(!vhHazir)return;
+  const d=vhDurum(),el=$("df-vh");
+  let m='<b>Şu an '+VARD[d.c]+'.</b> Bu vardiyada '+(d.sayi?d.sayi+" arıza kaydı girildi.":"henüz arıza kaydı girilmedi.");
+  if(!d.osayi)m+='<br>Geçen vardiyada hiç kayıt yok: '+VARD[d.o]+'. Unuttuğunuz bir arıza varsa <button type="button" class="df-btn" id="df-vh-gecen" style="min-height:34px;padding:2px 10px;margin-left:4px">geçen vardiya için ekle</button>';
+  try{const u=vcUtc(new Date());if(u>=VC_BAS&&u<=VC_SON){const g=vcGun(u),k=VC_V2K[saatVardiya(new Date().getHours())];m+='<br>Şu an vardiyada: <b>'+esc(vcAdlar(g[k])||"-")+'</b>'}}catch(x){}
+  el.innerHTML=m;el.hidden=false;
+  const a=$("ana-vh");if(a){const u=!d.sayi&&d.kalan<=120;a.hidden=!u;a.textContent=u?"Bu vardiyada henüz arıza kaydı girilmedi":""}
+  vhPopup(d);
+}
+function vhPopup(d){
+  if(d.sayi||d.kalan>60||d.kalan<0||$("df-dlg-vh").open||document.hidden)return;
+  const k=d.t+"-"+d.c;if(ls.g("adVh")===k)return;
+  if(!$("df-frm")||$("df-frm").offsetParent===null)return; /* defter açık değilse bir sonraki dakikada tekrar bakar */
+  ls.s("adVh",k);
+  $("df-vh-t").textContent=VARD[d.c]+" bitmesine "+Math.max(1,d.kalan)+" dakika kaldı ve bu vardiyada hiç arıza kaydı girilmedi. Giriş yapmayı unuttuğunuz bir arıza var mı?";
+  $("df-dlg-vh").showModal();
+}
+$("df-vh-ekle").addEventListener("click",()=>{$("df-dlg-vh").close();altSekme("df-yeni");try{$("df-frm").scrollIntoView({block:"start"})}catch(e){}});
+$("df-vh-sonra").addEventListener("click",()=>$("df-dlg-vh").close());
+$("df-vh").addEventListener("click",e=>{
+  if(!e.target.closest("#df-vh-gecen"))return;
+  const d=vhDurum();$("df-tarih").value=d.ot;segKoy("df-vardiya",d.o);$("df-tarih").dispatchEvent(new Event("change",{bubbles:true}));
+  try{$("df-frm").scrollIntoView({behavior:"smooth",block:"start"})}catch(x){}});
+setInterval(()=>{if(!document.hidden)vhCiz()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)vhCiz()});
 
 /* ================= Kayıtlar: takvim görünümü ================= */
 var ktY,ktA;
